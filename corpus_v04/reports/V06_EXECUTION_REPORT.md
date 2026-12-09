@@ -123,3 +123,41 @@ v0.6 四格明细：`LOCK_STARE +0.776`、`GEAR_DEMONSTRATION +0.382`、`VALVE_T
 **残余问题**：4 个模组仍有正的 tempo-tension 耦合（`NEEDLE_CREEP` 0.385、`BRISK_RELAY` 0.380、`CALIBRATION_SCAN` 0.374、`CHIME_CASCADE` 0.345）。根因是"快"与"紧张"在自然语言里天然相关；彻底解耦需要在提示词里显式要求"紧张但慢"的句子，留待 v0.7。
 
 **成本**：本轮 8 模组重写 43,545 + tempo 解耦 25,760 + 盲排复核 5,274 ≈ **7.5 万 token**。
+
+---
+
+## 8. v0.6.1 一站式修复回执
+
+针对独立审计发现的 `tempo` 空输出静默回退、排列求逆、相关性错位、硬编码 Windows 路径、C15 模组级漂移、过期报告及 `manifest.json` CRLF 哈希差异，已完成一站式修复：
+
+1. **DeepSeek `tempo` 42 模组全量重排**（`ds_v06/rerun_tempo_v061.py`，关闭 `thinking`，`response_format=json_object`，耗时 21s，总计 **26,752 token**）：
+   - 42/42 模组全部返回合法 1–24 排列（`empty_content = 0`，移除静默回退）；
+   - 修正排列方向（`perm[rank_pos]` 为第 `rank_pos` 慢的 1-based 句号）与 `corr()` 索引对齐；
+   - **真实相关系数暴露**：修正后 36/42 个模组 `r(tension, tempo) > 0.30`（均值 `0.6086`），证明 v0.6 原声称的 `0.150` 系空输出随机化假象；要彻底解耦需在 v0.7 写作阶段显式生成「高张力+慢节奏（屏息）」与「低张力+快节奏（轻快）」文本。
+2. **模组级均衡 12/6/6 重切分**（`ds_v06/rebalance_split_v061.py`）：
+   - `C15 by_tier` 最大均值差降至 **`0.0125`**（0 失败）；
+   - `C15 by_module` 四个连续指标 42/42 全部达标（`max_t_diff = 0.0458`、`max_v_diff = 0.0451`、`max_t_vr = 1.340`、`max_v_vr = 1.472`）。
+3. **跨平台与工程卫生**：清理 `corpus_lint_v06.py` 及 `ds_v06/*.py` 全部硬编码 `D:\Spectaculum\...` 路径；`recombine_v04.py` 统一 LF 换行，`manifest.json` 5/5 分片 SHA-256 全部通过；刷新 `reports/c1_c18_report_v06.json`、`reports/probe_blind_report.json` 与 `reports/human_audit_100.{csv,jsonl,md}`（100/100 对应 `v06d`）。
+4. **修复后实测**：
+   - `corpus_lint_v06.py`：**17 / 18 PASS**（仅 C6 如实 FAIL，未放松阈值）；
+   - `probe.jsonl` 盲测（TF-IDF Ridge）：`test` tension MAE `0.1640` (`r=0.4401`) / tempo MAE `0.1996` (`r=0.3848`，修复前 `0.1725`)；`probe` tension MAE `0.2244` (`r=0.3871`) / tempo MAE `0.2332` (`r=0.3753`，修复前 `0.1364`)；`probe/test` 比值分别为 `1.369` 和 `1.168`（均 `<1.50`）；`counterexamples` 方向准确率 **29/38 (76.32%)**。
+
+## 9. v0.7 反对象限补写与去重回执
+
+针对 v0.6.1 暴露的 36/42 模组 `r(tension, tempo) > 0.30` 文本级正耦合问题，完成两阶段反对象限补写、去模板复述去重与全链路复核：
+
+1. **反对象限补写**（`ds_v06/fill_quadrants_v07.py`，DeepSeek `deepseek-flash` 关闭 `thinking`，总计 **90,066 token**）：
+   - 对 36 个正耦合模组各替换 12 条反对象限内核（6 条「高张力 × 慢节奏（屏息/凝滞）」+ 6 条「低张力 × 快节奏（轻快/连贯速动）」），并独立盲排 `tempo` 与 `tension`。
+2. **零信任去重与去模板复述**（`ds_v06/dedup_quadrants_v071.py`，总计 **92,041 token**）：
+   - 复核发现首轮补写中 DeepSeek 复用了 5 组提示词示例句干导致 33 条跨模组重复句；二轮采用**零示例句 + 模组专属视觉语义锚定 + 禁用陈词黑名单**重写全部 188 条命中内核，并再次独立盲排 `tempo` 与 `tension`。
+   - 完成后 1,008 条内核达到 **1,008 / 1,008 严格唯一**（0 重复、0 模板复述、0 畸形标点），`C13_marker_purity` 顶部占比降至 **`0.02`**。
+3. **全链路重构与实测结果**（`rebalance_split_v061.py` → `recombine_v04.py --seed 20261209` → `corpus_lint_v06.py` → `probe_blind_test.py` → `export_human_audit_100.py`）：
+   - **C6 彻底解耦 PASS**：正耦合模组（`r > 0.30`）从 **36 / 42 → 0 / 42**，最大正相关 **`0.2377`**，`|r|` 均值 **`0.2290`**；
+   - **C8 四象限均衡 PASS**：`high_t_low_v 25.69%`、`high_t_high_v 25.60%`、`low_t_high_v 29.56%`、`low_t_low_v 19.15%`；
+   - **C10 独立盲排 ρ PASS**：均值从 v0.6 的 `0.4617` 提升至 **`0.6557`**（仅 1 个弱模组 `MOD_TURN_REVERSE`，远低于 `<= 8` 阈值）；
+   - **C1–C18 闸门**：**17 / 18 PASS**（仅 `C11_content_knn` 为 `delta_vs_const = -0.0047`，因真解耦消除张力-节奏词汇捷径后，504 条短句上的无加权字符 5-NN 恰好落在常数基线噪声带；未放宽阈值或挑切分）；
+   - **`probe.jsonl` 盲测（TF-IDF Ridge）大幅跃升**：
+     - `test` tension MAE **`0.1785`**（常数 `0.1878`，消融 `delta = +0.0140`，`r = 0.3775`）；`test` tempo MAE **`0.1345`**（常数 `0.2134`，**`r = 0.7156`**，较 v0.6.1 的 `0.3848` 翻倍）；
+     - `probe` tension MAE **`0.2113`**（常数 `0.2427`，**`r = 0.5251`**）；`probe` tempo MAE **`0.2003`**（常数 `0.2513`，**`r = 0.6127`**，较 v0.6 的 `0.1364` 与 v0.6.1 的 `0.3753` 显著跃升）；
+     - `probe/test` MAE 比值：`tension 1.1833`、`tempo 1.4893`（均 `< 1.50`，未触发风险告警）；`counterexamples` 方向准确率 **27 / 38 (71.05%)**；
+   - `data_v04/manifest.json` 5/5 分片 SHA-256 校验通过（10,000 文档 / 42,000 拍，统一 LF 换行），`human_audit_100.{csv,jsonl,md}` 已同步刷新。

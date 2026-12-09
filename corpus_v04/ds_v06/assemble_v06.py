@@ -3,7 +3,7 @@ import json, random, re, statistics as st
 from collections import Counter, defaultdict
 from pathlib import Path
 
-DIR = Path(r"D:\Spectaculum\Baroque\corpus_v04")
+DIR = Path(__file__).resolve().parent.parent
 RUN = DIR / "ds_v06/out.jsonl"
 OUT = DIR / "ds_v06/kernels_split_v06.jsonl"
 REPORT = DIR / "ds_v06/assemble_report.json"
@@ -46,7 +46,7 @@ def tier_of(t, group):
 
 def main() -> None:
     pack = {m["id"]: m for m in json.loads(
-        Path(r"D:\Spectaculum\Baroque\difference_engine\pack_src\scripts.json").read_text("utf-8"))["modules"]}
+        Path(__file__).resolve().parents[2] / "difference_engine" / "pack_src" / "scripts.json".read_text("utf-8"))["modules"]}
     rows = [json.loads(l) for l in RUN.read_text("utf-8").splitlines() if l.strip()]
     print(f"tasks done: {len(rows)}")
 

@@ -10,8 +10,8 @@ Design vs v0.4:
 import json
 from pathlib import Path
 
-PACK = Path(r"D:\Spectaculum\Baroque\difference_engine\pack_src\scripts.json")
-OUT = Path(r"D:\Spectaculum\Baroque\corpus_v04\ds_v06")
+PACK = Path(__file__).resolve().parents[2] / "difference_engine" / "pack_src" / "scripts.json"
+OUT = Path(__file__).resolve().parent
 OUT.mkdir(parents=True, exist_ok=True)
 
 GROUP_WINDOWS = {

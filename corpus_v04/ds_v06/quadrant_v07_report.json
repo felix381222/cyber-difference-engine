@@ -1,0 +1,160 @@
+{
+  "rewritten_modules": 36,
+  "tokens": {
+    "gen": 41914,
+    "tempo_rank": 24118,
+    "tension_audit": 24034,
+    "total": 90066
+  },
+  "final_c6_positive_over_030": 0,
+  "final_c6_worst_positive": [],
+  "final_c6_mean_abs_r": 0.2254,
+  "final_c10_mean_rho": 0.675,
+  "final_c10_weak_modules": [],
+  "per_rewritten_module": {
+    "MOD_CHASE_STEP": {
+      "r_after": -0.2758,
+      "blind_tension_rho": 0.6781
+    },
+    "MOD_ARCHIVE_HOLD": {
+      "r_after": 0.0939,
+      "blind_tension_rho": 0.6719
+    },
+    "MOD_CALIBRATION_SCAN": {
+      "r_after": -0.2535,
+      "blind_tension_rho": 0.8244
+    },
+    "MOD_BRISK_RELAY": {
+      "r_after": -0.3072,
+      "blind_tension_rho": 0.6715
+    },
+    "MOD_ALARM_SHUTTER": {
+      "r_after": -0.2248,
+      "blind_tension_rho": 0.6699
+    },
+    "MOD_BREEZE_SWEEP": {
+      "r_after": 0.1266,
+      "blind_tension_rho": 0.6925
+    },
+    "MOD_COMPARE_SPLIT": {
+      "r_after": -0.6672,
+      "blind_tension_rho": 0.7051
+    },
+    "MOD_CHIME_CASCADE": {
+      "r_after": -0.3039,
+      "blind_tension_rho": 0.4881
+    },
+    "MOD_DATA_UNFOLD": {
+      "r_after": -0.4248,
+      "blind_tension_rho": 0.6884
+    },
+    "MOD_CORE_OVERLOAD": {
+      "r_after": -0.2668,
+      "blind_tension_rho": 0.7894
+    },
+    "MOD_CROWD_DRIFT": {
+      "r_after": -0.1561,
+      "blind_tension_rho": 0.7712
+    },
+    "MOD_DIAGRAM_PAN": {
+      "r_after": -0.2789,
+      "blind_tension_rho": 0.7083
+    },
+    "MOD_DISCOVERY_IRIS": {
+      "r_after": -0.2736,
+      "blind_tension_rho": 0.6797
+    },
+    "MOD_EMPTY_PLATFORM": {
+      "r_after": -0.2265,
+      "blind_tension_rho": 0.653
+    },
+    "MOD_FRACTURE_GLITCH": {
+      "r_after": -0.2965,
+      "blind_tension_rho": 0.676
+    },
+    "MOD_DROP_HARD_CUT": {
+      "r_after": -0.2563,
+      "blind_tension_rho": 0.7902
+    },
+    "MOD_GEAR_DEMONSTRATION": {
+      "r_after": -0.5601,
+      "blind_tension_rho": 0.8479
+    },
+    "MOD_GEAR_LOCK_SNAP": {
+      "r_after": -0.0221,
+      "blind_tension_rho": 0.7946
+    },
+    "MOD_IMPACT_RECOIL": {
+      "r_after": -0.2212,
+      "blind_tension_rho": 0.7012
+    },
+    "MOD_LAYER_EXPLAIN": {
+      "r_after": -0.2979,
+      "blind_tension_rho": 0.7241
+    },
+    "MOD_LIGHT_SHUTTLE": {
+      "r_after": 0.0138,
+      "blind_tension_rho": 0.8271
+    },
+    "MOD_MEMORY_DISSOLVE": {
+      "r_after": -0.2968,
+      "blind_tension_rho": 0.7983
+    },
+    "MOD_KEYWORD_FOCUS": {
+      "r_after": 0.0503,
+      "blind_tension_rho": 0.7367
+    },
+    "MOD_LOCK_STARE": {
+      "r_after": 0.2037,
+      "blind_tension_rho": 0.7266
+    },
+    "MOD_NEEDLE_CREEP": {
+      "r_after": -0.065,
+      "blind_tension_rho": 0.7073
+    },
+    "MOD_NIGHT_WATCH": {
+      "r_after": 0.2437,
+      "blind_tension_rho": 0.6902
+    },
+    "MOD_PRESSURE_HOLD": {
+      "r_after": -0.1095,
+      "blind_tension_rho": 0.5487
+    },
+    "MOD_PROCESS_STEP": {
+      "r_after": -0.1347,
+      "blind_tension_rho": 0.8288
+    },
+    "MOD_QUIET_DRIFT": {
+      "r_after": -0.0684,
+      "blind_tension_rho": 0.764
+    },
+    "MOD_SHADOW_APPROACH": {
+      "r_after": 0.1432,
+      "blind_tension_rho": 0.6806
+    },
+    "MOD_SIGNAL_TRACE": {
+      "r_after": -0.1591,
+      "blind_tension_rho": 0.8026
+    },
+    "MOD_SEQUENCE_BUILD": {
+      "r_after": -0.2718,
+      "blind_tension_rho": 0.7444
+    },
+    "MOD_SNOW_WIDE": {
+      "r_after": -0.5463,
+      "blind_tension_rho": 0.6068
+    },
+    "MOD_SILENT_COUNTDOWN": {
+      "r_after": -0.1382,
+      "blind_tension_rho": 0.6952
+    },
+    "MOD_TRANSIT_TRACK": {
+      "r_after": -0.463,
+      "blind_tension_rho": 0.7465
+    },
+    "MOD_TURN_REVERSE": {
+      "r_after": -0.2679,
+      "blind_tension_rho": 0.7637
+    }
+  }
+}

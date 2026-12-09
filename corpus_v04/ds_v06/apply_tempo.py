@@ -9,13 +9,13 @@ import json, re, statistics as st
 from collections import defaultdict
 from pathlib import Path
 
-DIR = Path(r"D:\Spectaculum\Baroque\corpus_v04\ds_v06")
+DIR = Path(__file__).resolve().parent
 KERNELS = DIR / "kernels_split_v06.jsonl"
 ORDER = DIR / "tempo_order.json"
 RUN = DIR / "tempo_out.jsonl"
 OUT = DIR / "kernels_split_v06b.jsonl"
 REPORT = DIR / "tempo_report.json"
-PACK = Path(r"D:\Spectaculum\Baroque\difference_engine\pack_src\scripts.json")
+PACK = Path(__file__).resolve().parents[2] / "difference_engine" / "pack_src" / "scripts.json"
 
 
 def parse_rank(c):
@@ -59,18 +59,15 @@ def main() -> None:
         perm = ranks.get(mid)
         n = len(ids)
         if not perm or sorted(perm) != list(range(1, n + 1)):
-            seen = [x for x in (perm or []) if 1 <= x <= n]
-            perm = seen + [x for x in range(1, n + 1) if x not in seen]
-        # position in shuffled list -> rank (1 = slowest)
-        ranked = sorted(range(n), key=lambda i: perm[i])
+            raise ValueError(f"{mid}: invalid or empty tempo permutation (refusing silent fallback)")
         tlo, thi = pack[mid]["director_constraints"]["tempo_range"]
-        before = []
-        for rank_pos, idx in enumerate(ranked):
-            k = by_id[ids[idx]]
-            before.append(k["director"]["tempo"])
-            k["director"]["tempo"] = round(tlo + (thi - tlo) * rank_pos / (n - 1), 3)
-        after = [by_id[ids[idx]]["director"]["tempo"] for idx in ranked]
-        t = [k["director"]["tension"] for k in (by_id[i] for i in ids)]
+        t = [by_id[i]["director"]["tension"] for i in ids]
+        before = [by_id[i]["director"]["tempo"] for i in ids]
+        # FIXED: perm[rank_pos] is the 1-based sentence number (slowest -> fastest)
+        for rank_pos, sent_num in enumerate(perm):
+            idx = sent_num - 1
+            by_id[ids[idx]]["director"]["tempo"] = round(tlo + (thi - tlo) * rank_pos / (n - 1), 3)
+        after = [by_id[i]["director"]["tempo"] for i in ids]
         report[mid] = {
             "r_before": round(corr(t, before), 4),
             "r_after": round(corr(t, after), 4),

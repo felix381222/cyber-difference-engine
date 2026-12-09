@@ -1,0 +1,306 @@
+{
+  "modules": 42,
+  "valid_24_perms": 42,
+  "empty_content": 0,
+  "total_tokens": 26752,
+  "mean_abs_r_after": 0.6086,
+  "max_positive_r_after": 0.9256,
+  "min_r_after": -0.2331,
+  "positive_r_over_030": 36,
+  "per_module": {
+    "MOD_ALARM_SHUTTER": {
+      "r_before_aligned": -0.0171,
+      "r_after_aligned": 0.9108,
+      "tempo_sd_after": 0.1204,
+      "slowest_text": "缆线轻轻荡着，红光顺着皮面滚，接头松松地垂着。",
+      "fastest_text": "滑环整个烧穿，警报与快门同时爆响，画面碎成横纹。"
+    },
+    "MOD_ARCHIVE_HOLD": {
+      "r_before_aligned": -0.4285,
+      "r_after_aligned": 0.8639,
+      "tempo_sd_after": 0.1686,
+      "slowest_text": "铰链旁的铅笔尖悬在磨损处上方。",
+      "fastest_text": "穿孔带忽然加速，读孔针追着孔位乱跳。"
+    },
+    "MOD_BREEZE_SWEEP": {
+      "r_before_aligned": 0.0529,
+      "r_after_aligned": 0.7313,
+      "tempo_sd_after": 0.1324,
+      "slowest_text": "膜片轻轻鼓起，光从薄处透出一片亮斑。",
+      "fastest_text": "指针撞上止钉弹回，整块表盘嗡地颤起来。"
+    },
+    "MOD_BRISK_RELAY": {
+      "r_before_aligned": 0.3799,
+      "r_after_aligned": 0.3009,
+      "tempo_sd_after": 0.1445,
+      "slowest_text": "刻度环缓缓回正，指针重新贴上零位。",
+      "fastest_text": "指针跳过最后一格，读数停在红线外侧。"
+    },
+    "MOD_CALIBRATION_SCAN": {
+      "r_before_aligned": 0.3744,
+      "r_after_aligned": 0.6425,
+      "tempo_sd_after": 0.1627,
+      "slowest_text": "闸门缓缓抬起，扫描尺的光带一寸寸推进焦面。",
+      "fastest_text": "游标被弹回起点，整条基准线重新变得模糊。"
+    },
+    "MOD_CHASE_STEP": {
+      "r_before_aligned": -0.0402,
+      "r_after_aligned": 0.4503,
+      "tempo_sd_after": 0.1505,
+      "slowest_text": "发条拧到尽头，脚步一停，整条弹簧都在抖。",
+      "fastest_text": "凸轮咬上最高点，脚步与轮廓之间只剩半格余量。"
+    },
+    "MOD_CHIME_CASCADE": {
+      "r_before_aligned": 0.3448,
+      "r_after_aligned": 0.7619,
+      "tempo_sd_after": 0.1324,
+      "slowest_text": "铜锤悬在铃舌上方，细线轻轻绷直。",
+      "fastest_text": "铃舌甩幅越过铜壁，清响连成一片碎浪。"
+    },
+    "MOD_COMPARE_SPLIT": {
+      "r_before_aligned": 0.2883,
+      "r_after_aligned": 0.3865,
+      "tempo_sd_after": 0.1627,
+      "slowest_text": "游标贴着标尺慢慢滑，主尺的零线始终停在起点。",
+      "fastest_text": "指针追着刻度盘跑了大半圈，最后一起慢下来。"
+    },
+    "MOD_CORE_OVERLOAD": {
+      "r_before_aligned": 0.0366,
+      "r_after_aligned": 0.611,
+      "tempo_sd_after": 0.1204,
+      "slowest_text": "活塞推到底又缓缓退回，缸体温度稳在中段。",
+      "fastest_text": "缆线被卡扣勒出一道浅痕，测力计稳定在绿区。"
+    },
+    "MOD_CROWD_DRIFT": {
+      "r_before_aligned": -0.1212,
+      "r_after_aligned": 0.604,
+      "tempo_sd_after": 0.1655,
+      "slowest_text": "膜片随着人流的呼吸微微陷下去，又慢慢鼓回来。",
+      "fastest_text": "膜片被挤到极限，边缘渗出一层细密的汗光。"
+    },
+    "MOD_DATA_UNFOLD": {
+      "r_before_aligned": -0.0575,
+      "r_after_aligned": 0.3646,
+      "tempo_sd_after": 0.1535,
+      "slowest_text": "指针在刻度盘上滑过半格，读数停在那里，等着被确认。",
+      "fastest_text": "指针猛地弹到红区尽头，撞上止钉，抖了两下就定住。"
+    },
+    "MOD_DIAGRAM_PAN": {
+      "r_before_aligned": -0.0804,
+      "r_after_aligned": 0.6894,
+      "tempo_sd_after": 0.1627,
+      "slowest_text": "表盘上的玻璃蒙了雾，里面那根针还在走。",
+      "fastest_text": "膜片鼓到极限，边缘泛出细密的白色纹路。"
+    },
+    "MOD_DISCOVERY_IRIS": {
+      "r_before_aligned": 0.0506,
+      "r_after_aligned": 0.6271,
+      "tempo_sd_after": 0.1535,
+      "slowest_text": "他缓缓放下闸门，缝隙收成一道细线。",
+      "fastest_text": "闩一抽，整扇闸门朝外砸下去，灰尘先涌出来。"
+    },
+    "MOD_DROP_HARD_CUT": {
+      "r_before_aligned": -0.2011,
+      "r_after_aligned": 0.8947,
+      "tempo_sd_after": 0.1204,
+      "slowest_text": "膜片松了压边，慢慢塌下去，贴在了底座上。",
+      "fastest_text": "滚珠从轴承里挤出来，坠落时撞翻一排零件盒。"
+    },
+    "MOD_EMPTY_PLATFORM": {
+      "r_before_aligned": 0.1172,
+      "r_after_aligned": 0.5974,
+      "tempo_sd_after": 0.1686,
+      "slowest_text": "齿轮咬合前留着一线缝，指尖悬在上方。",
+      "fastest_text": "缆线整根抽出来，绞盘空转着散架。"
+    },
+    "MOD_FRACTURE_GLITCH": {
+      "r_before_aligned": 0.2299,
+      "r_after_aligned": 0.7659,
+      "tempo_sd_after": 0.1204,
+      "slowest_text": "铰链咬住最后一毫米，盖板边缘的横裂停在那里。",
+      "fastest_text": "铰链崩开的一瞬，整扇盖板横飞出去砸穿护栏。"
+    },
+    "MOD_GEAR_DEMONSTRATION": {
+      "r_before_aligned": 0.0741,
+      "r_after_aligned": 0.8053,
+      "tempo_sd_after": 0.1627,
+      "slowest_text": "游标刚对齐零线，手指悬在尺面上方等一个稳当的时机。",
+      "fastest_text": "缆线发出第一声脆响，绞股一根根从外套里崩出来。"
+    },
+    "MOD_GEAR_LOCK_SNAP": {
+      "r_before_aligned": 0.1338,
+      "r_after_aligned": 0.7371,
+      "tempo_sd_after": 0.1204,
+      "slowest_text": "铰链缓慢合拢，门缝里的光被削成一条线。",
+      "fastest_text": "缆线整束崩散，钢索头弹到墙角还在跳！"
+    },
+    "MOD_IMPACT_RECOIL": {
+      "r_before_aligned": 0.1425,
+      "r_after_aligned": 0.9256,
+      "tempo_sd_after": 0.1204,
+      "slowest_text": "皮碗吸住一口气，活塞自己慢慢爬回顶端。",
+      "fastest_text": "簧片抖成一片虚影，尖声直往耳道里钻！"
+    },
+    "MOD_KEYWORD_FOCUS": {
+      "r_before_aligned": -0.1032,
+      "r_after_aligned": 0.5239,
+      "tempo_sd_after": 0.1535,
+      "slowest_text": "闸门在水压下缓缓变形，钢梁上的焊号一点点拉长。",
+      "fastest_text": "缆线绷成直线然后弹断，断口旁的铅字全部立在光里。"
+    },
+    "MOD_LAYER_EXPLAIN": {
+      "r_before_aligned": 0.1925,
+      "r_after_aligned": 0.649,
+      "tempo_sd_after": 0.1627,
+      "slowest_text": "指针停在两条刻线正中，读数悬在中间打晃。",
+      "fastest_text": "细针在刻度盘上猛地弹回零位，表壳跟着一震。"
+    },
+    "MOD_LIGHT_SHUTTLE": {
+      "r_before_aligned": 0.1297,
+      "r_after_aligned": 0.3034,
+      "tempo_sd_after": 0.1445,
+      "slowest_text": "指针停在两站之间，候车的人开始看表盘。",
+      "fastest_text": "穿孔带被扯断，纸屑飞进灯箱，站牌一齐暗了。"
+    },
+    "MOD_LOCK_STARE": {
+      "r_before_aligned": 0.0944,
+      "r_after_aligned": 0.8313,
+      "tempo_sd_after": 0.1505,
+      "slowest_text": "指针压在红线前一毫米处，玻璃罩上凝着一层薄雾。",
+      "fastest_text": "膜片炸开，油雾喷满整面观察窗，指针瞬间归零。"
+    },
+    "MOD_MEMORY_DISSOLVE": {
+      "r_before_aligned": 0.0347,
+      "r_after_aligned": 0.8724,
+      "tempo_sd_after": 0.1535,
+      "slowest_text": "游标在刻度前停住，呼吸压得比秒针还轻。",
+      "fastest_text": "闸门连着槽口一起塌下，水漫过整条走道。"
+    },
+    "MOD_NEEDLE_CREEP": {
+      "r_before_aligned": 0.3847,
+      "r_after_aligned": 0.8063,
+      "tempo_sd_after": 0.1686,
+      "slowest_text": "指针悬在刻度边缘，红区还隔着两格。",
+      "fastest_text": "铰链整根拔出，门板砸落，连带支架一起倒。"
+    },
+    "MOD_NIGHT_WATCH": {
+      "r_before_aligned": -0.287,
+      "r_after_aligned": 0.8624,
+      "tempo_sd_after": 0.1835,
+      "slowest_text": "缆线垂在夜风里，灯罩下透出一圈毛边的光。",
+      "fastest_text": "穿孔带整条被卷进去，远处的灯光彻底乱了。"
+    },
+    "MOD_PLAYFUL_TICK": {
+      "r_before_aligned": 0.0964,
+      "r_after_aligned": 0.0718,
+      "tempo_sd_after": 0.1445,
+      "slowest_text": "游标卡在两道刻线之间，手指推着它慢慢滑过去。",
+      "fastest_text": "活塞在缸里来回冲刺，节奏快得像在打拍子。"
+    },
+    "MOD_PRESSURE_HOLD": {
+      "r_before_aligned": 0.1667,
+      "r_after_aligned": 0.7345,
+      "tempo_sd_after": 0.1686,
+      "slowest_text": "穿孔带垂在读头下方，齿孔对齐后停住。",
+      "fastest_text": "气压顶起膜片，指针扫过整圈刻度。"
+    },
+    "MOD_PROCESS_STEP": {
+      "r_before_aligned": -0.4656,
+      "r_after_aligned": 0.7991,
+      "tempo_sd_after": 0.1627,
+      "slowest_text": "指针贴着零位，轴心先渗出一层薄汗。",
+      "fastest_text": "整排齿牙连锁剥落，传动箱彻底哑了。"
+    },
+    "MOD_QUICK_SORT": {
+      "r_before_aligned": -0.0398,
+      "r_after_aligned": -0.2331,
+      "tempo_sd_after": 0.1445,
+      "slowest_text": "缆线在拐角处磨出毛边，纤维一根根往外散。",
+      "fastest_text": "缆线绷直的一刹那，整排卡爪齐齐落下。"
+    },
+    "MOD_QUIET_DRIFT": {
+      "r_before_aligned": -0.1619,
+      "r_after_aligned": 0.7846,
+      "tempo_sd_after": 0.1686,
+      "slowest_text": "缆线垂在风里，末端的铜扣轻轻碰着栏杆。",
+      "fastest_text": "闸门升到一半，水流把整条槽道推得发白。"
+    },
+    "MOD_RAIN_SLOW_PUSH": {
+      "r_before_aligned": 0.2857,
+      "r_after_aligned": 0.1935,
+      "tempo_sd_after": 0.1835,
+      "slowest_text": "指针缓慢扫过刻度盘，像在数雨滴落下的次数。",
+      "fastest_text": "缆线绷紧到最后一缕铜丝，雨声盖过纤维断裂。"
+    },
+    "MOD_REVEAL_SCALE": {
+      "r_before_aligned": 0.0865,
+      "r_after_aligned": 0.0824,
+      "tempo_sd_after": 0.1535,
+      "slowest_text": "活塞缓缓回程，液压杆拉出十米的行程。",
+      "fastest_text": "穿孔带断裂，整排机柜同时沉进黑暗。"
+    },
+    "MOD_ROUTINE_PULSE": {
+      "r_before_aligned": -0.1294,
+      "r_after_aligned": -0.0798,
+      "tempo_sd_after": 0.1655,
+      "slowest_text": "阀芯拧到底，一天的供水就这样交出去。",
+      "fastest_text": "齿轮组咬住最后一格，整排滚筒同时转起来。"
+    },
+    "MOD_SEQUENCE_BUILD": {
+      "r_before_aligned": 0.2324,
+      "r_after_aligned": 0.8019,
+      "tempo_sd_after": 0.1655,
+      "slowest_text": "绞盘锁扣合上，缆线安静地垂在架子上。",
+      "fastest_text": "指针跳过整格刻度，读数一下偏出窗口。"
+    },
+    "MOD_SHADOW_APPROACH": {
+      "r_before_aligned": -0.1011,
+      "r_after_aligned": 0.8007,
+      "tempo_sd_after": 0.1686,
+      "slowest_text": "指针停在刻度盘第七格，影子盖住了余下的数。",
+      "fastest_text": "闸门整扇砸落，水声瞬间吞掉了阀门后面的走道。"
+    },
+    "MOD_SIGNAL_TRACE": {
+      "r_before_aligned": 0.1183,
+      "r_after_aligned": 0.7573,
+      "tempo_sd_after": 0.1535,
+      "slowest_text": "弹簧慢慢松开，刻度盘上的数字停在旧位置。",
+      "fastest_text": "探针卡在导轨尽头，线圈烧出一圈焦痕。"
+    },
+    "MOD_SILENT_COUNTDOWN": {
+      "r_before_aligned": 0.0693,
+      "r_after_aligned": 0.7794,
+      "tempo_sd_after": 0.1686,
+      "slowest_text": "指针在刻度前停住，像在等谁先开口。",
+      "fastest_text": "穿孔带缠进滚轮，一路把后面的纸带全撕开。"
+    },
+    "MOD_SNOW_WIDE": {
+      "r_before_aligned": -0.185,
+      "r_after_aligned": 0.4217,
+      "tempo_sd_after": 0.1686,
+      "slowest_text": "齿轮在雪面下缓慢咬合，一圈才挪动半格。",
+      "fastest_text": "游标滑过整条导轨，雪野在它后面退成远景。"
+    },
+    "MOD_TRANSIT_TRACK": {
+      "r_before_aligned": -0.3187,
+      "r_after_aligned": 0.6073,
+      "tempo_sd_after": 0.1655,
+      "slowest_text": "指针稳稳压在绿线上，读数随车流一起慢慢爬升。",
+      "fastest_text": "铰链松了半圈，膜片在气压里发抖，货件擦着边挤过去。"
+    },
+    "MOD_TURN_REVERSE": {
+      "r_before_aligned": 0.0368,
+      "r_after_aligned": 0.799,
+      "tempo_sd_after": 0.1505,
+      "slowest_text": "游标推到零位，转身确认副尺上也对得齐。",
+      "fastest_text": "罗盘针乱转不停，回头时四面都成了同一个方向。"
+    },
+    "MOD_VALVE_TREMOR": {
+      "r_before_aligned": 0.2526,
+      "r_after_aligned": -0.0957,
+      "tempo_sd_after": 0.1505,
+      "slowest_text": "膜片随着气压轻轻鼓动，边缘还贴得很平。",
+      "fastest_text": "穿孔带从读头下飞速滑过，孔位对得整整齐齐。"
+    }
+  }
+}

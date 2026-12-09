@@ -3,12 +3,12 @@ import json, random, re, statistics as st
 from collections import Counter
 from pathlib import Path
 
-DIR = Path(r"D:\Spectaculum\Baroque\corpus_v04")
+DIR = Path(__file__).resolve().parent.parent
 SRC = DIR / "ds_v06/kernels_split_v06b.jsonl"
 RUN = DIR / "ds_v06/rewrite_out.jsonl"
 OUT = DIR / "ds_v06/kernels_split_v06c.jsonl"
 REPORT = DIR / "ds_v06/rewrite_report.json"
-PACK = Path(r"D:\Spectaculum\Baroque\difference_engine\pack_src\scripts.json")
+PACK = Path(__file__).resolve().parents[2] / "difference_engine" / "pack_src" / "scripts.json"
 SEED = 20261211
 
 GW = {"HIGH_IMPACT_STRIKE": (0.62, 0.98), "SUSPENSE_HOLD": (0.55, 0.91),

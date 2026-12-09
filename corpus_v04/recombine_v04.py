@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Step 2 (v0.4): Neutral scene (60/15/15) & outer-frame (>=8/slot) recombination.
 
 Produces 10,000 documents (~42,000 beats) in diffengine.beats.v2 schema:
@@ -529,7 +529,8 @@ def main() -> None:
     for extra in ("probe", "counterexamples"):
         p = OUT_DIR / f"{extra}.jsonl"
         if p.exists():
-            raw = p.read_bytes()
+            raw = p.read_bytes().replace(b"\r\n", b"\n")
+            p.write_bytes(raw)
             erows = [json.loads(l) for l in raw.decode("utf-8").splitlines() if l.strip()]
             summary[extra] = {
                 "docs": len(erows),

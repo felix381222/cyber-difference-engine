@@ -1,0 +1,20 @@
+{
+  "rewritten_kernels": 188,
+  "affected_modules": 36,
+  "unique_texts": 1008,
+  "banned_stems_remaining": 0,
+  "c6_positive_over_030": 0,
+  "c6_coupled_modules": [],
+  "c6_max_positive_r": 0.2377,
+  "c6_mean_abs_r": 0.229,
+  "c10_mean_rho": 0.6557,
+  "c10_weak_modules": [
+    "MOD_TURN_REVERSE"
+  ],
+  "tokens": {
+    "gen": 41883,
+    "tempo_rank": 24995,
+    "tension_audit": 25163,
+    "total": 92041
+  }
+}

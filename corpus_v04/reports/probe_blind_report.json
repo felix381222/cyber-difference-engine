@@ -4,50 +4,50 @@
   "probe_beats": 900,
   "constant_baseline": {
     "test": {
-      "tension_mae": 0.1861,
-      "tempo_mae": 0.2102
+      "tension_mae": 0.1878,
+      "tempo_mae": 0.2134
     },
     "probe": {
-      "tension_mae": 0.243,
-      "tempo_mae": 0.2502
+      "tension_mae": 0.2427,
+      "tempo_mae": 0.2513
     }
   },
   "tfidf_ridge_char_1_3gram": {
-    "vocab_size": 29038,
+    "vocab_size": 21659,
     "test": {
-      "tension_mae": 0.1734,
-      "tension_pearson_r": 0.3127,
-      "tempo_mae": 0.1696,
-      "tempo_pearson_r": 0.5415,
-      "ablation_masked_tension_mae": 0.1896,
-      "ablation_delta_mae": 0.0162
+      "tension_mae": 0.1785,
+      "tension_pearson_r": 0.3775,
+      "tempo_mae": 0.1345,
+      "tempo_pearson_r": 0.7156,
+      "ablation_masked_tension_mae": 0.1925,
+      "ablation_delta_mae": 0.014
     },
     "probe": {
-      "tension_mae": 0.2105,
-      "tension_pearson_r": 0.5109,
-      "tempo_mae": 0.2042,
-      "tempo_pearson_r": 0.5256
+      "tension_mae": 0.2113,
+      "tension_pearson_r": 0.5251,
+      "tempo_mae": 0.2003,
+      "tempo_pearson_r": 0.6127
     },
-    "probe_vs_test_tension_mae_ratio": 1.2138,
-    "probe_vs_test_tempo_mae_ratio": 1.2045,
+    "probe_vs_test_tension_mae_ratio": 1.1833,
+    "probe_vs_test_tempo_mae_ratio": 1.4893,
     "v04_plan_risk_trigger_gt_1_50": false
   },
   "naive_bayes_char_1_3gram": {
     "test": {
-      "shot_scale_macro_f1": 0.378,
-      "mood_macro_f1": 0.3581,
-      "module_acceptable_hit_rate": 0.125
+      "shot_scale_macro_f1": 0.4855,
+      "mood_macro_f1": 0.4536,
+      "module_acceptable_hit_rate": 0.0952
     },
     "probe": {
-      "shot_scale_macro_f1": 0.2487,
-      "mood_macro_f1": 0.2815,
-      "module_acceptable_hit_rate": 0.1667
+      "shot_scale_macro_f1": 0.303,
+      "mood_macro_f1": 0.4022,
+      "module_acceptable_hit_rate": 0.0633
     }
   },
   "lexical_rule_baseline": {
     "test": {
-      "tension_mae": 0.1911,
-      "tempo_mae": 0.1929
+      "tension_mae": 0.2212,
+      "tempo_mae": 0.1692
     },
     "probe": {
       "tension_mae": 0.1803,
@@ -55,34 +55,34 @@
     }
   },
   "counterexamples_tension_direction": {
-    "correct": 32,
+    "correct": 27,
     "evaluated_pairs": 38,
-    "accuracy": 0.8421
+    "accuracy": 0.7105
   },
   "probe_by_style": {
     "cyber_monologue": {
       "beats": 225,
-      "ridge_tension_mae": 0.2039,
-      "ridge_tempo_mae": 0.2219,
-      "const_tension_mae": 0.2496
+      "ridge_tension_mae": 0.1986,
+      "ridge_tempo_mae": 0.198,
+      "const_tension_mae": 0.2501
     },
     "narrative": {
       "beats": 225,
-      "ridge_tension_mae": 0.2393,
-      "ridge_tempo_mae": 0.1968,
-      "const_tension_mae": 0.2488
+      "ridge_tension_mae": 0.253,
+      "ridge_tempo_mae": 0.226,
+      "const_tension_mae": 0.2482
     },
     "poetry": {
       "beats": 225,
-      "ridge_tension_mae": 0.235,
-      "ridge_tempo_mae": 0.2214,
-      "const_tension_mae": 0.2722
+      "ridge_tension_mae": 0.216,
+      "ridge_tempo_mae": 0.2073,
+      "const_tension_mae": 0.2717
     },
     "popular_science": {
       "beats": 225,
-      "ridge_tension_mae": 0.1639,
-      "ridge_tempo_mae": 0.1768,
-      "const_tension_mae": 0.2014
+      "ridge_tension_mae": 0.1775,
+      "ridge_tempo_mae": 0.1698,
+      "const_tension_mae": 0.201
     }
   }
 }

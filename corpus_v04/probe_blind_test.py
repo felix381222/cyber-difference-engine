@@ -30,7 +30,7 @@ if hasattr(sys.stderr, "reconfigure"):
 
 HERE = Path(__file__).resolve().parent
 DATA_DIR = HERE / "data_v04"
-SPLIT_KERNELS = HERE / "kernels_split_v04.jsonl"
+SPLIT_KERNELS = HERE / ("ds_v06/kernels_split_v06d.jsonl" if (HERE / "ds_v06/kernels_split_v06d.jsonl").exists() else "kernels_split_v04.jsonl")
 OUT_REPORT = HERE / "reports" / "probe_blind_report.json"
 
 PUNCT = set(" \t\r\n“”‘’（）()《》—-。！？，、；：／")

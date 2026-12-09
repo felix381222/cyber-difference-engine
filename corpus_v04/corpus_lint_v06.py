@@ -21,7 +21,7 @@ DATA = HERE / "data_v04"
 KERNELS = HERE / "ds_v06/kernels_split_v06d.jsonl"
 RULE = HERE / "ds_v06/split_rule_v06.json"
 RHO = HERE / "ds_v06/audit_rho.json"
-PACK = Path(r"D:\Spectaculum\Baroque\difference_engine\pack_src\scripts.json")
+PACK = HERE.parent / "difference_engine" / "pack_src" / "scripts.json"
 OUT = HERE / "reports/c1_c18_report_v06.json"
 
 GROUP_WINDOWS = {

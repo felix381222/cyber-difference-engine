@@ -26,7 +26,7 @@ if hasattr(sys.stderr, "reconfigure"):
 
 HERE = Path(__file__).resolve().parent
 DATA_DIR = HERE / "data_v04"
-SPLIT_KERNELS = HERE / "kernels_split_v04.jsonl"
+SPLIT_KERNELS = HERE / ("ds_v06/kernels_split_v06d.jsonl" if (HERE / "ds_v06/kernels_split_v06d.jsonl").exists() else "kernels_split_v04.jsonl")
 OUT_JSONL = HERE / "reports" / "human_audit_100.jsonl"
 OUT_CSV = HERE / "reports" / "human_audit_100.csv"
 OUT_MD = HERE / "reports" / "human_audit_100.md"
