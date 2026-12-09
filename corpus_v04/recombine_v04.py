@@ -363,11 +363,13 @@ def u16len(value: str) -> int:
 
 
 def clean_join(frame: str, place: str, event_text: str) -> str:
-    # Strip trailing period from event_text because every frame already ends with '。'
-    ev = event_text.rstrip("。")
+    # Normalise stray punctuation: some kernels were emitted as "...，" or "...，。"
+    ev = event_text.replace("，。", "。").replace(",。", "。").rstrip("。")
     out = frame.format(p=place, event=ev)
-    # Guard against accidental double punctuation
-    out = out.replace("。。", "。").replace("！。", "！").replace("？。", "？")
+    # Guard against accidental double punctuation introduced by splicing
+    for bad in ("，。", "；。", "：。", "、。", "。。", ",。", ";。"):
+        out = out.replace(bad, "。")
+    out = out.replace("！。", "！").replace("？。", "？")
     return out
 
 

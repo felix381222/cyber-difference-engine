@@ -36,7 +36,7 @@
         "strong": 11210,
         "weak": 11183
       },
-      "sha256": "b87fe440636218085c2ab1e1804cc8685fe9df086b67d043bdfd58d047db48fd"
+      "sha256": "67087b01a874057970c8ca3efe577abe9a1cb4144a175dba1db0dfce7bb4c8e4"
     },
     "validation": {
       "docs": 1000,
@@ -53,7 +53,7 @@
         "strong": 1400,
         "weak": 1397
       },
-      "sha256": "cf8f3771302d2ab0f822363a50b0578d11062d3853e0ed849c6456089fce1c53"
+      "sha256": "ba6fca28a7ae1b64307d38ee8f32061ee1b1e7f8d45c3fda24dda4278ad38ce6"
     },
     "test": {
       "docs": 1000,
@@ -70,17 +70,17 @@
         "strong": 1396,
         "weak": 1390
       },
-      "sha256": "6b993a86f243c4e4b7e8cc164e8d9619f1697e10da3b4c2b8f607834c54a40f3"
+      "sha256": "ab9ddb7353a52a8d75adb668f5f3e56e1f60dbb0c787483ad425e8b7065a1501"
     },
     "probe": {
       "docs": 300,
       "beats": 900,
-      "sha256": "2269e4b85b08a54d1e10ffb354a2d175499ac963a29d5c8a3fc89a08b4cc44cb"
+      "sha256": "e91114ab753cbc58e8a82e9e59a64dd6dc93d6cb9706399e0b1abf9a68b6b500"
     },
     "counterexamples": {
       "docs": 80,
       "beats": 240,
-      "sha256": "e22975efec60ddc74e4cc7c6492b9816389fd252e3364d47b1becfcec7ca8cb0"
+      "sha256": "486ee8da334c55d89667e299f4fb5e9a05dfd82195eb1ca90b481d6d86ecdbde"
     }
   }
 }
