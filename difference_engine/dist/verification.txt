@@ -1,0 +1,131 @@
+$ python3 dataset.py check
+{"counterexamples": {"beats": 60, "rows": 20, "styles": {"cyber_monologue": 4, "narrative": 8, "poetry": 4, "popular_science": 4}}, "test": {"beats": 4614, "rows": 1000, "styles": {"cyber_monologue": 250, "narrative": 250, "poetry": 250, "popular_science": 250}}, "train": {"beats": 35385, "rows": 8000, "styles": {"cyber_monologue": 2000, "narrative": 2000, "poetry": 2000, "popular_science": 2000}}, "validation": {"beats": 4219, "rows": 1000, "styles": {"cyber_monologue": 250, "narrative": 250, "poetry": 250, "popular_science": 250}}}
+
+$ python3 diffpack.py lint pack_src
+{"assets": 1, "coverage_points": 667, "groups": 7, "min_safe_successors": 4, "modules": 42, "primitives": 60, "shaders": 1, "themes": 3}
+
+$ python3 diffpack.py build pack_src dist/cyber-difference-engine.diffpack
+{"assets": 1, "coverage_points": 667, "groups": 7, "min_safe_successors": 4, "modules": 42, "output": "dist/cyber-difference-engine.diffpack", "primitives": 60, "sha256": "21f196eeea0374ddf355688767c79d7699a7cf18acf18f411e5da2458ad3307f", "shaders": 1, "themes": 3}
+
+$ python3 diffpack.py verify dist/cyber-difference-engine.diffpack
+{"assets": 1, "coverage_points": 667, "groups": 7, "min_safe_successors": 4, "modules": 42, "pack_id": "cyber-difference-engine", "primitives": 60, "sha256": "21f196eeea0374ddf355688767c79d7699a7cf18acf18f411e5da2458ad3307f", "shaders": 1, "themes": 3}
+
+$ python3 verify_integration.py dist/cyber-difference-engine.diffpack data
+{
+  "splits": {
+    "train": {
+      "documents": 8000,
+      "beats": 35385,
+      "styles": {
+        "cyber_monologue": 2000,
+        "narrative": 2000,
+        "poetry": 2000,
+        "popular_science": 2000
+      },
+      "modules_observed": 42
+    },
+    "validation": {
+      "documents": 1000,
+      "beats": 4219,
+      "styles": {
+        "cyber_monologue": 250,
+        "narrative": 250,
+        "poetry": 250,
+        "popular_science": 250
+      },
+      "modules_observed": 42
+    },
+    "test": {
+      "documents": 1000,
+      "beats": 4614,
+      "styles": {
+        "cyber_monologue": 250,
+        "narrative": 250,
+        "poetry": 250,
+        "popular_science": 250
+      },
+      "modules_observed": 42
+    }
+  },
+  "beat_count": 44218,
+  "tension_tempo_pearson_r": 0.148,
+  "quadrant_beat_counts": {
+    "high_tension_low_tempo": 6356,
+    "low_tension_high_tempo": 7613,
+    "high_tension_high_tempo": 6894,
+    "low_tension_low_tempo": 15511
+  },
+  "modules_in_pack": 42,
+  "modules_observed": 42,
+  "unobserved_module_ids": [],
+  "module_beat_counts": {
+    "MOD_ALARM_SHUTTER": 848,
+    "MOD_ARCHIVE_HOLD": 1604,
+    "MOD_BREEZE_SWEEP": 1248,
+    "MOD_BRISK_RELAY": 1264,
+    "MOD_CALIBRATION_SCAN": 1022,
+    "MOD_CHASE_STEP": 700,
+    "MOD_CHIME_CASCADE": 1312,
+    "MOD_COMPARE_SPLIT": 934,
+    "MOD_CORE_OVERLOAD": 840,
+    "MOD_CROWD_DRIFT": 655,
+    "MOD_DATA_UNFOLD": 914,
+    "MOD_DIAGRAM_PAN": 992,
+    "MOD_DISCOVERY_IRIS": 862,
+    "MOD_DROP_HARD_CUT": 830,
+    "MOD_EMPTY_PLATFORM": 1658,
+    "MOD_FRACTURE_GLITCH": 900,
+    "MOD_GEAR_DEMONSTRATION": 959,
+    "MOD_GEAR_LOCK_SNAP": 861,
+    "MOD_IMPACT_RECOIL": 874,
+    "MOD_KEYWORD_FOCUS": 985,
+    "MOD_LAYER_EXPLAIN": 985,
+    "MOD_LIGHT_SHUTTLE": 1218,
+    "MOD_LOCK_STARE": 1033,
+    "MOD_MEMORY_DISSOLVE": 950,
+    "MOD_NEEDLE_CREEP": 1092,
+    "MOD_NIGHT_WATCH": 1591,
+    "MOD_PLAYFUL_TICK": 1304,
+    "MOD_PRESSURE_HOLD": 1027,
+    "MOD_PROCESS_STEP": 979,
+    "MOD_QUICK_SORT": 1267,
+    "MOD_QUIET_DRIFT": 1642,
+    "MOD_RAIN_SLOW_PUSH": 1598,
+    "MOD_REVEAL_SCALE": 914,
+    "MOD_ROUTINE_PULSE": 649,
+    "MOD_SEQUENCE_BUILD": 647,
+    "MOD_SHADOW_APPROACH": 1055,
+    "MOD_SIGNAL_TRACE": 969,
+    "MOD_SILENT_COUNTDOWN": 1040,
+    "MOD_SNOW_WIDE": 1524,
+    "MOD_TRANSIT_TRACK": 690,
+    "MOD_TURN_REVERSE": 673,
+    "MOD_VALVE_TREMOR": 1109
+  }
+}
+
+$ python3 -m unittest discover -v
+test_checked_in_dataset_at_user_entry_point (test_dataset.DatasetTests.test_checked_in_dataset_at_user_entry_point) ... ok
+test_deterministic_regeneration_and_fail_on_corruption (test_dataset.DatasetTests.test_deterministic_regeneration_and_fail_on_corruption) ... ok
+test_padding_units_and_grouped_minimal_pairs (test_dataset.DatasetTests.test_padding_units_and_grouped_minimal_pairs) ... ok
+test_schema_rejects_label_and_offset_mutations (test_dataset.DatasetTests.test_schema_rejects_label_and_offset_mutations) ... ok
+test_tension_tempo_decoupled_across_quadrants (test_dataset.DatasetTests.test_tension_tempo_decoupled_across_quadrants) ... ok
+test_archive_tamper_and_duplicate_rejected (test_diffpack.PackTest.test_archive_tamper_and_duplicate_rejected) ... ok
+test_bad_lexicon_reference_rejected (test_diffpack.PackTest.test_bad_lexicon_reference_rejected) ... ok
+test_binding_allowed_string_and_numeric (test_diffpack.PackTest.test_binding_allowed_string_and_numeric) ... ok
+test_binding_disallows_calls_and_unknown_vars (test_diffpack.PackTest.test_binding_disallows_calls_and_unknown_vars) ... ok
+test_closing_nonzero_transition_requires_matrix_change (test_diffpack.PackTest.test_closing_nonzero_transition_requires_matrix_change) ... ok
+test_cross_track_lookup_rejected (test_diffpack.PackTest.test_cross_track_lookup_rejected) ... ok
+test_density_budget_is_hard (test_diffpack.PackTest.test_density_budget_is_hard) ... ok
+test_deterministic_binary_and_verify (test_diffpack.PackTest.test_deterministic_binary_and_verify) ... ok
+test_grain_shader_requires_utime (test_diffpack.PackTest.test_grain_shader_requires_utime) ... ok
+test_legal_static_edge_not_enough_under_cooldowns (test_diffpack.PackTest.test_legal_static_edge_not_enough_under_cooldowns) ... ok
+test_model_payload_and_escape_path_rejected (test_diffpack.PackTest.test_model_payload_and_escape_path_rejected) ... ok
+test_quiet_breather_modules_stay_low_tension (test_diffpack.PackTest.test_quiet_breather_modules_stay_low_tension) ... ok
+test_source_assets_have_no_external_links (test_diffpack.PackTest.test_source_assets_have_no_external_links) ... ok
+test_tiny_continuous_hole_is_detected (test_diffpack.PackTest.test_tiny_continuous_hole_is_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 5.726s
+
+OK

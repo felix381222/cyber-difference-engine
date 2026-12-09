@@ -1,0 +1,780 @@
+{
+  "keywords": {
+    "锁死": [
+      {
+        "module_id": "MOD_GEAR_LOCK_SNAP",
+        "weight": 0.92
+      }
+    ],
+    "咬合": [
+      {
+        "module_id": "MOD_GEAR_LOCK_SNAP",
+        "weight": 0.74
+      }
+    ],
+    "卡死": [
+      {
+        "module_id": "MOD_GEAR_LOCK_SNAP",
+        "weight": 0.56
+      }
+    ],
+    "撞击": [
+      {
+        "module_id": "MOD_IMPACT_RECOIL",
+        "weight": 0.92
+      }
+    ],
+    "砸中": [
+      {
+        "module_id": "MOD_IMPACT_RECOIL",
+        "weight": 0.74
+      }
+    ],
+    "反冲": [
+      {
+        "module_id": "MOD_IMPACT_RECOIL",
+        "weight": 0.56
+      }
+    ],
+    "警报": [
+      {
+        "module_id": "MOD_ALARM_SHUTTER",
+        "weight": 0.92
+      }
+    ],
+    "警示灯": [
+      {
+        "module_id": "MOD_ALARM_SHUTTER",
+        "weight": 0.74
+      }
+    ],
+    "告警": [
+      {
+        "module_id": "MOD_ALARM_SHUTTER",
+        "weight": 0.56
+      }
+    ],
+    "过载": [
+      {
+        "module_id": "MOD_CORE_OVERLOAD",
+        "weight": 0.92
+      }
+    ],
+    "超载": [
+      {
+        "module_id": "MOD_CORE_OVERLOAD",
+        "weight": 0.74
+      }
+    ],
+    "熔断": [
+      {
+        "module_id": "MOD_CORE_OVERLOAD",
+        "weight": 0.56
+      }
+    ],
+    "破裂": [
+      {
+        "module_id": "MOD_FRACTURE_GLITCH",
+        "weight": 0.92
+      }
+    ],
+    "崩塌": [
+      {
+        "module_id": "MOD_FRACTURE_GLITCH",
+        "weight": 0.74
+      }
+    ],
+    "裂开": [
+      {
+        "module_id": "MOD_FRACTURE_GLITCH",
+        "weight": 0.56
+      }
+    ],
+    "坠落": [
+      {
+        "module_id": "MOD_DROP_HARD_CUT",
+        "weight": 0.92
+      }
+    ],
+    "落下": [
+      {
+        "module_id": "MOD_DROP_HARD_CUT",
+        "weight": 0.74
+      }
+    ],
+    "脱落": [
+      {
+        "module_id": "MOD_DROP_HARD_CUT",
+        "weight": 0.56
+      }
+    ],
+    "雨": [
+      {
+        "module_id": "MOD_RAIN_SLOW_PUSH",
+        "weight": 0.92
+      }
+    ],
+    "雨滴": [
+      {
+        "module_id": "MOD_RAIN_SLOW_PUSH",
+        "weight": 0.74
+      }
+    ],
+    "冷雨": [
+      {
+        "module_id": "MOD_RAIN_SLOW_PUSH",
+        "weight": 0.56
+      }
+    ],
+    "站台": [
+      {
+        "module_id": "MOD_EMPTY_PLATFORM",
+        "weight": 0.92
+      }
+    ],
+    "空无一人": [
+      {
+        "module_id": "MOD_EMPTY_PLATFORM",
+        "weight": 0.74
+      }
+    ],
+    "月台": [
+      {
+        "module_id": "MOD_EMPTY_PLATFORM",
+        "weight": 0.56
+      }
+    ],
+    "档案旧页": [
+      {
+        "module_id": "MOD_ARCHIVE_HOLD",
+        "weight": 0.92
+      }
+    ],
+    "台账": [
+      {
+        "module_id": "MOD_ARCHIVE_HOLD",
+        "weight": 0.74
+      }
+    ],
+    "旧卷": [
+      {
+        "module_id": "MOD_ARCHIVE_HOLD",
+        "weight": 0.56
+      }
+    ],
+    "静默": [
+      {
+        "module_id": "MOD_QUIET_DRIFT",
+        "weight": 0.92
+      }
+    ],
+    "安静": [
+      {
+        "module_id": "MOD_QUIET_DRIFT",
+        "weight": 0.74
+      }
+    ],
+    "停顿": [
+      {
+        "module_id": "MOD_QUIET_DRIFT",
+        "weight": 0.56
+      }
+    ],
+    "下雪": [
+      {
+        "module_id": "MOD_SNOW_WIDE",
+        "weight": 0.92
+      }
+    ],
+    "雪地": [
+      {
+        "module_id": "MOD_SNOW_WIDE",
+        "weight": 0.74
+      }
+    ],
+    "白霜": [
+      {
+        "module_id": "MOD_SNOW_WIDE",
+        "weight": 0.56
+      }
+    ],
+    "深夜": [
+      {
+        "module_id": "MOD_NIGHT_WATCH",
+        "weight": 0.92
+      }
+    ],
+    "值守": [
+      {
+        "module_id": "MOD_NIGHT_WATCH",
+        "weight": 0.74
+      }
+    ],
+    "远灯": [
+      {
+        "module_id": "MOD_NIGHT_WATCH",
+        "weight": 0.56
+      }
+    ],
+    "终于看见": [
+      {
+        "module_id": "MOD_DISCOVERY_IRIS",
+        "weight": 0.92
+      }
+    ],
+    "显露": [
+      {
+        "module_id": "MOD_DISCOVERY_IRIS",
+        "weight": 0.74
+      }
+    ],
+    "浮现": [
+      {
+        "module_id": "MOD_DISCOVERY_IRIS",
+        "weight": 0.56
+      }
+    ],
+    "全貌": [
+      {
+        "module_id": "MOD_REVEAL_SCALE",
+        "weight": 0.92
+      }
+    ],
+    "原来这么大": [
+      {
+        "module_id": "MOD_REVEAL_SCALE",
+        "weight": 0.74
+      }
+    ],
+    "展开": [
+      {
+        "module_id": "MOD_REVEAL_SCALE",
+        "weight": 0.56
+      }
+    ],
+    "关键词": [
+      {
+        "module_id": "MOD_KEYWORD_FOCUS",
+        "weight": 0.92
+      }
+    ],
+    "写的是": [
+      {
+        "module_id": "MOD_KEYWORD_FOCUS",
+        "weight": 0.74
+      }
+    ],
+    "标记": [
+      {
+        "module_id": "MOD_KEYWORD_FOCUS",
+        "weight": 0.56
+      }
+    ],
+    "信号": [
+      {
+        "module_id": "MOD_SIGNAL_TRACE",
+        "weight": 0.92
+      }
+    ],
+    "追踪轨迹": [
+      {
+        "module_id": "MOD_SIGNAL_TRACE",
+        "weight": 0.74
+      }
+    ],
+    "痕迹": [
+      {
+        "module_id": "MOD_SIGNAL_TRACE",
+        "weight": 0.56
+      }
+    ],
+    "展开数据": [
+      {
+        "module_id": "MOD_DATA_UNFOLD",
+        "weight": 0.92
+      }
+    ],
+    "表格": [
+      {
+        "module_id": "MOD_DATA_UNFOLD",
+        "weight": 0.74
+      }
+    ],
+    "密钥": [
+      {
+        "module_id": "MOD_DATA_UNFOLD",
+        "weight": 0.56
+      }
+    ],
+    "回想": [
+      {
+        "module_id": "MOD_MEMORY_DISSOLVE",
+        "weight": 0.92
+      }
+    ],
+    "当年": [
+      {
+        "module_id": "MOD_MEMORY_DISSOLVE",
+        "weight": 0.74
+      }
+    ],
+    "记起": [
+      {
+        "module_id": "MOD_MEMORY_DISSOLVE",
+        "weight": 0.56
+      }
+    ],
+    "齿轮比": [
+      {
+        "module_id": "MOD_GEAR_DEMONSTRATION",
+        "weight": 0.92
+      }
+    ],
+    "啮合过程": [
+      {
+        "module_id": "MOD_GEAR_DEMONSTRATION",
+        "weight": 0.74
+      }
+    ],
+    "转速": [
+      {
+        "module_id": "MOD_GEAR_DEMONSTRATION",
+        "weight": 0.56
+      }
+    ],
+    "示意图": [
+      {
+        "module_id": "MOD_DIAGRAM_PAN",
+        "weight": 0.92
+      }
+    ],
+    "沿着": [
+      {
+        "module_id": "MOD_DIAGRAM_PAN",
+        "weight": 0.74
+      }
+    ],
+    "剖面图": [
+      {
+        "module_id": "MOD_DIAGRAM_PAN",
+        "weight": 0.56
+      }
+    ],
+    "校准": [
+      {
+        "module_id": "MOD_CALIBRATION_SCAN",
+        "weight": 0.92
+      }
+    ],
+    "刻度": [
+      {
+        "module_id": "MOD_CALIBRATION_SCAN",
+        "weight": 0.74
+      }
+    ],
+    "读数": [
+      {
+        "module_id": "MOD_CALIBRATION_SCAN",
+        "weight": 0.56
+      }
+    ],
+    "分层": [
+      {
+        "module_id": "MOD_LAYER_EXPLAIN",
+        "weight": 0.92
+      }
+    ],
+    "上层": [
+      {
+        "module_id": "MOD_LAYER_EXPLAIN",
+        "weight": 0.74
+      }
+    ],
+    "下层": [
+      {
+        "module_id": "MOD_LAYER_EXPLAIN",
+        "weight": 0.56
+      }
+    ],
+    "流程": [
+      {
+        "module_id": "MOD_PROCESS_STEP",
+        "weight": 0.92
+      }
+    ],
+    "第一步": [
+      {
+        "module_id": "MOD_PROCESS_STEP",
+        "weight": 0.74
+      }
+    ],
+    "依次": [
+      {
+        "module_id": "MOD_PROCESS_STEP",
+        "weight": 0.56
+      }
+    ],
+    "相比": [
+      {
+        "module_id": "MOD_COMPARE_SPLIT",
+        "weight": 0.92
+      }
+    ],
+    "对照": [
+      {
+        "module_id": "MOD_COMPARE_SPLIT",
+        "weight": 0.74
+      }
+    ],
+    "比较": [
+      {
+        "module_id": "MOD_COMPARE_SPLIT",
+        "weight": 0.56
+      }
+    ],
+    "驶过": [
+      {
+        "module_id": "MOD_TRANSIT_TRACK",
+        "weight": 0.92
+      }
+    ],
+    "运送": [
+      {
+        "module_id": "MOD_TRANSIT_TRACK",
+        "weight": 0.74
+      }
+    ],
+    "轨道": [
+      {
+        "module_id": "MOD_TRANSIT_TRACK",
+        "weight": 0.56
+      }
+    ],
+    "追赶": [
+      {
+        "module_id": "MOD_CHASE_STEP",
+        "weight": 0.92
+      }
+    ],
+    "冲过去": [
+      {
+        "module_id": "MOD_CHASE_STEP",
+        "weight": 0.74
+      }
+    ],
+    "飞奔": [
+      {
+        "module_id": "MOD_CHASE_STEP",
+        "weight": 0.56
+      }
+    ],
+    "循环": [
+      {
+        "module_id": "MOD_ROUTINE_PULSE",
+        "weight": 0.92
+      }
+    ],
+    "每隔": [
+      {
+        "module_id": "MOD_ROUTINE_PULSE",
+        "weight": 0.74
+      }
+    ],
+    "重复": [
+      {
+        "module_id": "MOD_ROUTINE_PULSE",
+        "weight": 0.56
+      }
+    ],
+    "回头": [
+      {
+        "module_id": "MOD_TURN_REVERSE",
+        "weight": 0.92
+      }
+    ],
+    "转身": [
+      {
+        "module_id": "MOD_TURN_REVERSE",
+        "weight": 0.74
+      }
+    ],
+    "折返": [
+      {
+        "module_id": "MOD_TURN_REVERSE",
+        "weight": 0.56
+      }
+    ],
+    "人群": [
+      {
+        "module_id": "MOD_CROWD_DRIFT",
+        "weight": 0.92
+      }
+    ],
+    "汇入": [
+      {
+        "module_id": "MOD_CROWD_DRIFT",
+        "weight": 0.74
+      }
+    ],
+    "散去": [
+      {
+        "module_id": "MOD_CROWD_DRIFT",
+        "weight": 0.56
+      }
+    ],
+    "累积": [
+      {
+        "module_id": "MOD_SEQUENCE_BUILD",
+        "weight": 0.92
+      }
+    ],
+    "渐快": [
+      {
+        "module_id": "MOD_SEQUENCE_BUILD",
+        "weight": 0.74
+      }
+    ],
+    "逐渐": [
+      {
+        "module_id": "MOD_SEQUENCE_BUILD",
+        "weight": 0.56
+      }
+    ],
+    "红区": [
+      {
+        "module_id": "MOD_NEEDLE_CREEP",
+        "weight": 0.72
+      }
+    ],
+    "指针": [
+      {
+        "module_id": "MOD_NEEDLE_CREEP",
+        "weight": 0.72
+      }
+    ],
+    "逼近": [
+      {
+        "module_id": "MOD_NEEDLE_CREEP",
+        "weight": 0.72
+      }
+    ],
+    "屏息": [
+      {
+        "module_id": "MOD_PRESSURE_HOLD",
+        "weight": 0.72
+      }
+    ],
+    "紧绷": [
+      {
+        "module_id": "MOD_PRESSURE_HOLD",
+        "weight": 0.72
+      }
+    ],
+    "蓄压": [
+      {
+        "module_id": "MOD_PRESSURE_HOLD",
+        "weight": 0.72
+      }
+    ],
+    "凝视": [
+      {
+        "module_id": "MOD_LOCK_STARE",
+        "weight": 0.72
+      }
+    ],
+    "临界": [
+      {
+        "module_id": "MOD_LOCK_STARE",
+        "weight": 0.72
+      }
+    ],
+    "发烫": [
+      {
+        "module_id": "MOD_LOCK_STARE",
+        "weight": 0.72
+      }
+    ],
+    "倒数": [
+      {
+        "module_id": "MOD_SILENT_COUNTDOWN",
+        "weight": 0.72
+      }
+    ],
+    "僵持": [
+      {
+        "module_id": "MOD_SILENT_COUNTDOWN",
+        "weight": 0.72
+      }
+    ],
+    "静候": [
+      {
+        "module_id": "MOD_SILENT_COUNTDOWN",
+        "weight": 0.72
+      }
+    ],
+    "微颤": [
+      {
+        "module_id": "MOD_VALVE_TREMOR",
+        "weight": 0.72
+      }
+    ],
+    "低鸣": [
+      {
+        "module_id": "MOD_VALVE_TREMOR",
+        "weight": 0.72
+      }
+    ],
+    "承压": [
+      {
+        "module_id": "MOD_VALVE_TREMOR",
+        "weight": 0.72
+      }
+    ],
+    "暗影": [
+      {
+        "module_id": "MOD_SHADOW_APPROACH",
+        "weight": 0.72
+      }
+    ],
+    "缓慢": [
+      {
+        "module_id": "MOD_SHADOW_APPROACH",
+        "weight": 0.72
+      }
+    ],
+    "压近": [
+      {
+        "module_id": "MOD_SHADOW_APPROACH",
+        "weight": 0.72
+      }
+    ],
+    "轻快": [
+      {
+        "module_id": "MOD_BRISK_RELAY",
+        "weight": 0.72
+      }
+    ],
+    "接力": [
+      {
+        "module_id": "MOD_BRISK_RELAY",
+        "weight": 0.72
+      }
+    ],
+    "利落": [
+      {
+        "module_id": "MOD_BRISK_RELAY",
+        "weight": 0.72
+      }
+    ],
+    "欢快": [
+      {
+        "module_id": "MOD_PLAYFUL_TICK",
+        "weight": 0.72
+      }
+    ],
+    "跳动": [
+      {
+        "module_id": "MOD_PLAYFUL_TICK",
+        "weight": 0.72
+      }
+    ],
+    "小跑": [
+      {
+        "module_id": "MOD_PLAYFUL_TICK",
+        "weight": 0.72
+      }
+    ],
+    "分拣": [
+      {
+        "module_id": "MOD_QUICK_SORT",
+        "weight": 0.72
+      }
+    ],
+    "飞速": [
+      {
+        "module_id": "MOD_QUICK_SORT",
+        "weight": 0.72
+      }
+    ],
+    "有序": [
+      {
+        "module_id": "MOD_QUICK_SORT",
+        "weight": 0.72
+      }
+    ],
+    "穿梭": [
+      {
+        "module_id": "MOD_LIGHT_SHUTTLE",
+        "weight": 0.72
+      }
+    ],
+    "轻盈": [
+      {
+        "module_id": "MOD_LIGHT_SHUTTLE",
+        "weight": 0.72
+      }
+    ],
+    "往返": [
+      {
+        "module_id": "MOD_LIGHT_SHUTTLE",
+        "weight": 0.72
+      }
+    ],
+    "清脆": [
+      {
+        "module_id": "MOD_CHIME_CASCADE",
+        "weight": 0.72
+      }
+    ],
+    "连响": [
+      {
+        "module_id": "MOD_CHIME_CASCADE",
+        "weight": 0.72
+      }
+    ],
+    "报时": [
+      {
+        "module_id": "MOD_CHIME_CASCADE",
+        "weight": 0.72
+      }
+    ],
+    "明快": [
+      {
+        "module_id": "MOD_BREEZE_SWEEP",
+        "weight": 0.72
+      }
+    ],
+    "横扫": [
+      {
+        "module_id": "MOD_BREEZE_SWEEP",
+        "weight": 0.72
+      }
+    ],
+    "翻飞": [
+      {
+        "module_id": "MOD_BREEZE_SWEEP",
+        "weight": 0.72
+      }
+    ]
+  },
+  "punctuation": {
+    "！": [
+      {
+        "module_id": "MOD_ALARM_SHUTTER",
+        "weight": 0.35
+      }
+    ],
+    "……": [
+      {
+        "module_id": "MOD_QUIET_DRIFT",
+        "weight": 0.42
+      }
+    ],
+    "——": [
+      {
+        "module_id": "MOD_DISCOVERY_IRIS",
+        "weight": 0.28
+      }
+    ]
+  }
+}

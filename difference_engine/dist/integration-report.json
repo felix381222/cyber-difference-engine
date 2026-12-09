@@ -1,0 +1,92 @@
+{
+  "splits": {
+    "train": {
+      "documents": 8000,
+      "beats": 35385,
+      "styles": {
+        "cyber_monologue": 2000,
+        "narrative": 2000,
+        "poetry": 2000,
+        "popular_science": 2000
+      },
+      "modules_observed": 42
+    },
+    "validation": {
+      "documents": 1000,
+      "beats": 4219,
+      "styles": {
+        "cyber_monologue": 250,
+        "narrative": 250,
+        "poetry": 250,
+        "popular_science": 250
+      },
+      "modules_observed": 42
+    },
+    "test": {
+      "documents": 1000,
+      "beats": 4614,
+      "styles": {
+        "cyber_monologue": 250,
+        "narrative": 250,
+        "poetry": 250,
+        "popular_science": 250
+      },
+      "modules_observed": 42
+    }
+  },
+  "beat_count": 44218,
+  "tension_tempo_pearson_r": 0.148,
+  "quadrant_beat_counts": {
+    "high_tension_low_tempo": 6356,
+    "low_tension_high_tempo": 7613,
+    "high_tension_high_tempo": 6894,
+    "low_tension_low_tempo": 15511
+  },
+  "modules_in_pack": 42,
+  "modules_observed": 42,
+  "unobserved_module_ids": [],
+  "module_beat_counts": {
+    "MOD_ALARM_SHUTTER": 848,
+    "MOD_ARCHIVE_HOLD": 1604,
+    "MOD_BREEZE_SWEEP": 1248,
+    "MOD_BRISK_RELAY": 1264,
+    "MOD_CALIBRATION_SCAN": 1022,
+    "MOD_CHASE_STEP": 700,
+    "MOD_CHIME_CASCADE": 1312,
+    "MOD_COMPARE_SPLIT": 934,
+    "MOD_CORE_OVERLOAD": 840,
+    "MOD_CROWD_DRIFT": 655,
+    "MOD_DATA_UNFOLD": 914,
+    "MOD_DIAGRAM_PAN": 992,
+    "MOD_DISCOVERY_IRIS": 862,
+    "MOD_DROP_HARD_CUT": 830,
+    "MOD_EMPTY_PLATFORM": 1658,
+    "MOD_FRACTURE_GLITCH": 900,
+    "MOD_GEAR_DEMONSTRATION": 959,
+    "MOD_GEAR_LOCK_SNAP": 861,
+    "MOD_IMPACT_RECOIL": 874,
+    "MOD_KEYWORD_FOCUS": 985,
+    "MOD_LAYER_EXPLAIN": 985,
+    "MOD_LIGHT_SHUTTLE": 1218,
+    "MOD_LOCK_STARE": 1033,
+    "MOD_MEMORY_DISSOLVE": 950,
+    "MOD_NEEDLE_CREEP": 1092,
+    "MOD_NIGHT_WATCH": 1591,
+    "MOD_PLAYFUL_TICK": 1304,
+    "MOD_PRESSURE_HOLD": 1027,
+    "MOD_PROCESS_STEP": 979,
+    "MOD_QUICK_SORT": 1267,
+    "MOD_QUIET_DRIFT": 1642,
+    "MOD_RAIN_SLOW_PUSH": 1598,
+    "MOD_REVEAL_SCALE": 914,
+    "MOD_ROUTINE_PULSE": 649,
+    "MOD_SEQUENCE_BUILD": 647,
+    "MOD_SHADOW_APPROACH": 1055,
+    "MOD_SIGNAL_TRACE": 969,
+    "MOD_SILENT_COUNTDOWN": 1040,
+    "MOD_SNOW_WIDE": 1524,
+    "MOD_TRANSIT_TRACK": 690,
+    "MOD_TURN_REVERSE": 673,
+    "MOD_VALVE_TREMOR": 1109
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "cyber-difference-engine",
+  "name": "赛博极繁差分机",
+  "version": "0.2.0",
+  "engine_dsl_version": "1.0",
+  "default_theme": "THEME_BRASS_ARCHIVE"
+}

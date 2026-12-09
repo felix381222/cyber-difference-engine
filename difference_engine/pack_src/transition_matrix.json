@@ -1,0 +1,82 @@
+{
+  "groups": [
+    "HIGH_IMPACT_STRIKE",
+    "WIDE_BREATHER",
+    "DISCOVERY_REVEAL",
+    "TECHNICAL_EXPLAIN",
+    "CONTINUOUS_FLOW",
+    "SUSPENSE_HOLD",
+    "LIVELY_PULSE"
+  ],
+  "probabilities": {
+    "HIGH_IMPACT_STRIKE": {
+      "HIGH_IMPACT_STRIKE": 0,
+      "WIDE_BREATHER": 0.28,
+      "DISCOVERY_REVEAL": 0.16,
+      "TECHNICAL_EXPLAIN": 0.08,
+      "CONTINUOUS_FLOW": 0.2,
+      "SUSPENSE_HOLD": 0.2,
+      "LIVELY_PULSE": 0.08
+    },
+    "WIDE_BREATHER": {
+      "HIGH_IMPACT_STRIKE": 0.14,
+      "WIDE_BREATHER": 0.12,
+      "DISCOVERY_REVEAL": 0.2,
+      "TECHNICAL_EXPLAIN": 0.16,
+      "CONTINUOUS_FLOW": 0.12,
+      "SUSPENSE_HOLD": 0.14,
+      "LIVELY_PULSE": 0.12
+    },
+    "DISCOVERY_REVEAL": {
+      "HIGH_IMPACT_STRIKE": 0.16,
+      "WIDE_BREATHER": 0.18,
+      "DISCOVERY_REVEAL": 0.12,
+      "TECHNICAL_EXPLAIN": 0.14,
+      "CONTINUOUS_FLOW": 0.14,
+      "SUSPENSE_HOLD": 0.14,
+      "LIVELY_PULSE": 0.12
+    },
+    "TECHNICAL_EXPLAIN": {
+      "HIGH_IMPACT_STRIKE": 0.1,
+      "WIDE_BREATHER": 0.16,
+      "DISCOVERY_REVEAL": 0.18,
+      "TECHNICAL_EXPLAIN": 0.14,
+      "CONTINUOUS_FLOW": 0.14,
+      "SUSPENSE_HOLD": 0.12,
+      "LIVELY_PULSE": 0.16
+    },
+    "CONTINUOUS_FLOW": {
+      "HIGH_IMPACT_STRIKE": 0.2,
+      "WIDE_BREATHER": 0.16,
+      "DISCOVERY_REVEAL": 0.14,
+      "TECHNICAL_EXPLAIN": 0.1,
+      "CONTINUOUS_FLOW": 0.14,
+      "SUSPENSE_HOLD": 0.14,
+      "LIVELY_PULSE": 0.12
+    },
+    "SUSPENSE_HOLD": {
+      "HIGH_IMPACT_STRIKE": 0.28,
+      "WIDE_BREATHER": 0.14,
+      "DISCOVERY_REVEAL": 0.18,
+      "TECHNICAL_EXPLAIN": 0.1,
+      "CONTINUOUS_FLOW": 0.12,
+      "SUSPENSE_HOLD": 0.12,
+      "LIVELY_PULSE": 0.06
+    },
+    "LIVELY_PULSE": {
+      "HIGH_IMPACT_STRIKE": 0.1,
+      "WIDE_BREATHER": 0.18,
+      "DISCOVERY_REVEAL": 0.16,
+      "TECHNICAL_EXPLAIN": 0.16,
+      "CONTINUOUS_FLOW": 0.18,
+      "SUSPENSE_HOLD": 0.08,
+      "LIVELY_PULSE": 0.14
+    }
+  },
+  "forbidden": [
+    [
+      "HIGH_IMPACT_STRIKE",
+      "HIGH_IMPACT_STRIKE"
+    ]
+  ]
+}

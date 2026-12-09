@@ -1,0 +1,733 @@
+{
+  "grids": 126,
+  "grids_with_attempts": 126,
+  "grids_accepted": 126,
+  "kernels": 2997,
+  "target": 3024,
+  "short_grids": [],
+  "per_grid": {
+    "MOD_GEAR_LOCK_SNAP#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_GEAR_LOCK_SNAP#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_GEAR_LOCK_SNAP#high": {
+      "kept": 23,
+      "dropped": {
+        "out-of-band": 2
+      },
+      "attempts": 1
+    },
+    "MOD_IMPACT_RECOIL#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_IMPACT_RECOIL#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_IMPACT_RECOIL#high": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_ALARM_SHUTTER#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_ALARM_SHUTTER#mid": {
+      "kept": 24,
+      "dropped": {
+        "out-of-band": 1
+      },
+      "attempts": 1
+    },
+    "MOD_ALARM_SHUTTER#high": {
+      "kept": 23,
+      "dropped": {
+        "out-of-band": 1
+      },
+      "attempts": 1
+    },
+    "MOD_CORE_OVERLOAD#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_CORE_OVERLOAD#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_CORE_OVERLOAD#high": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_FRACTURE_GLITCH#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_FRACTURE_GLITCH#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_FRACTURE_GLITCH#high": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_DROP_HARD_CUT#low": {
+      "kept": 22,
+      "dropped": {
+        "hygiene": 2
+      },
+      "attempts": 1
+    },
+    "MOD_DROP_HARD_CUT#mid": {
+      "kept": 22,
+      "dropped": {
+        "out-of-band": 2
+      },
+      "attempts": 1
+    },
+    "MOD_DROP_HARD_CUT#high": {
+      "kept": 24,
+      "dropped": {
+        "hygiene": 41,
+        "out-of-band": 1
+      },
+      "attempts": 4
+    },
+    "MOD_RAIN_SLOW_PUSH#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_RAIN_SLOW_PUSH#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_RAIN_SLOW_PUSH#high": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_EMPTY_PLATFORM#low": {
+      "kept": 23,
+      "dropped": {
+        "out-of-band": 1
+      },
+      "attempts": 1
+    },
+    "MOD_EMPTY_PLATFORM#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_EMPTY_PLATFORM#high": {
+      "kept": 24,
+      "dropped": {
+        "hygiene": 1
+      },
+      "attempts": 1
+    },
+    "MOD_ARCHIVE_HOLD#low": {
+      "kept": 24,
+      "dropped": {
+        "hygiene": 23,
+        "out-of-band": 1
+      },
+      "attempts": 2
+    },
+    "MOD_ARCHIVE_HOLD#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 2
+    },
+    "MOD_ARCHIVE_HOLD#high": {
+      "kept": 22,
+      "dropped": {
+        "hygiene": 2
+      },
+      "attempts": 1
+    },
+    "MOD_QUIET_DRIFT#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_QUIET_DRIFT#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_QUIET_DRIFT#high": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_SNOW_WIDE#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_SNOW_WIDE#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_SNOW_WIDE#high": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_NIGHT_WATCH#low": {
+      "kept": 24,
+      "dropped": {
+        "out-of-band": 1
+      },
+      "attempts": 1
+    },
+    "MOD_NIGHT_WATCH#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_NIGHT_WATCH#high": {
+      "kept": 24,
+      "dropped": {
+        "bad-number": 24
+      },
+      "attempts": 2
+    },
+    "MOD_DISCOVERY_IRIS#low": {
+      "kept": 24,
+      "dropped": {
+        "out-of-band": 1
+      },
+      "attempts": 1
+    },
+    "MOD_DISCOVERY_IRIS#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_DISCOVERY_IRIS#high": {
+      "kept": 22,
+      "dropped": {
+        "out-of-band": 2
+      },
+      "attempts": 1
+    },
+    "MOD_REVEAL_SCALE#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_REVEAL_SCALE#mid": {
+      "kept": 23,
+      "dropped": {
+        "out-of-band": 1
+      },
+      "attempts": 1
+    },
+    "MOD_REVEAL_SCALE#high": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_KEYWORD_FOCUS#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_KEYWORD_FOCUS#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_KEYWORD_FOCUS#high": {
+      "kept": 24,
+      "dropped": {
+        "out-of-band": 4
+      },
+      "attempts": 2
+    },
+    "MOD_SIGNAL_TRACE#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_SIGNAL_TRACE#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_SIGNAL_TRACE#high": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_DATA_UNFOLD#low": {
+      "kept": 23,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_DATA_UNFOLD#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_DATA_UNFOLD#high": {
+      "kept": 24,
+      "dropped": {
+        "out-of-band": 3
+      },
+      "attempts": 2
+    },
+    "MOD_MEMORY_DISSOLVE#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_MEMORY_DISSOLVE#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_MEMORY_DISSOLVE#high": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_GEAR_DEMONSTRATION#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_GEAR_DEMONSTRATION#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_GEAR_DEMONSTRATION#high": {
+      "kept": 23,
+      "dropped": {
+        "out-of-band": 5
+      },
+      "attempts": 2
+    },
+    "MOD_DIAGRAM_PAN#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_DIAGRAM_PAN#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_DIAGRAM_PAN#high": {
+      "kept": 24,
+      "dropped": {
+        "out-of-band": 1
+      },
+      "attempts": 1
+    },
+    "MOD_CALIBRATION_SCAN#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_CALIBRATION_SCAN#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_CALIBRATION_SCAN#high": {
+      "kept": 23,
+      "dropped": {
+        "out-of-band": 1
+      },
+      "attempts": 1
+    },
+    "MOD_LAYER_EXPLAIN#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_LAYER_EXPLAIN#mid": {
+      "kept": 24,
+      "dropped": {
+        "out-of-band": 1
+      },
+      "attempts": 1
+    },
+    "MOD_LAYER_EXPLAIN#high": {
+      "kept": 24,
+      "dropped": {
+        "out-of-band": 1
+      },
+      "attempts": 1
+    },
+    "MOD_PROCESS_STEP#low": {
+      "kept": 22,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_PROCESS_STEP#mid": {
+      "kept": 22,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_PROCESS_STEP#high": {
+      "kept": 24,
+      "dropped": {
+        "out-of-band": 2
+      },
+      "attempts": 2
+    },
+    "MOD_COMPARE_SPLIT#low": {
+      "kept": 24,
+      "dropped": {
+        "enum": 1
+      },
+      "attempts": 1
+    },
+    "MOD_COMPARE_SPLIT#mid": {
+      "kept": 24,
+      "dropped": {
+        "out-of-band": 1
+      },
+      "attempts": 1
+    },
+    "MOD_COMPARE_SPLIT#high": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_TRANSIT_TRACK#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_TRANSIT_TRACK#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_TRANSIT_TRACK#high": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_CHASE_STEP#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_CHASE_STEP#mid": {
+      "kept": 24,
+      "dropped": {
+        "enum": 38
+      },
+      "attempts": 2
+    },
+    "MOD_CHASE_STEP#high": {
+      "kept": 24,
+      "dropped": {
+        "enum": 32,
+        "out-of-band": 12
+      },
+      "attempts": 3
+    },
+    "MOD_ROUTINE_PULSE#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_ROUTINE_PULSE#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_ROUTINE_PULSE#high": {
+      "kept": 24,
+      "dropped": {
+        "enum": 26
+      },
+      "attempts": 2
+    },
+    "MOD_TURN_REVERSE#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_TURN_REVERSE#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_TURN_REVERSE#high": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_CROWD_DRIFT#low": {
+      "kept": 22,
+      "dropped": {
+        "hygiene": 2
+      },
+      "attempts": 1
+    },
+    "MOD_CROWD_DRIFT#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_CROWD_DRIFT#high": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_SEQUENCE_BUILD#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_SEQUENCE_BUILD#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_SEQUENCE_BUILD#high": {
+      "kept": 23,
+      "dropped": {},
+      "attempts": 2
+    },
+    "MOD_NEEDLE_CREEP#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_NEEDLE_CREEP#mid": {
+      "kept": 24,
+      "dropped": {
+        "hygiene": 27
+      },
+      "attempts": 2
+    },
+    "MOD_NEEDLE_CREEP#high": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_PRESSURE_HOLD#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_PRESSURE_HOLD#mid": {
+      "kept": 24,
+      "dropped": {
+        "out-of-band": 1
+      },
+      "attempts": 1
+    },
+    "MOD_PRESSURE_HOLD#high": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_LOCK_STARE#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_LOCK_STARE#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_LOCK_STARE#high": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_SILENT_COUNTDOWN#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_SILENT_COUNTDOWN#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_SILENT_COUNTDOWN#high": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_VALVE_TREMOR#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_VALVE_TREMOR#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_VALVE_TREMOR#high": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_SHADOW_APPROACH#low": {
+      "kept": 24,
+      "dropped": {
+        "hygiene": 8,
+        "out-of-band": 19
+      },
+      "attempts": 2
+    },
+    "MOD_SHADOW_APPROACH#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_SHADOW_APPROACH#high": {
+      "kept": 24,
+      "dropped": {
+        "hygiene": 15,
+        "duplicate": 1
+      },
+      "attempts": 2
+    },
+    "MOD_BRISK_RELAY#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_BRISK_RELAY#mid": {
+      "kept": 24,
+      "dropped": {
+        "enum": 25
+      },
+      "attempts": 2
+    },
+    "MOD_BRISK_RELAY#high": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_PLAYFUL_TICK#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_PLAYFUL_TICK#mid": {
+      "kept": 23,
+      "dropped": {
+        "hygiene": 1
+      },
+      "attempts": 1
+    },
+    "MOD_PLAYFUL_TICK#high": {
+      "kept": 24,
+      "dropped": {
+        "enum": 23
+      },
+      "attempts": 2
+    },
+    "MOD_QUICK_SORT#low": {
+      "kept": 24,
+      "dropped": {
+        "out-of-band": 1
+      },
+      "attempts": 1
+    },
+    "MOD_QUICK_SORT#mid": {
+      "kept": 24,
+      "dropped": {
+        "out-of-band": 11
+      },
+      "attempts": 2
+    },
+    "MOD_QUICK_SORT#high": {
+      "kept": 24,
+      "dropped": {
+        "out-of-band": 6
+      },
+      "attempts": 2
+    },
+    "MOD_LIGHT_SHUTTLE#low": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 2
+    },
+    "MOD_LIGHT_SHUTTLE#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_LIGHT_SHUTTLE#high": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_CHIME_CASCADE#low": {
+      "kept": 23,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_CHIME_CASCADE#mid": {
+      "kept": 24,
+      "dropped": {},
+      "attempts": 1
+    },
+    "MOD_CHIME_CASCADE#high": {
+      "kept": 24,
+      "dropped": {
+        "hygiene": 26
+      },
+      "attempts": 2
+    },
+    "MOD_BREEZE_SWEEP#low": {
+      "kept": 22,
+      "dropped": {
+        "enum": 1,
+        "out-of-band": 2
+      },
+      "attempts": 1
+    },
+    "MOD_BREEZE_SWEEP#mid": {
+      "kept": 23,
+      "dropped": {
+        "enum": 24,
+        "out-of-band": 4
+      },
+      "attempts": 2
+    },
+    "MOD_BREEZE_SWEEP#high": {
+      "kept": 24,
+      "dropped": {
+        "enum": 27
+      },
+      "attempts": 2
+    }
+  }
+}

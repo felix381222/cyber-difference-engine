@@ -1,0 +1,1181 @@
+{
+  "grids": 126,
+  "ok": 126,
+  "failed": [
+    "MOD_IMPACT_RECOIL#mid",
+    "MOD_IMPACT_RECOIL#low",
+    "MOD_IMPACT_RECOIL#high",
+    "MOD_ALARM_SHUTTER#low",
+    "MOD_ALARM_SHUTTER#high",
+    "MOD_ALARM_SHUTTER#mid",
+    "MOD_CORE_OVERLOAD#low",
+    "MOD_CORE_OVERLOAD#high",
+    "MOD_CORE_OVERLOAD#mid",
+    "MOD_FRACTURE_GLITCH#low",
+    "MOD_FRACTURE_GLITCH#mid",
+    "MOD_FRACTURE_GLITCH#high",
+    "MOD_DROP_HARD_CUT#low",
+    "MOD_DROP_HARD_CUT#mid",
+    "MOD_DROP_HARD_CUT#high",
+    "MOD_RAIN_SLOW_PUSH#low",
+    "MOD_RAIN_SLOW_PUSH#mid",
+    "MOD_RAIN_SLOW_PUSH#high",
+    "MOD_EMPTY_PLATFORM#low",
+    "MOD_EMPTY_PLATFORM#mid",
+    "MOD_EMPTY_PLATFORM#high",
+    "MOD_ARCHIVE_HOLD#low",
+    "MOD_ARCHIVE_HOLD#mid",
+    "MOD_ARCHIVE_HOLD#high",
+    "MOD_QUIET_DRIFT#low",
+    "MOD_QUIET_DRIFT#mid",
+    "MOD_QUIET_DRIFT#high",
+    "MOD_SNOW_WIDE#low",
+    "MOD_SNOW_WIDE#mid",
+    "MOD_SNOW_WIDE#high",
+    "MOD_NIGHT_WATCH#low",
+    "MOD_NIGHT_WATCH#mid",
+    "MOD_NIGHT_WATCH#high",
+    "MOD_DISCOVERY_IRIS#low",
+    "MOD_DISCOVERY_IRIS#mid",
+    "MOD_DISCOVERY_IRIS#high",
+    "MOD_REVEAL_SCALE#low",
+    "MOD_REVEAL_SCALE#mid",
+    "MOD_REVEAL_SCALE#high",
+    "MOD_KEYWORD_FOCUS#low",
+    "MOD_KEYWORD_FOCUS#mid",
+    "MOD_KEYWORD_FOCUS#high",
+    "MOD_SIGNAL_TRACE#low",
+    "MOD_SIGNAL_TRACE#mid",
+    "MOD_SIGNAL_TRACE#high",
+    "MOD_DATA_UNFOLD#low",
+    "MOD_DATA_UNFOLD#mid",
+    "MOD_DATA_UNFOLD#high",
+    "MOD_MEMORY_DISSOLVE#low",
+    "MOD_MEMORY_DISSOLVE#mid",
+    "MOD_MEMORY_DISSOLVE#high",
+    "MOD_GEAR_DEMONSTRATION#low",
+    "MOD_GEAR_DEMONSTRATION#mid",
+    "MOD_GEAR_DEMONSTRATION#high",
+    "MOD_DIAGRAM_PAN#low",
+    "MOD_DIAGRAM_PAN#mid",
+    "MOD_DIAGRAM_PAN#high",
+    "MOD_CALIBRATION_SCAN#low",
+    "MOD_CALIBRATION_SCAN#mid",
+    "MOD_CALIBRATION_SCAN#high",
+    "MOD_LAYER_EXPLAIN#low",
+    "MOD_LAYER_EXPLAIN#mid",
+    "MOD_LAYER_EXPLAIN#high",
+    "MOD_PROCESS_STEP#low",
+    "MOD_PROCESS_STEP#mid",
+    "MOD_PROCESS_STEP#high",
+    "MOD_COMPARE_SPLIT#low",
+    "MOD_COMPARE_SPLIT#mid",
+    "MOD_COMPARE_SPLIT#high",
+    "MOD_TRANSIT_TRACK#low",
+    "MOD_TRANSIT_TRACK#mid",
+    "MOD_TRANSIT_TRACK#high",
+    "MOD_CHASE_STEP#low"
+  ],
+  "kernels": 3093,
+  "unique": 3079,
+  "problems": {
+    "MOD_GEAR_LOCK_SNAP#mid": {
+      "items=26": 1
+    },
+    "MOD_GEAR_LOCK_SNAP#high": {
+      "items=25": 1,
+      "tension-out 0.99": 2
+    },
+    "MOD_IMPACT_RECOIL#mid": {
+      "items=25": 1
+    },
+    "MOD_ALARM_SHUTTER#low": {
+      "items=26": 1
+    },
+    "MOD_ALARM_SHUTTER#mid": {
+      "items=25": 1,
+      "tension-out 0.88": 1
+    },
+    "MOD_ALARM_SHUTTER#high": {
+      "tension-out 0.85": 1
+    },
+    "MOD_CORE_OVERLOAD#low": {
+      "items=25": 1
+    },
+    "MOD_CORE_OVERLOAD#high": {
+      "items=26": 1
+    },
+    "MOD_FRACTURE_GLITCH#mid": {
+      "items=25": 1
+    },
+    "MOD_DROP_HARD_CUT#low": {
+      "len 9": 1,
+      "len 0": 1
+    },
+    "MOD_DROP_HARD_CUT#mid": {
+      "tension-out 0.73": 1,
+      "tension-out 0.72": 1
+    },
+    "MOD_DROP_HARD_CUT#high": {
+      "items=0": 1
+    },
+    "MOD_RAIN_SLOW_PUSH#mid": {
+      "items=26": 1
+    },
+    "MOD_EMPTY_PLATFORM#low": {
+      "tension-out 0.19": 1
+    },
+    "MOD_EMPTY_PLATFORM#mid": {
+      "items=27": 1
+    },
+    "MOD_EMPTY_PLATFORM#high": {
+      "items=25": 1,
+      "len 9": 1
+    },
+    "MOD_ARCHIVE_HOLD#low": {
+      "len 9": 8,
+      "len 8": 9,
+      "len 7": 7,
+      "tension-out 0.19": 1
+    },
+    "MOD_ARCHIVE_HOLD#mid": {
+      "items=12": 1
+    },
+    "MOD_ARCHIVE_HOLD#high": {
+      "len 9": 2
+    },
+    "MOD_QUIET_DRIFT#low": {
+      "items=28": 1
+    },
+    "MOD_QUIET_DRIFT#high": {
+      "items=26": 1
+    },
+    "MOD_SNOW_WIDE#low": {
+      "items=26": 1
+    },
+    "MOD_SNOW_WIDE#high": {
+      "items=26": 1
+    },
+    "MOD_NIGHT_WATCH#low": {
+      "items=26": 1,
+      "tension-out 0.19": 1
+    },
+    "MOD_NIGHT_WATCH#mid": {
+      "items=27": 1
+    },
+    "MOD_NIGHT_WATCH#high": {
+      "bad-numbers": 24
+    },
+    "MOD_DISCOVERY_IRIS#low": {
+      "items=25": 1,
+      "tension-out 0.53": 1
+    },
+    "MOD_DISCOVERY_IRIS#high": {
+      "tension-out 0.77": 1,
+      "tension-out 0.63": 1
+    },
+    "MOD_REVEAL_SCALE#mid": {
+      "tension-out 0.51": 1
+    },
+    "MOD_KEYWORD_FOCUS#mid": {
+      "items=25": 1
+    },
+    "MOD_KEYWORD_FOCUS#high": {
+      "items=25": 1,
+      "tension-out 0.79": 1,
+      "tension-out 0.77": 2,
+      "tension-out 0.78": 1
+    },
+    "MOD_SIGNAL_TRACE#low": {
+      "items=26": 1
+    },
+    "MOD_SIGNAL_TRACE#mid": {
+      "items=26": 1
+    },
+    "MOD_SIGNAL_TRACE#high": {
+      "items=26": 1
+    },
+    "MOD_DATA_UNFOLD#mid": {
+      "items=25": 1
+    },
+    "MOD_DATA_UNFOLD#high": {
+      "tension-out 0.62": 1,
+      "tension-out 0.63": 2
+    },
+    "MOD_MEMORY_DISSOLVE#mid": {
+      "items=25": 1
+    },
+    "MOD_GEAR_DEMONSTRATION#low": {
+      "items=28": 1
+    },
+    "MOD_GEAR_DEMONSTRATION#high": {
+      "tension-out 0.59": 2,
+      "tension-out 0.61": 1
+    },
+    "MOD_DIAGRAM_PAN#low": {
+      "items=25": 1
+    },
+    "MOD_DIAGRAM_PAN#mid": {
+      "items=26": 1
+    },
+    "MOD_DIAGRAM_PAN#high": {
+      "items=28": 1,
+      "tension-out 0.59": 1
+    },
+    "MOD_CALIBRATION_SCAN#low": {
+      "items=26": 1
+    },
+    "MOD_CALIBRATION_SCAN#mid": {
+      "items=26": 1
+    },
+    "MOD_CALIBRATION_SCAN#high": {
+      "tension-out 0.59": 1
+    },
+    "MOD_LAYER_EXPLAIN#mid": {
+      "items=36": 1,
+      "tension-out 0.33": 1
+    },
+    "MOD_LAYER_EXPLAIN#high": {
+      "items=27": 1,
+      "tension-out 0.59": 1
+    },
+    "MOD_PROCESS_STEP#low": {
+      "items=22": 1
+    },
+    "MOD_PROCESS_STEP#high": {
+      "tension-out 0.59": 1,
+      "tension-out 0.45": 1
+    },
+    "MOD_COMPARE_SPLIT#low": {
+      "items=26": 1,
+      "shot MEMEDIUM": 1
+    },
+    "MOD_COMPARE_SPLIT#mid": {
+      "items=26": 1,
+      "tension-out 0.47": 1
+    },
+    "MOD_COMPARE_SPLIT#high": {
+      "items=26": 1
+    },
+    "MOD_TRANSIT_TRACK#mid": {
+      "items=26": 1
+    },
+    "MOD_TRANSIT_TRACK#high": {
+      "items=26": 1
+    },
+    "MOD_CHASE_STEP#mid": {
+      "items=38": 1,
+      "mood 紧迫": 1,
+      "mood 焦虑": 1,
+      "mood 压迫": 1,
+      "mood 警觉": 1,
+      "mood 紧张": 1,
+      "mood 紊乱": 1,
+      "mood 失控": 1,
+      "mood 震颤": 1,
+      "mood 刺耳": 1,
+      "mood 混乱": 2,
+      "mood 爆裂": 1,
+      "mood 不稳定": 1,
+      "mood 稳定": 2,
+      "mood 爆发": 2,
+      "mood 失衡": 2,
+      "mood 冲击": 2,
+      "mood 紧凑": 1,
+      "mood 精准": 1,
+      "mood 狂躁": 1,
+      "mood 撞击": 1,
+      "mood 急促": 1,
+      "mood 沉稳": 1,
+      "mood 炙热": 1,
+      "mood 拖拽": 1,
+      "mood 极限": 1,
+      "mood 机械": 1,
+      "mood 压抑": 1,
+      "mood 嘶鸣": 1,
+      "mood 炽热": 1,
+      "mood 僵硬": 1,
+      "mood 静止": 1,
+      "mood 协调": 1,
+      "mood 回弹": 1
+    },
+    "MOD_CHASE_STEP#high": {
+      "items=32": 1,
+      "mood 紧绷": 1,
+      "mood 焦虑": 1,
+      "mood 沉重": 1,
+      "mood 机械": 1,
+      "mood 磨损": 3,
+      "mood 断裂": 4,
+      "mood 脆弱": 1,
+      "mood 不稳定": 2,
+      "mood 尖锐": 1,
+      "mood 破坏": 1,
+      "mood 混乱": 2,
+      "mood 失控": 2,
+      "mood 停滞": 1,
+      "mood 变形": 3,
+      "mood 爆炸": 1,
+      "mood 暴力": 1,
+      "mood 破碎": 1,
+      "mood 轰鸣": 1,
+      "mood 灼烧": 1,
+      "mood 松动": 1,
+      "mood 生锈": 1,
+      "mood 崩坏": 1
+    },
+    "MOD_ROUTINE_PULSE#mid": {
+      "items=25": 1
+    },
+    "MOD_ROUTINE_PULSE#high": {
+      "items=26": 1,
+      "mood PUNCHY": 1,
+      "mood STEADY": 1,
+      "mood OPENING": 1,
+      "mood TIGHT": 1,
+      "mood SNAP": 1,
+      "mood RUSTLE": 1,
+      "mood VIBRATE": 1,
+      "mood OPEN": 1,
+      "mood LOCK": 1,
+      "mood TIME": 1,
+      "mood PUMP": 1,
+      "mood ROLL": 1,
+      "mood SHIFT": 1,
+      "mood EXPLODE": 1,
+      "mood CONVEY": 1,
+      "mood FILTER": 1,
+      "mood PUSH": 1,
+      "mood STORE": 1,
+      "mood LIFT": 1,
+      "mood SLOW": 1,
+      "mood ENGAGE": 1,
+      "mood DRIVE": 1,
+      "mood STOP": 1,
+      "mood SLIDE": 1,
+      "mood ACT": 1,
+      "mood FLEX": 1
+    },
+    "MOD_TURN_REVERSE#low": {
+      "items=25": 1
+    },
+    "MOD_TURN_REVERSE#mid": {
+      "items=26": 1
+    },
+    "MOD_CROWD_DRIFT#low": {
+      "len 9": 2
+    },
+    "MOD_CROWD_DRIFT#mid": {
+      "items=26": 1
+    },
+    "MOD_CROWD_DRIFT#high": {
+      "items=26": 1
+    },
+    "MOD_SEQUENCE_BUILD#low": {
+      "items=27": 1
+    },
+    "MOD_SEQUENCE_BUILD#high": {
+      "items=8": 1
+    },
+    "MOD_NEEDLE_CREEP#low": {
+      "items=26": 1
+    },
+    "MOD_NEEDLE_CREEP#mid": {
+      "items=27": 1,
+      "punct": 27
+    },
+    "MOD_PRESSURE_HOLD#mid": {
+      "items=25": 1,
+      "tension-out 0.795": 1
+    },
+    "MOD_LOCK_STARE#high": {
+      "items=25": 1
+    },
+    "MOD_SILENT_COUNTDOWN#low": {
+      "items=25": 1
+    },
+    "MOD_SILENT_COUNTDOWN#mid": {
+      "items=27": 1
+    },
+    "MOD_SILENT_COUNTDOWN#high": {
+      "items=30": 1
+    },
+    "MOD_VALVE_TREMOR#low": {
+      "items=28": 1
+    },
+    "MOD_VALVE_TREMOR#mid": {
+      "items=25": 1
+    },
+    "MOD_SHADOW_APPROACH#low": {
+      "items=32": 1,
+      "len 9": 26,
+      "tension-out 0.68": 1,
+      "tension-out 0.69": 1,
+      "tension-out 0.7": 1,
+      "tension-out 0.71": 1,
+      "tension-out 0.72": 1,
+      "tension-out 0.73": 1,
+      "tension-out 0.74": 1,
+      "tension-out 0.75": 1,
+      "tension-out 0.76": 1,
+      "tension-out 0.77": 1,
+      "tension-out 0.78": 1,
+      "tension-out 0.79": 1,
+      "tension-out 0.8": 1,
+      "tension-out 0.81": 1,
+      "tension-out 0.82": 1,
+      "tension-out 0.83": 1,
+      "tension-out 0.84": 1,
+      "tension-out 0.85": 1,
+      "tension-out 0.86": 1
+    },
+    "MOD_SHADOW_APPROACH#mid": {
+      "items=26": 1
+    },
+    "MOD_SHADOW_APPROACH#high": {
+      "len 9": 8,
+      "len 8": 2,
+      "len 7": 5
+    },
+    "MOD_BRISK_RELAY#low": {
+      "items=29": 1
+    },
+    "MOD_BRISK_RELAY#mid": {
+      "items=25": 1,
+      "mood BUSTLE": 25
+    },
+    "MOD_BRISK_RELAY#high": {
+      "items=26": 1
+    },
+    "MOD_PLAYFUL_TICK#low": {
+      "items=26": 1
+    },
+    "MOD_PLAYFUL_TICK#mid": {
+      "len 9": 1
+    },
+    "MOD_PLAYFUL_TICK#high": {
+      "items=23": 1,
+      "mood MECHANICAL": 1,
+      "mood HYDRATED": 1,
+      "mood TENSE": 1,
+      "mood DYNAMIC": 1,
+      "mood RHYTHMIC": 1,
+      "mood ELASTIC": 1,
+      "mood VIBRATING": 1,
+      "mood FURIOUS": 1,
+      "mood CONNECTED": 1,
+      "mood ZEROED": 1,
+      "mood LOCKED": 1,
+      "mood BLURRED": 1,
+      "mood IMMINENT": 1,
+      "mood EXPLODED": 1,
+      "mood ROUGH": 1,
+      "mood JAMMED": 1,
+      "mood STILL": 1,
+      "mood SCATTERED": 1,
+      "mood SEARCHING": 1,
+      "mood NOISY": 1,
+      "mood RESTORED": 1,
+      "mood FREE": 1,
+      "mood FINAL": 1
+    },
+    "MOD_QUICK_SORT#low": {
+      "items=25": 1,
+      "tension-out 0.11": 1
+    },
+    "MOD_QUICK_SORT#mid": {
+      "items=26": 1,
+      "tension-out 0.58": 1,
+      "tension-out 0.42": 1,
+      "tension-out 0.38": 1,
+      "tension-out 0.45": 1,
+      "tension-out 0.4": 1,
+      "tension-out 0.48": 1,
+      "tension-out 0.52": 1,
+      "tension-out 0.44": 1,
+      "tension-out 0.55": 1,
+      "tension-out 0.22": 1,
+      "tension-out 0.5": 1
+    },
+    "MOD_QUICK_SORT#high": {
+      "items=13": 1,
+      "tension-out 0.55": 1,
+      "tension-out 0.25": 1,
+      "tension-out 0.49": 1,
+      "tension-out 0.58": 1,
+      "tension-out 0.33": 1,
+      "tension-out 0.51": 1
+    },
+    "MOD_LIGHT_SHUTTLE#low": {
+      "items=8": 1
+    },
+    "MOD_LIGHT_SHUTTLE#high": {
+      "items=30": 1
+    },
+    "MOD_CHIME_CASCADE#high": {
+      "items=26": 1,
+      "punct": 26
+    },
+    "MOD_BREEZE_SWEEP#low": {
+      "items=25": 1,
+      "mood WILD": 1,
+      "tension-out 0.25": 2
+    },
+    "MOD_BREEZE_SWEEP#mid": {
+      "mood 明快横扫视野": 24
+    },
+    "MOD_BREEZE_SWEEP#high": {
+      "items=27": 1,
+      "mood 明快": 27
+    }
+  },
+  "per_module": {
+    "MOD_GEAR_LOCK_SNAP": {
+      "n": 75,
+      "tension_mean": 0.8068,
+      "tension_sd": 0.1047,
+      "tempo_sd": 0.1783,
+      "shots": {
+        "EXTREME_CLOSE_UP": 19,
+        "CLOSE_UP": 24,
+        "MEDIUM": 22,
+        "WIDE": 10
+      }
+    },
+    "MOD_IMPACT_RECOIL": {
+      "n": 73,
+      "tension_mean": 0.7932,
+      "tension_sd": 0.0994,
+      "tempo_sd": 0.1431,
+      "shots": {
+        "EXTREME_CLOSE_UP": 18,
+        "WIDE": 15,
+        "CLOSE_UP": 20,
+        "MEDIUM": 20
+      }
+    },
+    "MOD_ALARM_SHUTTER": {
+      "n": 75,
+      "tension_mean": 0.7971,
+      "tension_sd": 0.0981,
+      "tempo_sd": 0.1561,
+      "shots": {
+        "EXTREME_CLOSE_UP": 16,
+        "CLOSE_UP": 22,
+        "MEDIUM": 21,
+        "WIDE": 16
+      }
+    },
+    "MOD_CORE_OVERLOAD": {
+      "n": 75,
+      "tension_mean": 0.8031,
+      "tension_sd": 0.1033,
+      "tempo_sd": 0.1794,
+      "shots": {
+        "EXTREME_CLOSE_UP": 17,
+        "CLOSE_UP": 24,
+        "MEDIUM": 19,
+        "WIDE": 15
+      }
+    },
+    "MOD_FRACTURE_GLITCH": {
+      "n": 73,
+      "tension_mean": 0.7999,
+      "tension_sd": 0.0968,
+      "tempo_sd": 0.1248,
+      "shots": {
+        "EXTREME_CLOSE_UP": 16,
+        "CLOSE_UP": 22,
+        "MEDIUM": 18,
+        "WIDE": 17
+      }
+    },
+    "MOD_DROP_HARD_CUT": {
+      "n": 48,
+      "tension_mean": 0.7427,
+      "tension_sd": 0.0631,
+      "tempo_sd": 0.1173,
+      "shots": {
+        "EXTREME_CLOSE_UP": 12,
+        "CLOSE_UP": 14,
+        "WIDE": 10,
+        "MEDIUM": 12
+      }
+    },
+    "MOD_RAIN_SLOW_PUSH": {
+      "n": 74,
+      "tension_mean": 0.2404,
+      "tension_sd": 0.1043,
+      "tempo_sd": 0.1079,
+      "shots": {
+        "EXTREME_CLOSE_UP": 17,
+        "CLOSE_UP": 22,
+        "MEDIUM": 20,
+        "WIDE": 15
+      }
+    },
+    "MOD_EMPTY_PLATFORM": {
+      "n": 76,
+      "tension_mean": 0.2546,
+      "tension_sd": 0.1055,
+      "tempo_sd": 0.1589,
+      "shots": {
+        "CLOSE_UP": 25,
+        "MEDIUM": 18,
+        "WIDE": 17,
+        "EXTREME_CLOSE_UP": 16
+      }
+    },
+    "MOD_ARCHIVE_HOLD": {
+      "n": 60,
+      "tension_mean": 0.2432,
+      "tension_sd": 0.1138,
+      "tempo_sd": 0.1554,
+      "shots": {
+        "EXTREME_CLOSE_UP": 14,
+        "CLOSE_UP": 21,
+        "MEDIUM": 15,
+        "WIDE": 10
+      }
+    },
+    "MOD_QUIET_DRIFT": {
+      "n": 78,
+      "tension_mean": 0.2494,
+      "tension_sd": 0.0961,
+      "tempo_sd": 0.148,
+      "shots": {
+        "EXTREME_CLOSE_UP": 20,
+        "CLOSE_UP": 24,
+        "MEDIUM": 20,
+        "WIDE": 14
+      }
+    },
+    "MOD_SNOW_WIDE": {
+      "n": 76,
+      "tension_mean": 0.243,
+      "tension_sd": 0.1053,
+      "tempo_sd": 0.1625,
+      "shots": {
+        "CLOSE_UP": 23,
+        "MEDIUM": 21,
+        "WIDE": 20,
+        "EXTREME_CLOSE_UP": 12
+      }
+    },
+    "MOD_NIGHT_WATCH": {
+      "n": 53,
+      "tension_mean": 0.1947,
+      "tension_sd": 0.0669,
+      "tempo_sd": 0.124,
+      "shots": {
+        "EXTREME_CLOSE_UP": 12,
+        "CLOSE_UP": 18,
+        "MEDIUM": 13,
+        "WIDE": 10
+      }
+    },
+    "MOD_DISCOVERY_IRIS": {
+      "n": 73,
+      "tension_mean": 0.5841,
+      "tension_sd": 0.1016,
+      "tempo_sd": 0.1478,
+      "shots": {
+        "EXTREME_CLOSE_UP": 16,
+        "CLOSE_UP": 28,
+        "MEDIUM": 17,
+        "WIDE": 12
+      }
+    },
+    "MOD_REVEAL_SCALE": {
+      "n": 72,
+      "tension_mean": 0.5796,
+      "tension_sd": 0.1023,
+      "tempo_sd": 0.1509,
+      "shots": {
+        "WIDE": 38,
+        "CLOSE_UP": 13,
+        "EXTREME_CLOSE_UP": 9,
+        "MEDIUM": 12
+      }
+    },
+    "MOD_KEYWORD_FOCUS": {
+      "n": 74,
+      "tension_mean": 0.59,
+      "tension_sd": 0.1048,
+      "tempo_sd": 0.1547,
+      "shots": {
+        "EXTREME_CLOSE_UP": 19,
+        "CLOSE_UP": 23,
+        "MEDIUM": 18,
+        "WIDE": 14
+      }
+    },
+    "MOD_SIGNAL_TRACE": {
+      "n": 78,
+      "tension_mean": 0.5878,
+      "tension_sd": 0.1001,
+      "tempo_sd": 0.1822,
+      "shots": {
+        "CLOSE_UP": 22,
+        "EXTREME_CLOSE_UP": 19,
+        "MEDIUM": 22,
+        "WIDE": 15
+      }
+    },
+    "MOD_DATA_UNFOLD": {
+      "n": 73,
+      "tension_mean": 0.5715,
+      "tension_sd": 0.0934,
+      "tempo_sd": 0.1708,
+      "shots": {
+        "EXTREME_CLOSE_UP": 21,
+        "CLOSE_UP": 21,
+        "MEDIUM": 18,
+        "WIDE": 13
+      }
+    },
+    "MOD_MEMORY_DISSOLVE": {
+      "n": 73,
+      "tension_mean": 0.5847,
+      "tension_sd": 0.1005,
+      "tempo_sd": 0.1425,
+      "shots": {
+        "CLOSE_UP": 25,
+        "MEDIUM": 19,
+        "EXTREME_CLOSE_UP": 16,
+        "WIDE": 13
+      }
+    },
+    "MOD_GEAR_DEMONSTRATION": {
+      "n": 76,
+      "tension_mean": 0.4086,
+      "tension_sd": 0.1067,
+      "tempo_sd": 0.1923,
+      "shots": {
+        "EXTREME_CLOSE_UP": 19,
+        "CLOSE_UP": 23,
+        "MEDIUM": 20,
+        "WIDE": 14
+      }
+    },
+    "MOD_DIAGRAM_PAN": {
+      "n": 79,
+      "tension_mean": 0.4089,
+      "tension_sd": 0.1039,
+      "tempo_sd": 0.1692,
+      "shots": {
+        "CLOSE_UP": 24,
+        "EXTREME_CLOSE_UP": 16,
+        "MEDIUM": 22,
+        "WIDE": 17
+      }
+    },
+    "MOD_CALIBRATION_SCAN": {
+      "n": 76,
+      "tension_mean": 0.4036,
+      "tension_sd": 0.1064,
+      "tempo_sd": 0.2022,
+      "shots": {
+        "EXTREME_CLOSE_UP": 17,
+        "CLOSE_UP": 26,
+        "MEDIUM": 18,
+        "WIDE": 15
+      }
+    },
+    "MOD_LAYER_EXPLAIN": {
+      "n": 87,
+      "tension_mean": 0.4071,
+      "tension_sd": 0.1042,
+      "tempo_sd": 0.2123,
+      "shots": {
+        "EXTREME_CLOSE_UP": 20,
+        "CLOSE_UP": 29,
+        "WIDE": 17,
+        "MEDIUM": 21
+      }
+    },
+    "MOD_PROCESS_STEP": {
+      "n": 70,
+      "tension_mean": 0.4006,
+      "tension_sd": 0.1066,
+      "tempo_sd": 0.1865,
+      "shots": {
+        "CLOSE_UP": 24,
+        "MEDIUM": 19,
+        "EXTREME_CLOSE_UP": 12,
+        "WIDE": 15
+      }
+    },
+    "MOD_COMPARE_SPLIT": {
+      "n": 78,
+      "tension_mean": 0.4065,
+      "tension_sd": 0.1,
+      "tempo_sd": 0.1691,
+      "shots": {
+        "CLOSE_UP": 30,
+        "WIDE": 15,
+        "EXTREME_CLOSE_UP": 15,
+        "MEDIUM": 17,
+        "MEMEDIUM": 1
+      }
+    },
+    "MOD_TRANSIT_TRACK": {
+      "n": 76,
+      "tension_mean": 0.5246,
+      "tension_sd": 0.0968,
+      "tempo_sd": 0.1022,
+      "shots": {
+        "EXTREME_CLOSE_UP": 12,
+        "CLOSE_UP": 25,
+        "MEDIUM": 21,
+        "WIDE": 18
+      }
+    },
+    "MOD_CHASE_STEP": {
+      "n": 94,
+      "tension_mean": 0.5476,
+      "tension_sd": 0.0915,
+      "tempo_sd": 0.0956,
+      "shots": {
+        "CLOSE_UP": 24,
+        "EXTREME_CLOSE_UP": 21,
+        "MEDIUM": 27,
+        "WIDE": 22
+      }
+    },
+    "MOD_ROUTINE_PULSE": {
+      "n": 75,
+      "tension_mean": 0.5328,
+      "tension_sd": 0.1031,
+      "tempo_sd": 0.1438,
+      "shots": {
+        "EXTREME_CLOSE_UP": 14,
+        "CLOSE_UP": 23,
+        "MEDIUM": 22,
+        "WIDE": 16
+      }
+    },
+    "MOD_TURN_REVERSE": {
+      "n": 75,
+      "tension_mean": 0.5313,
+      "tension_sd": 0.1059,
+      "tempo_sd": 0.1706,
+      "shots": {
+        "EXTREME_CLOSE_UP": 18,
+        "CLOSE_UP": 21,
+        "MEDIUM": 19,
+        "WIDE": 17
+      }
+    },
+    "MOD_CROWD_DRIFT": {
+      "n": 76,
+      "tension_mean": 0.5366,
+      "tension_sd": 0.1079,
+      "tempo_sd": 0.1766,
+      "shots": {
+        "MEDIUM": 20,
+        "CLOSE_UP": 24,
+        "WIDE": 21,
+        "EXTREME_CLOSE_UP": 11
+      }
+    },
+    "MOD_SEQUENCE_BUILD": {
+      "n": 59,
+      "tension_mean": 0.5071,
+      "tension_sd": 0.0982,
+      "tempo_sd": 0.1739,
+      "shots": {
+        "EXTREME_CLOSE_UP": 14,
+        "CLOSE_UP": 19,
+        "MEDIUM": 13,
+        "WIDE": 13
+      }
+    },
+    "MOD_NEEDLE_CREEP": {
+      "n": 77,
+      "tension_mean": 0.7419,
+      "tension_sd": 0.0967,
+      "tempo_sd": 0.1382,
+      "shots": {
+        "CLOSE_UP": 22,
+        "MEDIUM": 19,
+        "EXTREME_CLOSE_UP": 20,
+        "WIDE": 16
+      }
+    },
+    "MOD_PRESSURE_HOLD": {
+      "n": 73,
+      "tension_mean": 0.739,
+      "tension_sd": 0.1043,
+      "tempo_sd": 0.1117,
+      "shots": {
+        "EXTREME_CLOSE_UP": 17,
+        "CLOSE_UP": 25,
+        "MEDIUM": 19,
+        "WIDE": 12
+      }
+    },
+    "MOD_LOCK_STARE": {
+      "n": 73,
+      "tension_mean": 0.7305,
+      "tension_sd": 0.1055,
+      "tempo_sd": 0.1353,
+      "shots": {
+        "EXTREME_CLOSE_UP": 19,
+        "CLOSE_UP": 27,
+        "MEDIUM": 18,
+        "WIDE": 9
+      }
+    },
+    "MOD_SILENT_COUNTDOWN": {
+      "n": 82,
+      "tension_mean": 0.7388,
+      "tension_sd": 0.1082,
+      "tempo_sd": 0.1712,
+      "shots": {
+        "CLOSE_UP": 20,
+        "MEDIUM": 22,
+        "WIDE": 22,
+        "EXTREME_CLOSE_UP": 18
+      }
+    },
+    "MOD_VALVE_TREMOR": {
+      "n": 77,
+      "tension_mean": 0.7317,
+      "tension_sd": 0.1088,
+      "tempo_sd": 0.1347,
+      "shots": {
+        "EXTREME_CLOSE_UP": 21,
+        "CLOSE_UP": 29,
+        "MEDIUM": 20,
+        "WIDE": 7
+      }
+    },
+    "MOD_SHADOW_APPROACH": {
+      "n": 82,
+      "tension_mean": 0.7621,
+      "tension_sd": 0.0943,
+      "tempo_sd": 0.1383,
+      "shots": {
+        "EXTREME_CLOSE_UP": 19,
+        "CLOSE_UP": 25,
+        "MEDIUM": 22,
+        "WIDE": 16
+      }
+    },
+    "MOD_BRISK_RELAY": {
+      "n": 80,
+      "tension_mean": 0.2939,
+      "tension_sd": 0.1068,
+      "tempo_sd": 0.1187,
+      "shots": {
+        "CLOSE_UP": 23,
+        "MEDIUM": 22,
+        "WIDE": 17,
+        "EXTREME_CLOSE_UP": 18
+      }
+    },
+    "MOD_PLAYFUL_TICK": {
+      "n": 73,
+      "tension_mean": 0.2956,
+      "tension_sd": 0.1082,
+      "tempo_sd": 0.1386,
+      "shots": {
+        "EXTREME_CLOSE_UP": 16,
+        "CLOSE_UP": 25,
+        "WIDE": 15,
+        "MEDIUM": 17
+      }
+    },
+    "MOD_QUICK_SORT": {
+      "n": 64,
+      "tension_mean": 0.3025,
+      "tension_sd": 0.1307,
+      "tempo_sd": 0.1865,
+      "shots": {
+        "CLOSE_UP": 16,
+        "MEDIUM": 17,
+        "EXTREME_CLOSE_UP": 16,
+        "WIDE": 15
+      }
+    },
+    "MOD_LIGHT_SHUTTLE": {
+      "n": 62,
+      "tension_mean": 0.3495,
+      "tension_sd": 0.0878,
+      "tempo_sd": 0.1331,
+      "shots": {
+        "EXTREME_CLOSE_UP": 14,
+        "WIDE": 16,
+        "CLOSE_UP": 15,
+        "MEDIUM": 17
+      }
+    },
+    "MOD_CHIME_CASCADE": {
+      "n": 74,
+      "tension_mean": 0.303,
+      "tension_sd": 0.1034,
+      "tempo_sd": 0.1316,
+      "shots": {
+        "EXTREME_CLOSE_UP": 19,
+        "CLOSE_UP": 19,
+        "WIDE": 14,
+        "MEDIUM": 22
+      }
+    },
+    "MOD_BREEZE_SWEEP": {
+      "n": 76,
+      "tension_mean": 0.3108,
+      "tension_sd": 0.1013,
+      "tempo_sd": 0.1157,
+      "shots": {
+        "CLOSE_UP": 20,
+        "EXTREME_CLOSE_UP": 19,
+        "WIDE": 18,
+        "MEDIUM": 19
+      }
+    }
+  },
+  "marker_top": [
+    {
+      "share": 0.2083,
+      "grid": "MOD_DISCOVERY_IRIS#mid",
+      "gram": "膜状光圈吞没",
+      "count": 5,
+      "n": 24
+    },
+    {
+      "share": 0.125,
+      "grid": "MOD_SHADOW_APPROACH#high",
+      "gram": "棘爪卡住下坠",
+      "count": 3,
+      "n": 24
+    },
+    {
+      "share": 0.125,
+      "grid": "MOD_SEQUENCE_BUILD#high",
+      "gram": "绝缘层开始出",
+      "count": 1,
+      "n": 8
+    },
+    {
+      "share": 0.125,
+      "grid": "MOD_LIGHT_SHUTTLE#low",
+      "gram": "针跳过静止刻",
+      "count": 1,
+      "n": 8
+    },
+    {
+      "share": 0.1154,
+      "grid": "MOD_TURN_REVERSE#mid",
+      "gram": "女子回眸发现",
+      "count": 3,
+      "n": 26
+    },
+    {
+      "share": 0.0938,
+      "grid": "MOD_CHASE_STEP#high",
+      "gram": "膜片在气压下",
+      "count": 3,
+      "n": 32
+    },
+    {
+      "share": 0.0833,
+      "grid": "MOD_LIGHT_SHUTTLE#mid",
+      "gram": "游标卡尺测量",
+      "count": 2,
+      "n": 24
+    },
+    {
+      "share": 0.0833,
+      "grid": "MOD_IMPACT_RECOIL#high",
+      "gram": "片随震动四处",
+      "count": 2,
+      "n": 24
+    },
+    {
+      "share": 0.0833,
+      "grid": "MOD_ARCHIVE_HOLD#mid",
+      "gram": "齿轮咬合处蔓",
+      "count": 1,
+      "n": 12
+    },
+    {
+      "share": 0.08,
+      "grid": "MOD_QUICK_SORT#low",
+      "gram": "穿孔带在高速",
+      "count": 2,
+      "n": 25
+    },
+    {
+      "share": 0.0769,
+      "grid": "MOD_SIGNAL_TRACE#mid",
+      "gram": "动沉重的铁块",
+      "count": 2,
+      "n": 26
+    },
+    {
+      "share": 0.0769,
+      "grid": "MOD_QUICK_SORT#high",
+      "gram": "轮咬合瞬间释",
+      "count": 1,
+      "n": 13
+    },
+    {
+      "share": 0.0714,
+      "grid": "MOD_GEAR_DEMONSTRATION#low",
+      "gram": "指针在刻度盘",
+      "count": 2,
+      "n": 28
+    },
+    {
+      "share": 0.0714,
+      "grid": "MOD_DIAGRAM_PAN#high",
+      "gram": "缆线在滑轮组",
+      "count": 2,
+      "n": 28
+    },
+    {
+      "share": 0.0625,
+      "grid": "MOD_SHADOW_APPROACH#low",
+      "gram": "齿轮转动轨迹",
+      "count": 2,
+      "n": 32
+    },
+    {
+      "share": 0.0526,
+      "grid": "MOD_CHASE_STEP#mid",
+      "gram": "刺耳的摩擦声",
+      "count": 2,
+      "n": 38
+    },
+    {
+      "share": 0.0455,
+      "grid": "MOD_PROCESS_STEP#low",
+      "gram": "合瞬间发出刺",
+      "count": 1,
+      "n": 22
+    },
+    {
+      "share": 0.0435,
+      "grid": "MOD_PLAYFUL_TICK#high",
+      "gram": "清脆声响指针",
+      "count": 1,
+      "n": 23
+    },
+    {
+      "share": 0.0417,
+      "grid": "MOD_VALVE_TREMOR#high",
+      "gram": "齿尖震颤金属",
+      "count": 1,
+      "n": 24
+    },
+    {
+      "share": 0.0417,
+      "grid": "MOD_TURN_REVERSE#high",
+      "gram": "见齿轮咬合的",
+      "count": 1,
+      "n": 24
+    }
+  ]
+}

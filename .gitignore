@@ -1,0 +1,17 @@
+# 归档与临时文件
+*.zip
+*.7z
+*.rar
+__pycache__/
+*.pyc
+*.pyo
+.env
+.env.*
+
+# 第三方交付包与无关项目（不入库）
+.incoming/
+localmusic-week01-mvp/
+
+# 临时产物
+*.log
+*.tmp

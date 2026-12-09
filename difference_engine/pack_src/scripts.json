@@ -1,0 +1,4083 @@
+{
+  "schema_version": "1.0",
+  "primitives": [
+    {
+      "id": "CAM_STEP_PUNCH_IN",
+      "track": "camera",
+      "operator": "cam_step_punch_in",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "zoom_end": {
+          "kind": "number",
+          "min": 0.7,
+          "max": 2,
+          "default": 1.28
+        },
+        "step_fps": {
+          "kind": "number",
+          "min": 1,
+          "max": 60,
+          "default": 12
+        },
+        "shake_amp": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0
+        }
+      }
+    },
+    {
+      "id": "CAM_IMPACT_RECOIL",
+      "track": "camera",
+      "operator": "cam_impact_recoil",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "zoom_end": {
+          "kind": "number",
+          "min": 0.7,
+          "max": 2,
+          "default": 0.98
+        },
+        "step_fps": {
+          "kind": "number",
+          "min": 1,
+          "max": 60,
+          "default": 15
+        },
+        "shake_amp": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0
+        }
+      }
+    },
+    {
+      "id": "CAM_STATIC_HOLD",
+      "track": "camera",
+      "operator": "cam_static_hold",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "zoom_end": {
+          "kind": "number",
+          "min": 0.7,
+          "max": 2,
+          "default": 1
+        },
+        "step_fps": {
+          "kind": "number",
+          "min": 1,
+          "max": 60,
+          "default": 24
+        },
+        "shake_amp": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0
+        }
+      }
+    },
+    {
+      "id": "CAM_OVERLOAD_ZOOM",
+      "track": "camera",
+      "operator": "cam_overload_zoom",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "zoom_end": {
+          "kind": "number",
+          "min": 0.7,
+          "max": 2,
+          "default": 1.31
+        },
+        "step_fps": {
+          "kind": "number",
+          "min": 1,
+          "max": 60,
+          "default": 12
+        },
+        "shake_amp": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0
+        }
+      }
+    },
+    {
+      "id": "CAM_SIDE_JOLT",
+      "track": "camera",
+      "operator": "cam_side_jolt",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "zoom_end": {
+          "kind": "number",
+          "min": 0.7,
+          "max": 2,
+          "default": 1.08
+        },
+        "step_fps": {
+          "kind": "number",
+          "min": 1,
+          "max": 60,
+          "default": 15
+        },
+        "shake_amp": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0
+        }
+      }
+    },
+    {
+      "id": "CAM_DROP_TILT",
+      "track": "camera",
+      "operator": "cam_drop_tilt",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "zoom_end": {
+          "kind": "number",
+          "min": 0.7,
+          "max": 2,
+          "default": 1.1
+        },
+        "step_fps": {
+          "kind": "number",
+          "min": 1,
+          "max": 60,
+          "default": 12
+        },
+        "shake_amp": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0
+        }
+      }
+    },
+    {
+      "id": "CAM_SLOW_PUSH",
+      "track": "camera",
+      "operator": "cam_slow_push",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "zoom_end": {
+          "kind": "number",
+          "min": 0.7,
+          "max": 2,
+          "default": 1.1
+        },
+        "step_fps": {
+          "kind": "number",
+          "min": 1,
+          "max": 60,
+          "default": 24
+        },
+        "shake_amp": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0
+        }
+      }
+    },
+    {
+      "id": "CAM_WIDE_DRIFT",
+      "track": "camera",
+      "operator": "cam_wide_drift",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "zoom_end": {
+          "kind": "number",
+          "min": 0.7,
+          "max": 2,
+          "default": 1.03
+        },
+        "step_fps": {
+          "kind": "number",
+          "min": 1,
+          "max": 60,
+          "default": 24
+        },
+        "shake_amp": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0
+        }
+      }
+    },
+    {
+      "id": "CAM_ARCHIVE_LOCK",
+      "track": "camera",
+      "operator": "cam_archive_lock",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "zoom_end": {
+          "kind": "number",
+          "min": 0.7,
+          "max": 2,
+          "default": 1
+        },
+        "step_fps": {
+          "kind": "number",
+          "min": 1,
+          "max": 60,
+          "default": 24
+        },
+        "shake_amp": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0
+        }
+      }
+    },
+    {
+      "id": "CAM_SOFT_DRIFT",
+      "track": "camera",
+      "operator": "cam_soft_drift",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "zoom_end": {
+          "kind": "number",
+          "min": 0.7,
+          "max": 2,
+          "default": 0.99
+        },
+        "step_fps": {
+          "kind": "number",
+          "min": 1,
+          "max": 60,
+          "default": 24
+        },
+        "shake_amp": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0
+        }
+      }
+    },
+    {
+      "id": "CAM_WIDE_PULL",
+      "track": "camera",
+      "operator": "cam_wide_pull",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "zoom_end": {
+          "kind": "number",
+          "min": 0.7,
+          "max": 2,
+          "default": 0.83
+        },
+        "step_fps": {
+          "kind": "number",
+          "min": 1,
+          "max": 60,
+          "default": 24
+        },
+        "shake_amp": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0
+        }
+      }
+    },
+    {
+      "id": "CAM_RACK_DETAIL",
+      "track": "camera",
+      "operator": "cam_rack_detail",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "zoom_end": {
+          "kind": "number",
+          "min": 0.7,
+          "max": 2,
+          "default": 1.2
+        },
+        "step_fps": {
+          "kind": "number",
+          "min": 1,
+          "max": 60,
+          "default": 24
+        },
+        "shake_amp": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0
+        }
+      }
+    },
+    {
+      "id": "TRANS_SHUTTER_SLICE",
+      "track": "transition_in",
+      "operator": "trans_shutter_slice",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "duration_ms": {
+          "kind": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 180
+        },
+        "softness": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.15
+        }
+      }
+    },
+    {
+      "id": "TRANS_HARD_CUT",
+      "track": "transition_in",
+      "operator": "trans_hard_cut",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "duration_ms": {
+          "kind": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 0
+        },
+        "softness": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.15
+        }
+      }
+    },
+    {
+      "id": "TRANS_ALARM_FLASH",
+      "track": "transition_in",
+      "operator": "trans_alarm_flash",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "duration_ms": {
+          "kind": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 110
+        },
+        "softness": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.15
+        }
+      }
+    },
+    {
+      "id": "TRANS_EMBER_FADE",
+      "track": "transition_in",
+      "operator": "trans_ember_fade",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "duration_ms": {
+          "kind": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 210
+        },
+        "softness": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.15
+        }
+      }
+    },
+    {
+      "id": "TRANS_GLITCH_TEAR",
+      "track": "transition_in",
+      "operator": "trans_glitch_tear",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "duration_ms": {
+          "kind": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 200
+        },
+        "softness": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.15
+        }
+      }
+    },
+    {
+      "id": "TRANS_DROP_CUT",
+      "track": "transition_in",
+      "operator": "trans_drop_cut",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "duration_ms": {
+          "kind": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 0
+        },
+        "softness": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.15
+        }
+      }
+    },
+    {
+      "id": "TRANS_CROSS_FADE",
+      "track": "transition_in",
+      "operator": "trans_cross_fade",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "duration_ms": {
+          "kind": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 420
+        },
+        "softness": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.15
+        }
+      }
+    },
+    {
+      "id": "TRANS_FILM_GATE",
+      "track": "transition_in",
+      "operator": "trans_film_gate",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "duration_ms": {
+          "kind": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 230
+        },
+        "softness": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.15
+        }
+      }
+    },
+    {
+      "id": "TRANS_PAGE_SLIDE",
+      "track": "transition_in",
+      "operator": "trans_page_slide",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "duration_ms": {
+          "kind": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 280
+        },
+        "softness": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.15
+        }
+      }
+    },
+    {
+      "id": "TRANS_IRIS_OPEN",
+      "track": "transition_in",
+      "operator": "trans_iris_open",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "duration_ms": {
+          "kind": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 360
+        },
+        "softness": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.15
+        }
+      }
+    },
+    {
+      "id": "TRANS_SCAN_WIPE",
+      "track": "transition_in",
+      "operator": "trans_scan_wipe",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "duration_ms": {
+          "kind": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 240
+        },
+        "softness": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.15
+        }
+      }
+    },
+    {
+      "id": "TRANS_EDGE_MASK",
+      "track": "transition_in",
+      "operator": "trans_edge_mask",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "duration_ms": {
+          "kind": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 270
+        },
+        "softness": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.15
+        }
+      }
+    },
+    {
+      "id": "HUD_INTERLOCK_GEARS_AND_CALIPER",
+      "track": "mechanism_hud",
+      "operator": "hud_interlock_gears_and_caliper",
+      "parameters": {
+        "opacity": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.48
+        },
+        "gear_rpm": {
+          "kind": "number",
+          "min": 0,
+          "max": 180,
+          "default": 20
+        },
+        "line_density": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        }
+      }
+    },
+    {
+      "id": "HUD_IMPACT_DIAL",
+      "track": "mechanism_hud",
+      "operator": "hud_impact_dial",
+      "parameters": {
+        "opacity": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.48
+        },
+        "gear_rpm": {
+          "kind": "number",
+          "min": 0,
+          "max": 180,
+          "default": 20
+        },
+        "line_density": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        }
+      }
+    },
+    {
+      "id": "HUD_ALARM_CONTACT",
+      "track": "mechanism_hud",
+      "operator": "hud_alarm_contact",
+      "parameters": {
+        "opacity": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.48
+        },
+        "gear_rpm": {
+          "kind": "number",
+          "min": 0,
+          "max": 180,
+          "default": 20
+        },
+        "line_density": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        }
+      }
+    },
+    {
+      "id": "HUD_HEAT_GAUGE",
+      "track": "mechanism_hud",
+      "operator": "hud_heat_gauge",
+      "parameters": {
+        "opacity": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.48
+        },
+        "gear_rpm": {
+          "kind": "number",
+          "min": 0,
+          "max": 180,
+          "default": 20
+        },
+        "line_density": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        }
+      }
+    },
+    {
+      "id": "HUD_FAULT_GRID",
+      "track": "mechanism_hud",
+      "operator": "hud_fault_grid",
+      "parameters": {
+        "opacity": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.48
+        },
+        "gear_rpm": {
+          "kind": "number",
+          "min": 0,
+          "max": 180,
+          "default": 20
+        },
+        "line_density": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        }
+      }
+    },
+    {
+      "id": "HUD_DROP_MARKER",
+      "track": "mechanism_hud",
+      "operator": "hud_drop_marker",
+      "parameters": {
+        "opacity": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.48
+        },
+        "gear_rpm": {
+          "kind": "number",
+          "min": 0,
+          "max": 180,
+          "default": 20
+        },
+        "line_density": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        }
+      }
+    },
+    {
+      "id": "HUD_RAIN_TICKS",
+      "track": "mechanism_hud",
+      "operator": "hud_rain_ticks",
+      "parameters": {
+        "opacity": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.48
+        },
+        "gear_rpm": {
+          "kind": "number",
+          "min": 0,
+          "max": 180,
+          "default": 20
+        },
+        "line_density": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        }
+      }
+    },
+    {
+      "id": "HUD_PLATFORM_SCALE",
+      "track": "mechanism_hud",
+      "operator": "hud_platform_scale",
+      "parameters": {
+        "opacity": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.48
+        },
+        "gear_rpm": {
+          "kind": "number",
+          "min": 0,
+          "max": 180,
+          "default": 20
+        },
+        "line_density": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        }
+      }
+    },
+    {
+      "id": "HUD_ARCHIVE_CARDS",
+      "track": "mechanism_hud",
+      "operator": "hud_archive_cards",
+      "parameters": {
+        "opacity": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.48
+        },
+        "gear_rpm": {
+          "kind": "number",
+          "min": 0,
+          "max": 180,
+          "default": 20
+        },
+        "line_density": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        }
+      }
+    },
+    {
+      "id": "HUD_LOW_PULSE",
+      "track": "mechanism_hud",
+      "operator": "hud_low_pulse",
+      "parameters": {
+        "opacity": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.48
+        },
+        "gear_rpm": {
+          "kind": "number",
+          "min": 0,
+          "max": 180,
+          "default": 20
+        },
+        "line_density": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        }
+      }
+    },
+    {
+      "id": "HUD_SURVEY_FRAME",
+      "track": "mechanism_hud",
+      "operator": "hud_survey_frame",
+      "parameters": {
+        "opacity": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.48
+        },
+        "gear_rpm": {
+          "kind": "number",
+          "min": 0,
+          "max": 180,
+          "default": 20
+        },
+        "line_density": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        }
+      }
+    },
+    {
+      "id": "HUD_TRACE_LINE",
+      "track": "mechanism_hud",
+      "operator": "hud_trace_line",
+      "parameters": {
+        "opacity": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.48
+        },
+        "gear_rpm": {
+          "kind": "number",
+          "min": 0,
+          "max": 180,
+          "default": 20
+        },
+        "line_density": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        }
+      }
+    },
+    {
+      "id": "TYPE_DECODE_GLITCH_STAMP",
+      "track": "telemetry_overlay",
+      "operator": "type_decode_glitch_stamp",
+      "parameters": {
+        "show_tokens": {
+          "kind": "boolean",
+          "default": false
+        },
+        "reg_header": {
+          "kind": "string",
+          "default": "REG",
+          "max_length": 128
+        },
+        "glyph_rate": {
+          "kind": "number",
+          "min": 0,
+          "max": 120,
+          "default": 28
+        }
+      }
+    },
+    {
+      "id": "TYPE_IMPACT_DELTA",
+      "track": "telemetry_overlay",
+      "operator": "type_impact_delta",
+      "parameters": {
+        "show_tokens": {
+          "kind": "boolean",
+          "default": false
+        },
+        "reg_header": {
+          "kind": "string",
+          "default": "REG",
+          "max_length": 128
+        },
+        "glyph_rate": {
+          "kind": "number",
+          "min": 0,
+          "max": 120,
+          "default": 28
+        }
+      }
+    },
+    {
+      "id": "TYPE_ALARM_LABEL",
+      "track": "telemetry_overlay",
+      "operator": "type_alarm_label",
+      "parameters": {
+        "show_tokens": {
+          "kind": "boolean",
+          "default": false
+        },
+        "reg_header": {
+          "kind": "string",
+          "default": "REG",
+          "max_length": 128
+        },
+        "glyph_rate": {
+          "kind": "number",
+          "min": 0,
+          "max": 120,
+          "default": 28
+        }
+      }
+    },
+    {
+      "id": "TYPE_HEAT_LOG",
+      "track": "telemetry_overlay",
+      "operator": "type_heat_log",
+      "parameters": {
+        "show_tokens": {
+          "kind": "boolean",
+          "default": false
+        },
+        "reg_header": {
+          "kind": "string",
+          "default": "REG",
+          "max_length": 128
+        },
+        "glyph_rate": {
+          "kind": "number",
+          "min": 0,
+          "max": 120,
+          "default": 28
+        }
+      }
+    },
+    {
+      "id": "TYPE_FAULT_CODE",
+      "track": "telemetry_overlay",
+      "operator": "type_fault_code",
+      "parameters": {
+        "show_tokens": {
+          "kind": "boolean",
+          "default": false
+        },
+        "reg_header": {
+          "kind": "string",
+          "default": "REG",
+          "max_length": 128
+        },
+        "glyph_rate": {
+          "kind": "number",
+          "min": 0,
+          "max": 120,
+          "default": 28
+        }
+      }
+    },
+    {
+      "id": "TYPE_DROP_TIMECODE",
+      "track": "telemetry_overlay",
+      "operator": "type_drop_timecode",
+      "parameters": {
+        "show_tokens": {
+          "kind": "boolean",
+          "default": false
+        },
+        "reg_header": {
+          "kind": "string",
+          "default": "REG",
+          "max_length": 128
+        },
+        "glyph_rate": {
+          "kind": "number",
+          "min": 0,
+          "max": 120,
+          "default": 28
+        }
+      }
+    },
+    {
+      "id": "TYPE_RAIN_SUBTITLE",
+      "track": "telemetry_overlay",
+      "operator": "type_rain_subtitle",
+      "parameters": {
+        "show_tokens": {
+          "kind": "boolean",
+          "default": false
+        },
+        "reg_header": {
+          "kind": "string",
+          "default": "REG",
+          "max_length": 128
+        },
+        "glyph_rate": {
+          "kind": "number",
+          "min": 0,
+          "max": 120,
+          "default": 28
+        }
+      }
+    },
+    {
+      "id": "TYPE_PLATFORM_SIGN",
+      "track": "telemetry_overlay",
+      "operator": "type_platform_sign",
+      "parameters": {
+        "show_tokens": {
+          "kind": "boolean",
+          "default": false
+        },
+        "reg_header": {
+          "kind": "string",
+          "default": "REG",
+          "max_length": 128
+        },
+        "glyph_rate": {
+          "kind": "number",
+          "min": 0,
+          "max": 120,
+          "default": 28
+        }
+      }
+    },
+    {
+      "id": "TYPE_ARCHIVE_RECORD",
+      "track": "telemetry_overlay",
+      "operator": "type_archive_record",
+      "parameters": {
+        "show_tokens": {
+          "kind": "boolean",
+          "default": false
+        },
+        "reg_header": {
+          "kind": "string",
+          "default": "REG",
+          "max_length": 128
+        },
+        "glyph_rate": {
+          "kind": "number",
+          "min": 0,
+          "max": 120,
+          "default": 28
+        }
+      }
+    },
+    {
+      "id": "TYPE_QUIET_SUBTITLE",
+      "track": "telemetry_overlay",
+      "operator": "type_quiet_subtitle",
+      "parameters": {
+        "show_tokens": {
+          "kind": "boolean",
+          "default": false
+        },
+        "reg_header": {
+          "kind": "string",
+          "default": "REG",
+          "max_length": 128
+        },
+        "glyph_rate": {
+          "kind": "number",
+          "min": 0,
+          "max": 120,
+          "default": 28
+        }
+      }
+    },
+    {
+      "id": "TYPE_SURVEY_CAPTION",
+      "track": "telemetry_overlay",
+      "operator": "type_survey_caption",
+      "parameters": {
+        "show_tokens": {
+          "kind": "boolean",
+          "default": false
+        },
+        "reg_header": {
+          "kind": "string",
+          "default": "REG",
+          "max_length": 128
+        },
+        "glyph_rate": {
+          "kind": "number",
+          "min": 0,
+          "max": 120,
+          "default": 28
+        }
+      }
+    },
+    {
+      "id": "TYPE_TRACE_READOUT",
+      "track": "telemetry_overlay",
+      "operator": "type_trace_readout",
+      "parameters": {
+        "show_tokens": {
+          "kind": "boolean",
+          "default": false
+        },
+        "reg_header": {
+          "kind": "string",
+          "default": "REG",
+          "max_length": 128
+        },
+        "glyph_rate": {
+          "kind": "number",
+          "min": 0,
+          "max": 120,
+          "default": 28
+        }
+      }
+    },
+    {
+      "id": "FX_CRT_HALFTONE_CHROMA",
+      "track": "post_fx",
+      "operator": "fx_crt_halftone_chroma",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        },
+        "chroma_shift": {
+          "kind": "number",
+          "min": 0,
+          "max": 0.1,
+          "default": 0.004
+        },
+        "grain": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.18
+        }
+      },
+      "shader": "shaders/post_effect.frag"
+    },
+    {
+      "id": "FX_IMPACT_VIGNETTE",
+      "track": "post_fx",
+      "operator": "fx_impact_vignette",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        },
+        "chroma_shift": {
+          "kind": "number",
+          "min": 0,
+          "max": 0.1,
+          "default": 0.004
+        },
+        "grain": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.18
+        }
+      },
+      "shader": "shaders/post_effect.frag"
+    },
+    {
+      "id": "FX_ALARM_REDSHIFT",
+      "track": "post_fx",
+      "operator": "fx_alarm_redshift",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        },
+        "chroma_shift": {
+          "kind": "number",
+          "min": 0,
+          "max": 0.1,
+          "default": 0.004
+        },
+        "grain": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.18
+        }
+      },
+      "shader": "shaders/post_effect.frag"
+    },
+    {
+      "id": "FX_EMBER_GRAIN",
+      "track": "post_fx",
+      "operator": "fx_ember_grain",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        },
+        "chroma_shift": {
+          "kind": "number",
+          "min": 0,
+          "max": 0.1,
+          "default": 0.004
+        },
+        "grain": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.18
+        }
+      },
+      "shader": "shaders/post_effect.frag"
+    },
+    {
+      "id": "FX_GLITCH_CHROMA",
+      "track": "post_fx",
+      "operator": "fx_glitch_chroma",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        },
+        "chroma_shift": {
+          "kind": "number",
+          "min": 0,
+          "max": 0.1,
+          "default": 0.004
+        },
+        "grain": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.18
+        }
+      },
+      "shader": "shaders/post_effect.frag"
+    },
+    {
+      "id": "FX_HARD_CONTRAST",
+      "track": "post_fx",
+      "operator": "fx_hard_contrast",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        },
+        "chroma_shift": {
+          "kind": "number",
+          "min": 0,
+          "max": 0.1,
+          "default": 0.004
+        },
+        "grain": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.18
+        }
+      },
+      "shader": "shaders/post_effect.frag"
+    },
+    {
+      "id": "FX_RAIN_COOL",
+      "track": "post_fx",
+      "operator": "fx_rain_cool",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        },
+        "chroma_shift": {
+          "kind": "number",
+          "min": 0,
+          "max": 0.1,
+          "default": 0.004
+        },
+        "grain": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.18
+        }
+      },
+      "shader": "shaders/post_effect.frag"
+    },
+    {
+      "id": "FX_WIDE_DUOTONE",
+      "track": "post_fx",
+      "operator": "fx_wide_duotone",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        },
+        "chroma_shift": {
+          "kind": "number",
+          "min": 0,
+          "max": 0.1,
+          "default": 0.004
+        },
+        "grain": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.18
+        }
+      },
+      "shader": "shaders/post_effect.frag"
+    },
+    {
+      "id": "FX_ARCHIVE_HALFTONE",
+      "track": "post_fx",
+      "operator": "fx_archive_halftone",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        },
+        "chroma_shift": {
+          "kind": "number",
+          "min": 0,
+          "max": 0.1,
+          "default": 0.004
+        },
+        "grain": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.18
+        }
+      },
+      "shader": "shaders/post_effect.frag"
+    },
+    {
+      "id": "FX_SOFT_GRAIN",
+      "track": "post_fx",
+      "operator": "fx_soft_grain",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        },
+        "chroma_shift": {
+          "kind": "number",
+          "min": 0,
+          "max": 0.1,
+          "default": 0.004
+        },
+        "grain": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.18
+        }
+      },
+      "shader": "shaders/post_effect.frag"
+    },
+    {
+      "id": "FX_SNOW_MONO",
+      "track": "post_fx",
+      "operator": "fx_snow_mono",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        },
+        "chroma_shift": {
+          "kind": "number",
+          "min": 0,
+          "max": 0.1,
+          "default": 0.004
+        },
+        "grain": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.18
+        }
+      },
+      "shader": "shaders/post_effect.frag"
+    },
+    {
+      "id": "FX_NIGHT_SCAN",
+      "track": "post_fx",
+      "operator": "fx_night_scan",
+      "parameters": {
+        "strength": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.3
+        },
+        "chroma_shift": {
+          "kind": "number",
+          "min": 0,
+          "max": 0.1,
+          "default": 0.004
+        },
+        "grain": {
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.18
+        }
+      },
+      "shader": "shaders/post_effect.frag"
+    }
+  ],
+  "modules": [
+    {
+      "id": "MOD_GEAR_LOCK_SNAP",
+      "version": "1.0",
+      "group": "HIGH_IMPACT_STRIKE",
+      "complexity_cost": 7,
+      "semantic_anchor": "机械突然咬合锁死；近景强调棘爪",
+      "trigger_keywords": [
+        "锁死",
+        "咬合",
+        "卡死"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.65,
+          1
+        ],
+        "tempo_range": [
+          0.6,
+          1
+        ],
+        "shot_scale": "CLOSE_UP",
+        "cooldown_beats": 3,
+        "forbidden_prev_groups": [
+          "HIGH_IMPACT_STRIKE"
+        ],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "DISCOVERY_REVEAL"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_STEP_PUNCH_IN",
+          "strength": 0.24
+        },
+        "transition_in": {
+          "primitive": "TRANS_SHUTTER_SLICE",
+          "softness": 0.1
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_INTERLOCK_GEARS_AND_CALIPER",
+          "line_density": 0.19,
+          "opacity": 0.72
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_DECODE_GLITCH_STAMP",
+          "show_tokens": true,
+          "glyph_rate": 48
+        },
+        "post_fx": {
+          "primitive": "FX_CRT_HALFTONE_CHROMA",
+          "strength": 0.15,
+          "grain": 0.12
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "15.0 + 95.0 * beat.tension",
+        "camera.shake_amp": "0.02 + 0.06 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.004 + 0.015 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_IMPACT_RECOIL",
+      "version": "1.0",
+      "group": "HIGH_IMPACT_STRIKE",
+      "complexity_cost": 8,
+      "semantic_anchor": "撞击后反冲和构件抖动",
+      "trigger_keywords": [
+        "撞击",
+        "砸中",
+        "反冲"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.65,
+          1
+        ],
+        "tempo_range": [
+          0.6,
+          1
+        ],
+        "shot_scale": "CLOSE_UP",
+        "cooldown_beats": 3,
+        "forbidden_prev_groups": [
+          "HIGH_IMPACT_STRIKE"
+        ],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "DISCOVERY_REVEAL"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_IMPACT_RECOIL",
+          "strength": 0.28
+        },
+        "transition_in": {
+          "primitive": "TRANS_HARD_CUT",
+          "softness": 0.16
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_IMPACT_DIAL",
+          "line_density": 0.24,
+          "opacity": 0.72
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_IMPACT_DELTA",
+          "show_tokens": false,
+          "glyph_rate": 48
+        },
+        "post_fx": {
+          "primitive": "FX_IMPACT_VIGNETTE",
+          "strength": 0.2,
+          "grain": 0.15
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "15.0 + 95.0 * beat.tension",
+        "camera.shake_amp": "0.02 + 0.06 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.004 + 0.015 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_ALARM_SHUTTER",
+      "version": "1.0",
+      "group": "HIGH_IMPACT_STRIKE",
+      "complexity_cost": 7,
+      "semantic_anchor": "警示灯骤亮，画面以快门和寄存器警告打断",
+      "trigger_keywords": [
+        "警报",
+        "警示灯",
+        "告警"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.65,
+          1
+        ],
+        "tempo_range": [
+          0.6,
+          1
+        ],
+        "shot_scale": "MEDIUM",
+        "cooldown_beats": 3,
+        "forbidden_prev_groups": [
+          "HIGH_IMPACT_STRIKE"
+        ],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "DISCOVERY_REVEAL"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_STATIC_HOLD",
+          "strength": 0.33
+        },
+        "transition_in": {
+          "primitive": "TRANS_ALARM_FLASH",
+          "softness": 0.22
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_ALARM_CONTACT",
+          "line_density": 0.3,
+          "opacity": 0.72
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_ALARM_LABEL",
+          "show_tokens": true,
+          "glyph_rate": 48
+        },
+        "post_fx": {
+          "primitive": "FX_ALARM_REDSHIFT",
+          "strength": 0.25,
+          "grain": 0.19
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "15.0 + 95.0 * beat.tension",
+        "camera.shake_amp": "0.02 + 0.06 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.004 + 0.015 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_CORE_OVERLOAD",
+      "version": "1.0",
+      "group": "HIGH_IMPACT_STRIKE",
+      "complexity_cost": 9,
+      "semantic_anchor": "核心温度骤升，机械仪表逼近量程",
+      "trigger_keywords": [
+        "过载",
+        "超载",
+        "熔断"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.65,
+          1
+        ],
+        "tempo_range": [
+          0.6,
+          1
+        ],
+        "shot_scale": "EXTREME_CLOSE_UP",
+        "cooldown_beats": 3,
+        "forbidden_prev_groups": [
+          "HIGH_IMPACT_STRIKE"
+        ],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "DISCOVERY_REVEAL"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_OVERLOAD_ZOOM",
+          "strength": 0.38
+        },
+        "transition_in": {
+          "primitive": "TRANS_EMBER_FADE",
+          "softness": 0.28
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_HEAT_GAUGE",
+          "line_density": 0.35,
+          "opacity": 0.72
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_HEAT_LOG",
+          "show_tokens": true,
+          "glyph_rate": 48
+        },
+        "post_fx": {
+          "primitive": "FX_EMBER_GRAIN",
+          "strength": 0.29,
+          "grain": 0.23
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "15.0 + 95.0 * beat.tension",
+        "camera.shake_amp": "0.02 + 0.06 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.004 + 0.015 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_FRACTURE_GLITCH",
+      "version": "1.0",
+      "group": "HIGH_IMPACT_STRIKE",
+      "complexity_cost": 8,
+      "semantic_anchor": "结构破裂后，出现横向撕裂和故障码",
+      "trigger_keywords": [
+        "破裂",
+        "崩塌",
+        "裂开"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.65,
+          1
+        ],
+        "tempo_range": [
+          0.6,
+          1
+        ],
+        "shot_scale": "CLOSE_UP",
+        "cooldown_beats": 3,
+        "forbidden_prev_groups": [
+          "HIGH_IMPACT_STRIKE"
+        ],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "DISCOVERY_REVEAL"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_SIDE_JOLT",
+          "strength": 0.42
+        },
+        "transition_in": {
+          "primitive": "TRANS_GLITCH_TEAR",
+          "softness": 0.34
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_FAULT_GRID",
+          "line_density": 0.41,
+          "opacity": 0.72
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_FAULT_CODE",
+          "show_tokens": false,
+          "glyph_rate": 48
+        },
+        "post_fx": {
+          "primitive": "FX_GLITCH_CHROMA",
+          "strength": 0.34,
+          "grain": 0.26
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "15.0 + 95.0 * beat.tension",
+        "camera.shake_amp": "0.02 + 0.06 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.004 + 0.015 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_DROP_HARD_CUT",
+      "version": "1.0",
+      "group": "HIGH_IMPACT_STRIKE",
+      "complexity_cost": 7,
+      "semantic_anchor": "物件骤然下坠，用短硬切突出落差",
+      "trigger_keywords": [
+        "坠落",
+        "落下",
+        "脱落"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.65,
+          1
+        ],
+        "tempo_range": [
+          0.6,
+          1
+        ],
+        "shot_scale": "WIDE",
+        "cooldown_beats": 3,
+        "forbidden_prev_groups": [
+          "HIGH_IMPACT_STRIKE"
+        ],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "DISCOVERY_REVEAL"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_DROP_TILT",
+          "strength": 0.46
+        },
+        "transition_in": {
+          "primitive": "TRANS_DROP_CUT",
+          "softness": 0.4
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_DROP_MARKER",
+          "line_density": 0.47,
+          "opacity": 0.72
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_DROP_TIMECODE",
+          "show_tokens": true,
+          "glyph_rate": 48
+        },
+        "post_fx": {
+          "primitive": "FX_HARD_CONTRAST",
+          "strength": 0.39,
+          "grain": 0.3
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "15.0 + 95.0 * beat.tension",
+        "camera.shake_amp": "0.02 + 0.06 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.004 + 0.015 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_RAIN_SLOW_PUSH",
+      "version": "1.0",
+      "group": "WIDE_BREATHER",
+      "complexity_cost": 3,
+      "semantic_anchor": "雨声中的低饱和慢慢靠近",
+      "trigger_keywords": [
+        "雨",
+        "雨滴",
+        "冷雨"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0,
+          0.55
+        ],
+        "tempo_range": [
+          0,
+          0.61
+        ],
+        "shot_scale": "MEDIUM",
+        "cooldown_beats": 1,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "DISCOVERY_REVEAL",
+          "TECHNICAL_EXPLAIN"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_SLOW_PUSH",
+          "strength": 0.51
+        },
+        "transition_in": {
+          "primitive": "TRANS_CROSS_FADE",
+          "softness": 0.46
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_RAIN_TICKS",
+          "line_density": 0.52,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_RAIN_SUBTITLE",
+          "show_tokens": true,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_RAIN_COOL",
+          "strength": 0.44,
+          "grain": 0.33
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_EMPTY_PLATFORM",
+      "version": "1.0",
+      "group": "WIDE_BREATHER",
+      "complexity_cost": 2,
+      "semantic_anchor": "空站台和有限景深，建立安静的空间感",
+      "trigger_keywords": [
+        "站台",
+        "空无一人",
+        "月台"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0,
+          0.56
+        ],
+        "tempo_range": [
+          0,
+          0.56
+        ],
+        "shot_scale": "WIDE",
+        "cooldown_beats": 0,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "DISCOVERY_REVEAL",
+          "TECHNICAL_EXPLAIN"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_WIDE_DRIFT",
+          "strength": 0.55
+        },
+        "transition_in": {
+          "primitive": "TRANS_FILM_GATE",
+          "softness": 0.52
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_PLATFORM_SCALE",
+          "line_density": 0.57,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_PLATFORM_SIGN",
+          "show_tokens": false,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_WIDE_DUOTONE",
+          "strength": 0.49,
+          "grain": 0.36
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_ARCHIVE_HOLD",
+      "version": "1.0",
+      "group": "WIDE_BREATHER",
+      "complexity_cost": 2,
+      "semantic_anchor": "静止观察档案、字迹、磨损和旧标签",
+      "trigger_keywords": [
+        "档案旧页",
+        "台账",
+        "旧卷"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0,
+          0.56
+        ],
+        "tempo_range": [
+          0,
+          0.56
+        ],
+        "shot_scale": "CLOSE_UP",
+        "cooldown_beats": 0,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "DISCOVERY_REVEAL",
+          "TECHNICAL_EXPLAIN"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_ARCHIVE_LOCK",
+          "strength": 0.6
+        },
+        "transition_in": {
+          "primitive": "TRANS_PAGE_SLIDE",
+          "softness": 0.1
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_ARCHIVE_CARDS",
+          "line_density": 0.63,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_ARCHIVE_RECORD",
+          "show_tokens": true,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_ARCHIVE_HALFTONE",
+          "strength": 0.53,
+          "grain": 0.4
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_QUIET_DRIFT",
+      "version": "1.0",
+      "group": "WIDE_BREATHER",
+      "complexity_cost": 1,
+      "semantic_anchor": "轻微漂移，给一句沉默或余音留空间",
+      "trigger_keywords": [
+        "静默",
+        "安静",
+        "停顿"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0,
+          0.56
+        ],
+        "tempo_range": [
+          0,
+          0.56
+        ],
+        "shot_scale": "MEDIUM",
+        "cooldown_beats": 0,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "DISCOVERY_REVEAL",
+          "TECHNICAL_EXPLAIN"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_SOFT_DRIFT",
+          "strength": 0.24
+        },
+        "transition_in": {
+          "primitive": "TRANS_CROSS_FADE",
+          "softness": 0.46
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_LOW_PULSE",
+          "line_density": 0.69,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_QUIET_SUBTITLE",
+          "show_tokens": true,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_SOFT_GRAIN",
+          "strength": 0.58,
+          "grain": 0.12
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_SNOW_WIDE",
+      "version": "1.0",
+      "group": "WIDE_BREATHER",
+      "complexity_cost": 2,
+      "semantic_anchor": "雪中的远景通过低频纹理维持景深",
+      "trigger_keywords": [
+        "下雪",
+        "雪地",
+        "白霜"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0,
+          0.56
+        ],
+        "tempo_range": [
+          0,
+          0.56
+        ],
+        "shot_scale": "WIDE",
+        "cooldown_beats": 0,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "DISCOVERY_REVEAL",
+          "TECHNICAL_EXPLAIN"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_WIDE_PULL",
+          "strength": 0.28
+        },
+        "transition_in": {
+          "primitive": "TRANS_CROSS_FADE",
+          "softness": 0.46
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_SURVEY_FRAME",
+          "line_density": 0.74,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_SURVEY_CAPTION",
+          "show_tokens": false,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_SNOW_MONO",
+          "strength": 0.63,
+          "grain": 0.15
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_NIGHT_WATCH",
+      "version": "1.0",
+      "group": "WIDE_BREATHER",
+      "complexity_cost": 3,
+      "semantic_anchor": "夜幕下缓慢观察远处微弱灯光",
+      "trigger_keywords": [
+        "深夜",
+        "值守",
+        "远灯"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0,
+          0.55
+        ],
+        "tempo_range": [
+          0,
+          0.61
+        ],
+        "shot_scale": "WIDE",
+        "cooldown_beats": 1,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "DISCOVERY_REVEAL",
+          "TECHNICAL_EXPLAIN"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_WIDE_DRIFT",
+          "strength": 0.55
+        },
+        "transition_in": {
+          "primitive": "TRANS_FILM_GATE",
+          "softness": 0.52
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_LOW_PULSE",
+          "line_density": 0.69,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_QUIET_SUBTITLE",
+          "show_tokens": true,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_NIGHT_SCAN",
+          "strength": 0.68,
+          "grain": 0.19
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_DISCOVERY_IRIS",
+      "version": "1.0",
+      "group": "DISCOVERY_REVEAL",
+      "complexity_cost": 4,
+      "semantic_anchor": "看见原先藏在阴影中的局部，像虹膜一样打开画面",
+      "trigger_keywords": [
+        "终于看见",
+        "显露",
+        "浮现"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.31,
+          0.82
+        ],
+        "tempo_range": [
+          0.27,
+          0.78
+        ],
+        "shot_scale": "CLOSE_UP",
+        "cooldown_beats": 1,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_RACK_DETAIL",
+          "strength": 0.33
+        },
+        "transition_in": {
+          "primitive": "TRANS_IRIS_OPEN",
+          "softness": 0.16
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_TRACE_LINE",
+          "line_density": 0.19,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_TRACE_READOUT",
+          "show_tokens": true,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_SOFT_GRAIN",
+          "strength": 0.58,
+          "grain": 0.12
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_REVEAL_SCALE",
+      "version": "1.0",
+      "group": "DISCOVERY_REVEAL",
+      "complexity_cost": 5,
+      "semantic_anchor": "拉远显示巨物或空间整体尺寸",
+      "trigger_keywords": [
+        "全貌",
+        "原来这么大",
+        "展开"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.31,
+          0.82
+        ],
+        "tempo_range": [
+          0.27,
+          0.78
+        ],
+        "shot_scale": "WIDE",
+        "cooldown_beats": 1,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_WIDE_PULL",
+          "strength": 0.28
+        },
+        "transition_in": {
+          "primitive": "TRANS_IRIS_OPEN",
+          "softness": 0.16
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_SURVEY_FRAME",
+          "line_density": 0.74,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_SURVEY_CAPTION",
+          "show_tokens": false,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_WIDE_DUOTONE",
+          "strength": 0.49,
+          "grain": 0.36
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_KEYWORD_FOCUS",
+      "version": "1.0",
+      "group": "DISCOVERY_REVEAL",
+      "complexity_cost": 4,
+      "semantic_anchor": "文字和物件名一同进入清晰焦面",
+      "trigger_keywords": [
+        "关键词",
+        "写的是",
+        "标记"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.31,
+          0.82
+        ],
+        "tempo_range": [
+          0.27,
+          0.78
+        ],
+        "shot_scale": "EXTREME_CLOSE_UP",
+        "cooldown_beats": 1,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_RACK_DETAIL",
+          "strength": 0.33
+        },
+        "transition_in": {
+          "primitive": "TRANS_EDGE_MASK",
+          "softness": 0.28
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_ARCHIVE_CARDS",
+          "line_density": 0.63,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_ARCHIVE_RECORD",
+          "show_tokens": true,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_ARCHIVE_HALFTONE",
+          "strength": 0.53,
+          "grain": 0.4
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_SIGNAL_TRACE",
+      "version": "1.0",
+      "group": "DISCOVERY_REVEAL",
+      "complexity_cost": 5,
+      "semantic_anchor": "发现新信号，追踪指针和图上的路径",
+      "trigger_keywords": [
+        "信号",
+        "追踪轨迹",
+        "痕迹"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.31,
+          0.82
+        ],
+        "tempo_range": [
+          0.27,
+          0.78
+        ],
+        "shot_scale": "MEDIUM",
+        "cooldown_beats": 1,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_SLOW_PUSH",
+          "strength": 0.51
+        },
+        "transition_in": {
+          "primitive": "TRANS_SCAN_WIPE",
+          "softness": 0.22
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_TRACE_LINE",
+          "line_density": 0.19,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_TRACE_READOUT",
+          "show_tokens": true,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_NIGHT_SCAN",
+          "strength": 0.68,
+          "grain": 0.19
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_DATA_UNFOLD",
+      "version": "1.0",
+      "group": "DISCOVERY_REVEAL",
+      "complexity_cost": 4,
+      "semantic_anchor": "文件、表格或代码层层展开",
+      "trigger_keywords": [
+        "展开数据",
+        "表格",
+        "密钥"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.31,
+          0.82
+        ],
+        "tempo_range": [
+          0.27,
+          0.78
+        ],
+        "shot_scale": "MEDIUM",
+        "cooldown_beats": 1,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_ARCHIVE_LOCK",
+          "strength": 0.6
+        },
+        "transition_in": {
+          "primitive": "TRANS_PAGE_SLIDE",
+          "softness": 0.1
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_ARCHIVE_CARDS",
+          "line_density": 0.63,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_FAULT_CODE",
+          "show_tokens": false,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_HARD_CONTRAST",
+          "strength": 0.39,
+          "grain": 0.3
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_MEMORY_DISSOLVE",
+      "version": "1.0",
+      "group": "DISCOVERY_REVEAL",
+      "complexity_cost": 3,
+      "semantic_anchor": "回忆并非硬切进入，而是慢慢和当下叠合",
+      "trigger_keywords": [
+        "回想",
+        "当年",
+        "记起"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.31,
+          0.82
+        ],
+        "tempo_range": [
+          0.27,
+          0.78
+        ],
+        "shot_scale": "MEDIUM",
+        "cooldown_beats": 1,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_SOFT_DRIFT",
+          "strength": 0.24
+        },
+        "transition_in": {
+          "primitive": "TRANS_CROSS_FADE",
+          "softness": 0.46
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_LOW_PULSE",
+          "line_density": 0.69,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_RAIN_SUBTITLE",
+          "show_tokens": true,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_SOFT_GRAIN",
+          "strength": 0.58,
+          "grain": 0.12
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_GEAR_DEMONSTRATION",
+      "version": "1.0",
+      "group": "TECHNICAL_EXPLAIN",
+      "complexity_cost": 4,
+      "semantic_anchor": "用齿轮和比例尺展示啮合过程",
+      "trigger_keywords": [
+        "齿轮比",
+        "啮合过程",
+        "转速"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.14,
+          0.76
+        ],
+        "tempo_range": [
+          0.2,
+          0.74
+        ],
+        "shot_scale": "CLOSE_UP",
+        "cooldown_beats": 1,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_SLOW_PUSH",
+          "strength": 0.51
+        },
+        "transition_in": {
+          "primitive": "TRANS_SCAN_WIPE",
+          "softness": 0.22
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_INTERLOCK_GEARS_AND_CALIPER",
+          "line_density": 0.19,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_SURVEY_CAPTION",
+          "show_tokens": true,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_CRT_HALFTONE_CHROMA",
+          "strength": 0.15,
+          "grain": 0.12
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_DIAGRAM_PAN",
+      "version": "1.0",
+      "group": "TECHNICAL_EXPLAIN",
+      "complexity_cost": 3,
+      "semantic_anchor": "视点沿图示平移，标尺说明结构关系",
+      "trigger_keywords": [
+        "示意图",
+        "沿着",
+        "剖面图"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.14,
+          0.76
+        ],
+        "tempo_range": [
+          0.2,
+          0.74
+        ],
+        "shot_scale": "WIDE",
+        "cooldown_beats": 1,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_WIDE_DRIFT",
+          "strength": 0.55
+        },
+        "transition_in": {
+          "primitive": "TRANS_EDGE_MASK",
+          "softness": 0.28
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_SURVEY_FRAME",
+          "line_density": 0.74,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_SURVEY_CAPTION",
+          "show_tokens": false,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_WIDE_DUOTONE",
+          "strength": 0.49,
+          "grain": 0.36
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_CALIBRATION_SCAN",
+      "version": "1.0",
+      "group": "TECHNICAL_EXPLAIN",
+      "complexity_cost": 4,
+      "semantic_anchor": "扫描尺和读数进入焦面，突出基准线",
+      "trigger_keywords": [
+        "校准",
+        "刻度",
+        "读数"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.14,
+          0.76
+        ],
+        "tempo_range": [
+          0.2,
+          0.74
+        ],
+        "shot_scale": "EXTREME_CLOSE_UP",
+        "cooldown_beats": 1,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_RACK_DETAIL",
+          "strength": 0.33
+        },
+        "transition_in": {
+          "primitive": "TRANS_SCAN_WIPE",
+          "softness": 0.22
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_IMPACT_DIAL",
+          "line_density": 0.24,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_TRACE_READOUT",
+          "show_tokens": true,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_HARD_CONTRAST",
+          "strength": 0.39,
+          "grain": 0.3
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_LAYER_EXPLAIN",
+      "version": "1.0",
+      "group": "TECHNICAL_EXPLAIN",
+      "complexity_cost": 3,
+      "semantic_anchor": "解释部件如何逐层工作、互相制约",
+      "trigger_keywords": [
+        "分层",
+        "上层",
+        "下层"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.14,
+          0.76
+        ],
+        "tempo_range": [
+          0.2,
+          0.74
+        ],
+        "shot_scale": "MEDIUM",
+        "cooldown_beats": 1,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_SLOW_PUSH",
+          "strength": 0.51
+        },
+        "transition_in": {
+          "primitive": "TRANS_PAGE_SLIDE",
+          "softness": 0.1
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_ARCHIVE_CARDS",
+          "line_density": 0.63,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_ARCHIVE_RECORD",
+          "show_tokens": true,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_ARCHIVE_HALFTONE",
+          "strength": 0.53,
+          "grain": 0.4
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_PROCESS_STEP",
+      "version": "1.0",
+      "group": "TECHNICAL_EXPLAIN",
+      "complexity_cost": 4,
+      "semantic_anchor": "展示工程或自然流程中的先后步骤",
+      "trigger_keywords": [
+        "流程",
+        "第一步",
+        "依次"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.14,
+          0.76
+        ],
+        "tempo_range": [
+          0.2,
+          0.74
+        ],
+        "shot_scale": "MEDIUM",
+        "cooldown_beats": 1,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_STEP_PUNCH_IN",
+          "strength": 0.24
+        },
+        "transition_in": {
+          "primitive": "TRANS_FILM_GATE",
+          "softness": 0.52
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_LOW_PULSE",
+          "line_density": 0.69,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_ARCHIVE_RECORD",
+          "show_tokens": false,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_SOFT_GRAIN",
+          "strength": 0.58,
+          "grain": 0.12
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_COMPARE_SPLIT",
+      "version": "1.0",
+      "group": "TECHNICAL_EXPLAIN",
+      "complexity_cost": 4,
+      "semantic_anchor": "把两个过程并列观察，保持景别不变",
+      "trigger_keywords": [
+        "相比",
+        "对照",
+        "比较"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.14,
+          0.76
+        ],
+        "tempo_range": [
+          0.2,
+          0.74
+        ],
+        "shot_scale": "WIDE",
+        "cooldown_beats": 1,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_ARCHIVE_LOCK",
+          "strength": 0.6
+        },
+        "transition_in": {
+          "primitive": "TRANS_EDGE_MASK",
+          "softness": 0.28
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_SURVEY_FRAME",
+          "line_density": 0.74,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_SURVEY_CAPTION",
+          "show_tokens": true,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_WIDE_DUOTONE",
+          "strength": 0.49,
+          "grain": 0.36
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_TRANSIT_TRACK",
+      "version": "1.0",
+      "group": "CONTINUOUS_FLOW",
+      "complexity_cost": 4,
+      "semantic_anchor": "跟随搬运或交通沿既定方向平顺通过",
+      "trigger_keywords": [
+        "驶过",
+        "运送",
+        "轨道"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.35,
+          1
+        ],
+        "tempo_range": [
+          0.45,
+          1
+        ],
+        "shot_scale": "WIDE",
+        "cooldown_beats": 0,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_WIDE_DRIFT",
+          "strength": 0.55
+        },
+        "transition_in": {
+          "primitive": "TRANS_SCAN_WIPE",
+          "softness": 0.22
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_PLATFORM_SCALE",
+          "line_density": 0.57,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_PLATFORM_SIGN",
+          "show_tokens": true,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_RAIN_COOL",
+          "strength": 0.44,
+          "grain": 0.33
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_CHASE_STEP",
+      "version": "1.0",
+      "group": "CONTINUOUS_FLOW",
+      "complexity_cost": 6,
+      "semantic_anchor": "用步进节奏跟上突然加快的脚步",
+      "trigger_keywords": [
+        "追赶",
+        "冲过去",
+        "飞奔"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.45,
+          1
+        ],
+        "tempo_range": [
+          0.5,
+          1
+        ],
+        "shot_scale": "MEDIUM",
+        "cooldown_beats": 1,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_STEP_PUNCH_IN",
+          "strength": 0.24
+        },
+        "transition_in": {
+          "primitive": "TRANS_HARD_CUT",
+          "softness": 0.16
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_DROP_MARKER",
+          "line_density": 0.47,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_DROP_TIMECODE",
+          "show_tokens": false,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_HARD_CONTRAST",
+          "strength": 0.39,
+          "grain": 0.3
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_ROUTINE_PULSE",
+      "version": "1.0",
+      "group": "CONTINUOUS_FLOW",
+      "complexity_cost": 3,
+      "semantic_anchor": "用平稳脉冲表现周期性的日常流程",
+      "trigger_keywords": [
+        "循环",
+        "每隔",
+        "重复"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.35,
+          1
+        ],
+        "tempo_range": [
+          0.45,
+          1
+        ],
+        "shot_scale": "MEDIUM",
+        "cooldown_beats": 0,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_SOFT_DRIFT",
+          "strength": 0.24
+        },
+        "transition_in": {
+          "primitive": "TRANS_CROSS_FADE",
+          "softness": 0.46
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_LOW_PULSE",
+          "line_density": 0.69,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_QUIET_SUBTITLE",
+          "show_tokens": true,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_SOFT_GRAIN",
+          "strength": 0.58,
+          "grain": 0.12
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_TURN_REVERSE",
+      "version": "1.0",
+      "group": "CONTINUOUS_FLOW",
+      "complexity_cost": 5,
+      "semantic_anchor": "转身或回头后切换观察方向",
+      "trigger_keywords": [
+        "回头",
+        "转身",
+        "折返"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.45,
+          1
+        ],
+        "tempo_range": [
+          0.5,
+          1
+        ],
+        "shot_scale": "MEDIUM",
+        "cooldown_beats": 1,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_SIDE_JOLT",
+          "strength": 0.42
+        },
+        "transition_in": {
+          "primitive": "TRANS_FILM_GATE",
+          "softness": 0.52
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_HEAT_GAUGE",
+          "line_density": 0.35,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_PLATFORM_SIGN",
+          "show_tokens": true,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_WIDE_DUOTONE",
+          "strength": 0.49,
+          "grain": 0.36
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_CROWD_DRIFT",
+      "version": "1.0",
+      "group": "CONTINUOUS_FLOW",
+      "complexity_cost": 3,
+      "semantic_anchor": "人流共同移动，较宽画面保留个体差异",
+      "trigger_keywords": [
+        "人群",
+        "汇入",
+        "散去"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.35,
+          1
+        ],
+        "tempo_range": [
+          0.45,
+          1
+        ],
+        "shot_scale": "WIDE",
+        "cooldown_beats": 0,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_WIDE_DRIFT",
+          "strength": 0.55
+        },
+        "transition_in": {
+          "primitive": "TRANS_CROSS_FADE",
+          "softness": 0.46
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_PLATFORM_SCALE",
+          "line_density": 0.57,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_SURVEY_CAPTION",
+          "show_tokens": false,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_SOFT_GRAIN",
+          "strength": 0.58,
+          "grain": 0.12
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_SEQUENCE_BUILD",
+      "version": "1.0",
+      "group": "CONTINUOUS_FLOW",
+      "complexity_cost": 4,
+      "semantic_anchor": "用渐密的走纸或标尺显示变化积累",
+      "trigger_keywords": [
+        "累积",
+        "渐快",
+        "逐渐"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.35,
+          1
+        ],
+        "tempo_range": [
+          0.45,
+          1
+        ],
+        "shot_scale": "MEDIUM",
+        "cooldown_beats": 0,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_SLOW_PUSH",
+          "strength": 0.51
+        },
+        "transition_in": {
+          "primitive": "TRANS_PAGE_SLIDE",
+          "softness": 0.1
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_HEAT_GAUGE",
+          "line_density": 0.35,
+          "opacity": 0.42
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_ARCHIVE_RECORD",
+          "show_tokens": true,
+          "glyph_rate": 26
+        },
+        "post_fx": {
+          "primitive": "FX_CRT_HALFTONE_CHROMA",
+          "strength": 0.15,
+          "grain": 0.12
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 32.0 * beat.tempo",
+        "camera.shake_amp": "0.006 * audio.rms_peak",
+        "post_fx.chroma_shift": "0.003 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'REG_0x' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_NEEDLE_CREEP",
+      "version": "1.0",
+      "group": "SUSPENSE_HOLD",
+      "complexity_cost": 4,
+      "semantic_anchor": "指针一格一格逼近红区，四周寂静无声，压迫感持续攀升",
+      "trigger_keywords": [
+        "红区",
+        "指针",
+        "逼近"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.52,
+          1
+        ],
+        "tempo_range": [
+          0,
+          0.56
+        ],
+        "shot_scale": "CLOSE_UP",
+        "cooldown_beats": 0,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "HIGH_IMPACT_STRIKE",
+          "DISCOVERY_REVEAL"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_SLOW_PUSH",
+          "strength": 0.35
+        },
+        "transition_in": {
+          "primitive": "TRANS_FILM_GATE",
+          "softness": 0.15
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_HEAT_GAUGE",
+          "opacity": 0.78
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_HEAT_LOG",
+          "show_tokens": true
+        },
+        "post_fx": {
+          "primitive": "FX_NIGHT_SCAN",
+          "strength": 0.45
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "6.0 + 18.0 * beat.tension",
+        "post_fx.chroma_shift": "0.002 + 0.008 * beat.tension",
+        "telemetry_overlay.reg_header": "'SUSP_' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_PRESSURE_HOLD",
+      "version": "1.0",
+      "group": "SUSPENSE_HOLD",
+      "complexity_cost": 4,
+      "semantic_anchor": "高压蓄力停滞，无人动作但空气紧绷欲裂",
+      "trigger_keywords": [
+        "屏息",
+        "紧绷",
+        "蓄压"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.52,
+          1
+        ],
+        "tempo_range": [
+          0,
+          0.56
+        ],
+        "shot_scale": "MEDIUM",
+        "cooldown_beats": 0,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "HIGH_IMPACT_STRIKE",
+          "WIDE_BREATHER"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_STATIC_HOLD",
+          "strength": 0.25
+        },
+        "transition_in": {
+          "primitive": "TRANS_EDGE_MASK",
+          "softness": 0.2
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_IMPACT_DIAL",
+          "opacity": 0.72
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_TRACE_READOUT",
+          "show_tokens": true
+        },
+        "post_fx": {
+          "primitive": "FX_HARD_CONTRAST",
+          "strength": 0.42
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "4.0 + 16.0 * beat.tension",
+        "post_fx.chroma_shift": "0.002 + 0.007 * beat.tension",
+        "telemetry_overlay.reg_header": "'HOLD_' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_LOCK_STARE",
+      "version": "1.0",
+      "group": "SUSPENSE_HOLD",
+      "complexity_cost": 5,
+      "semantic_anchor": "特写凝视临界接口或阀门，随时可能触发失控",
+      "trigger_keywords": [
+        "凝视",
+        "临界",
+        "发烫"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.58,
+          1
+        ],
+        "tempo_range": [
+          0,
+          0.5
+        ],
+        "shot_scale": "EXTREME_CLOSE_UP",
+        "cooldown_beats": 1,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "HIGH_IMPACT_STRIKE",
+          "DISCOVERY_REVEAL"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_RACK_DETAIL",
+          "strength": 0.4
+        },
+        "transition_in": {
+          "primitive": "TRANS_IRIS_OPEN",
+          "softness": 0.12
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_ALARM_CONTACT",
+          "opacity": 0.8
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_ALARM_LABEL",
+          "show_tokens": true
+        },
+        "post_fx": {
+          "primitive": "FX_ALARM_REDSHIFT",
+          "strength": 0.4
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "5.0 + 20.0 * beat.tension",
+        "post_fx.chroma_shift": "0.003 + 0.009 * beat.tension",
+        "telemetry_overlay.reg_header": "'LOCK_' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_SILENT_COUNTDOWN",
+      "version": "1.0",
+      "group": "SUSPENSE_HOLD",
+      "complexity_cost": 4,
+      "semantic_anchor": "无声倒计时与远景僵持，等待靴子落地",
+      "trigger_keywords": [
+        "倒数",
+        "僵持",
+        "静候"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.52,
+          1
+        ],
+        "tempo_range": [
+          0,
+          0.56
+        ],
+        "shot_scale": "WIDE",
+        "cooldown_beats": 0,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "HIGH_IMPACT_STRIKE",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_WIDE_DRIFT",
+          "strength": 0.22
+        },
+        "transition_in": {
+          "primitive": "TRANS_SCAN_WIPE",
+          "softness": 0.18
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_DROP_MARKER",
+          "opacity": 0.7
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_DROP_TIMECODE",
+          "show_tokens": true
+        },
+        "post_fx": {
+          "primitive": "FX_NIGHT_SCAN",
+          "strength": 0.4
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "8.0 + 14.0 * beat.tension",
+        "post_fx.chroma_shift": "0.002 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'CNTD_' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_VALVE_TREMOR",
+      "version": "1.0",
+      "group": "SUSPENSE_HOLD",
+      "complexity_cost": 5,
+      "semantic_anchor": "细微高频颤动与低鸣，结构尚未断裂但已达承压极限",
+      "trigger_keywords": [
+        "微颤",
+        "低鸣",
+        "承压"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.6,
+          1
+        ],
+        "tempo_range": [
+          0,
+          0.5
+        ],
+        "shot_scale": "CLOSE_UP",
+        "cooldown_beats": 1,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "HIGH_IMPACT_STRIKE",
+          "WIDE_BREATHER"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_ARCHIVE_LOCK",
+          "strength": 0.3
+        },
+        "transition_in": {
+          "primitive": "TRANS_EMBER_FADE",
+          "softness": 0.2
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_FAULT_GRID",
+          "opacity": 0.75
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_FAULT_CODE",
+          "show_tokens": true
+        },
+        "post_fx": {
+          "primitive": "FX_EMBER_GRAIN",
+          "strength": 0.45
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "10.0 + 22.0 * beat.tension",
+        "post_fx.chroma_shift": "0.003 + 0.008 * beat.tension",
+        "telemetry_overlay.reg_header": "'TREM_' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_SHADOW_APPROACH",
+      "version": "1.0",
+      "group": "SUSPENSE_HOLD",
+      "complexity_cost": 4,
+      "semantic_anchor": "暗影缓慢逼近，威胁轮廓在静默空间里逐步扩大",
+      "trigger_keywords": [
+        "暗影",
+        "缓慢",
+        "压近"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0.52,
+          1
+        ],
+        "tempo_range": [
+          0,
+          0.56
+        ],
+        "shot_scale": "WIDE",
+        "cooldown_beats": 0,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "HIGH_IMPACT_STRIKE",
+          "DISCOVERY_REVEAL"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_SLOW_PUSH",
+          "strength": 0.28
+        },
+        "transition_in": {
+          "primitive": "TRANS_CROSS_FADE",
+          "softness": 0.25
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_TRACE_LINE",
+          "opacity": 0.68
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_SURVEY_CAPTION",
+          "show_tokens": true
+        },
+        "post_fx": {
+          "primitive": "FX_WIDE_DUOTONE",
+          "strength": 0.42
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "5.0 + 15.0 * beat.tension",
+        "post_fx.chroma_shift": "0.002 + 0.006 * beat.tension",
+        "telemetry_overlay.reg_header": "'SHDW_' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_BRISK_RELAY",
+      "version": "1.0",
+      "group": "LIVELY_PULSE",
+      "complexity_cost": 3,
+      "semantic_anchor": "轻快流畅的接力运转与忙碌日常，节奏明快而无压迫感",
+      "trigger_keywords": [
+        "轻快",
+        "接力",
+        "利落"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0,
+          0.56
+        ],
+        "tempo_range": [
+          0.52,
+          1
+        ],
+        "shot_scale": "MEDIUM",
+        "cooldown_beats": 0,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "CONTINUOUS_FLOW",
+          "TECHNICAL_EXPLAIN"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_SOFT_DRIFT",
+          "strength": 0.3
+        },
+        "transition_in": {
+          "primitive": "TRANS_PAGE_SLIDE",
+          "softness": 0.15
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_LOW_PULSE",
+          "opacity": 0.6
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_PLATFORM_SIGN",
+          "show_tokens": true
+        },
+        "post_fx": {
+          "primitive": "FX_SOFT_GRAIN",
+          "strength": 0.28
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "24.0 + 48.0 * beat.tempo",
+        "post_fx.chroma_shift": "0.001 + 0.004 * beat.tempo",
+        "telemetry_overlay.reg_header": "'BRSK_' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_PLAYFUL_TICK",
+      "version": "1.0",
+      "group": "LIVELY_PULSE",
+      "complexity_cost": 3,
+      "semantic_anchor": "清脆跳动的机械节拍、欢快奔跑或轻巧往复动作",
+      "trigger_keywords": [
+        "欢快",
+        "跳动",
+        "小跑"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0,
+          0.56
+        ],
+        "tempo_range": [
+          0.52,
+          1
+        ],
+        "shot_scale": "CLOSE_UP",
+        "cooldown_beats": 0,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "DISCOVERY_REVEAL"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_RACK_DETAIL",
+          "strength": 0.32
+        },
+        "transition_in": {
+          "primitive": "TRANS_SCAN_WIPE",
+          "softness": 0.12
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_RAIN_TICKS",
+          "opacity": 0.62
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_QUIET_SUBTITLE",
+          "show_tokens": true
+        },
+        "post_fx": {
+          "primitive": "FX_SOFT_GRAIN",
+          "strength": 0.25
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "28.0 + 52.0 * beat.tempo",
+        "post_fx.chroma_shift": "0.001 + 0.004 * beat.tempo",
+        "telemetry_overlay.reg_header": "'TICK_' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_QUICK_SORT",
+      "version": "1.0",
+      "group": "LIVELY_PULSE",
+      "complexity_cost": 4,
+      "semantic_anchor": "高速有序分拣、翻页与穿孔带飞速走纸，井然有序",
+      "trigger_keywords": [
+        "分拣",
+        "飞速",
+        "有序"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0,
+          0.56
+        ],
+        "tempo_range": [
+          0.52,
+          1
+        ],
+        "shot_scale": "WIDE",
+        "cooldown_beats": 0,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "TECHNICAL_EXPLAIN",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_WIDE_PULL",
+          "strength": 0.3
+        },
+        "transition_in": {
+          "primitive": "TRANS_PAGE_SLIDE",
+          "softness": 0.14
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_ARCHIVE_CARDS",
+          "opacity": 0.65
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_ARCHIVE_RECORD",
+          "show_tokens": true
+        },
+        "post_fx": {
+          "primitive": "FX_ARCHIVE_HALFTONE",
+          "strength": 0.3
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "30.0 + 50.0 * beat.tempo",
+        "post_fx.chroma_shift": "0.001 + 0.005 * beat.tempo",
+        "telemetry_overlay.reg_header": "'SORT_' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_LIGHT_SHUTTLE",
+      "version": "1.0",
+      "group": "LIVELY_PULSE",
+      "complexity_cost": 3,
+      "semantic_anchor": "轻盈穿梭往返、集市或站台上的轻松人流与明快切换",
+      "trigger_keywords": [
+        "穿梭",
+        "轻盈",
+        "往返"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0,
+          0.56
+        ],
+        "tempo_range": [
+          0.52,
+          1
+        ],
+        "shot_scale": "MEDIUM",
+        "cooldown_beats": 0,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_WIDE_DRIFT",
+          "strength": 0.32
+        },
+        "transition_in": {
+          "primitive": "TRANS_IRIS_OPEN",
+          "softness": 0.18
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_PLATFORM_SCALE",
+          "opacity": 0.58
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_PLATFORM_SIGN",
+          "show_tokens": true
+        },
+        "post_fx": {
+          "primitive": "FX_SOFT_GRAIN",
+          "strength": 0.26
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "26.0 + 44.0 * beat.tempo",
+        "post_fx.chroma_shift": "0.001 + 0.004 * beat.tempo",
+        "telemetry_overlay.reg_header": "'SHTL_' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_CHIME_CASCADE",
+      "version": "1.0",
+      "group": "LIVELY_PULSE",
+      "complexity_cost": 3,
+      "semantic_anchor": "连串清脆报时铃声、下课或闭馆时的轻松喧闹",
+      "trigger_keywords": [
+        "清脆",
+        "连响",
+        "报时"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0,
+          0.5
+        ],
+        "tempo_range": [
+          0.56,
+          1
+        ],
+        "shot_scale": "CLOSE_UP",
+        "cooldown_beats": 1,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "DISCOVERY_REVEAL"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_SOFT_DRIFT",
+          "strength": 0.28
+        },
+        "transition_in": {
+          "primitive": "TRANS_CROSS_FADE",
+          "softness": 0.2
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_LOW_PULSE",
+          "opacity": 0.6
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_RAIN_SUBTITLE",
+          "show_tokens": true
+        },
+        "post_fx": {
+          "primitive": "FX_RAIN_COOL",
+          "strength": 0.25
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "25.0 + 45.0 * beat.tempo",
+        "post_fx.chroma_shift": "0.001 + 0.003 * beat.tempo",
+        "telemetry_overlay.reg_header": "'CHME_' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    },
+    {
+      "id": "MOD_BREEZE_SWEEP",
+      "version": "1.0",
+      "group": "LIVELY_PULSE",
+      "complexity_cost": 3,
+      "semantic_anchor": "明快横扫视野，风吹过旗帜或纸页的爽朗动感",
+      "trigger_keywords": [
+        "明快",
+        "横扫",
+        "翻飞"
+      ],
+      "director_constraints": {
+        "tension_range": [
+          0,
+          0.5
+        ],
+        "tempo_range": [
+          0.56,
+          1
+        ],
+        "shot_scale": "WIDE",
+        "cooldown_beats": 1,
+        "forbidden_prev_groups": [],
+        "preferred_next_groups": [
+          "WIDE_BREATHER",
+          "CONTINUOUS_FLOW"
+        ]
+      },
+      "tracks": {
+        "camera": {
+          "primitive": "CAM_WIDE_PULL",
+          "strength": 0.34
+        },
+        "transition_in": {
+          "primitive": "TRANS_SCAN_WIPE",
+          "softness": 0.16
+        },
+        "mechanism_hud": {
+          "primitive": "HUD_SURVEY_FRAME",
+          "opacity": 0.56
+        },
+        "telemetry_overlay": {
+          "primitive": "TYPE_SURVEY_CAPTION",
+          "show_tokens": true
+        },
+        "post_fx": {
+          "primitive": "FX_SOFT_GRAIN",
+          "strength": 0.24
+        }
+      },
+      "param_bindings": {
+        "mechanism_hud.gear_rpm": "22.0 + 46.0 * beat.tempo",
+        "post_fx.chroma_shift": "0.001 + 0.004 * beat.tempo",
+        "telemetry_overlay.reg_header": "'BRZE_' + beat.index_hex + ' // ' + token.top_verb"
+      }
+    }
+  ],
+  "themes": [
+    {
+      "id": "THEME_BRASS_ARCHIVE",
+      "name": "黄铜穿孔档案",
+      "palette": {
+        "primary": "#d2a65a",
+        "secondary": "#526b77",
+        "background": "#151819",
+        "text": "#f8e8b5"
+      },
+      "font_family": "monospace",
+      "base_step_fps": 15,
+      "max_pair_complexity": 14,
+      "asset": "assets/punch-card.svg"
+    },
+    {
+      "id": "THEME_COLD_OSCILLOSCOPE",
+      "name": "冷铁示波器",
+      "palette": {
+        "primary": "#86d9ca",
+        "secondary": "#697d9d",
+        "background": "#101821",
+        "text": "#d9fff6"
+      },
+      "font_family": "monospace",
+      "base_step_fps": 24,
+      "max_pair_complexity": 13,
+      "asset": "assets/punch-card.svg"
+    },
+    {
+      "id": "THEME_RED_TRIP",
+      "name": "猩红过载熔断",
+      "palette": {
+        "primary": "#ff6755",
+        "secondary": "#e0a349",
+        "background": "#281719",
+        "text": "#ffe4db"
+      },
+      "font_family": "monospace",
+      "base_step_fps": 12,
+      "max_pair_complexity": 15,
+      "asset": "assets/punch-card.svg"
+    }
+  ]
+}

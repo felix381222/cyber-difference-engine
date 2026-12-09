@@ -1,0 +1,56 @@
+==============================================================================
+BATCH01 SELF-CHECK
+==============================================================================
+file       : D:\Spectaculum\Baroque\teacher_corpus\batch01.jsonl
+bytes      : 24064
+lines      : 84
+parsed     : 84/84
+expected   : 84 lines / 7 modules
+
+COUNT TABLE (module x tier)
+module_id                  low   mid  high   sum
+MOD_GEAR_LOCK_SNAP           4     4     4    12
+MOD_QUIET_DRIFT              4     4     4    12
+MOD_DISCOVERY_IRIS           4     4     4    12
+MOD_LAYER_EXPLAIN            4     4     4    12
+MOD_TRANSIT_TRACK            4     4     4    12
+MOD_NEEDLE_CREEP             4     4     4    12
+MOD_PLAYFUL_TICK             4     4     4    12
+TOTAL                                         84
+
+unique text        : 84/84
+unique note        : 84/84
+OBJECT DIVERSITY (distinct objects per module, need >=8)
+  MOD_GEAR_LOCK_SNAP        9  ['传动轴', '定位销', '棘爪', '连杆', '闸杆', '齿圈', '齿槽', '齿盘', '齿轮箱']
+  MOD_QUIET_DRIFT          11  ['刻度盘', '吊灯', '吊舱', '指针', '摆锤', '浮标', '滚轮', '纸带', '缆绳', '薄膜', '镜筒']
+  MOD_DISCOVERY_IRIS       12  ['光圈', '挡板', '暗格', '暗箱', '管线', '继电器', '透镜', '遮片', '镜头', '齿排', '齿轮', '齿轮组']
+  MOD_LAYER_EXPLAIN        12  ['凸轮', '垫片', '安全阀', '小齿轮', '总阀', '支管', '旁通阀', '棘轮', '活塞', '滑阀', '阀杆', '顶针']
+  MOD_TRANSIT_TRACK        12  ['列车', '吊钩', '平板车', '托盘', '推车', '料车', '木箱', '站台', '货柜', '货车', '车厢', '闸口']
+  MOD_NEEDLE_CREEP         11  ['刻度尺', '指针', '棘轮', '游标', '玻璃罩', '电流表', '表盘', '针尖', '铜壳', '限位钉', '齿轮']
+  MOD_PLAYFUL_TICK         12  ['发条', '小球', '小锤', '弹片', '弹珠', '拨杆', '拨片', '摆锤', '簧片', '连动杆', '连杆', '铜片']
+
+OBJECT DISTINCT PER (module,tier) (must be exactly 4 different values)
+  21/21 groups have exactly 4 distinct objects
+
+STRUCTURE COVERAGE (each module/tier must have all four)
+  21 groups checked
+
+TEMPO SPREAD (each module/tier needs one low and one high)
+  MOD_GEAR_LOCK_SNAP       low:0.62-0.90✓  mid:0.70-0.92✓  high:0.66-0.93✓
+  MOD_QUIET_DRIFT          low:0.08-0.46✓  mid:0.12-0.44✓  high:0.14-0.43✓
+  MOD_DISCOVERY_IRIS       low:0.30-0.66✓  mid:0.38-0.74✓  high:0.35-0.72✓
+  MOD_LAYER_EXPLAIN        low:0.27-0.62✓  mid:0.33-0.72✓  high:0.32-0.70✓
+  MOD_TRANSIT_TRACK        low:0.50-0.87✓  mid:0.56-0.90✓  high:0.54-0.92✓
+  MOD_NEEDLE_CREEP         low:0.10-0.43✓  mid:0.12-0.42✓  high:0.12-0.52✓
+  MOD_PLAYFUL_TICK         low:0.54-0.88✓  mid:0.62-0.92✓  high:0.60-0.96✓
+
+TENSION STATS (population std)
+  MOD_GEAR_LOCK_SNAP       low 0.71±0.00 | mid 0.83±0.00 | high 0.94±0.00 | all 0.83±0.09 | gap 0.12/0.11 OK
+  MOD_QUIET_DRIFT          low 0.10±0.00 | mid 0.28±0.00 | high 0.46±0.00 | all 0.28±0.15 | gap 0.18/0.18 OK
+  MOD_DISCOVERY_IRIS       low 0.40±0.00 | mid 0.57±0.00 | high 0.73±0.00 | all 0.57±0.13 | gap 0.17/0.16 OK
+  MOD_LAYER_EXPLAIN        low 0.25±0.00 | mid 0.45±0.00 | high 0.65±0.00 | all 0.45±0.16 | gap 0.20/0.20 OK
+  MOD_TRANSIT_TRACK        low 0.46±0.00 | mid 0.68±0.00 | high 0.89±0.00 | all 0.68±0.18 | gap 0.22/0.21 OK
+  MOD_NEEDLE_CREEP         low 0.60±0.00 | mid 0.76±0.00 | high 0.92±0.00 | all 0.76±0.13 | gap 0.16/0.16 OK
+  MOD_PLAYFUL_TICK         low 0.10±0.00 | mid 0.28±0.00 | high 0.46±0.00 | all 0.28±0.15 | gap 0.18/0.18 OK
+
+RESULT: PASS (all checks green)

@@ -1,0 +1,1099 @@
+{
+  "kernels": 2997,
+  "modules": 42,
+  "per_module": {
+    "MOD_ALARM_SHUTTER": {
+      "group": "HIGH_IMPACT_STRIKE",
+      "n": 71,
+      "tension_min": 0.62,
+      "tension_max": 0.96,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 23
+      },
+      "tension_mean": 0.7976,
+      "tension_sd": 0.0989,
+      "tempo_sd": 0.157,
+      "marker_share": 0.0282,
+      "shots": {
+        "MEDIUM": 20,
+        "EXTREME_CLOSE_UP": 15,
+        "CLOSE_UP": 21,
+        "WIDE": 15
+      },
+      "moods": {
+        "WARM": 19,
+        "NEUTRAL": 25,
+        "COOL": 27
+      }
+    },
+    "MOD_ARCHIVE_HOLD": {
+      "group": "WIDE_BREATHER",
+      "n": 70,
+      "tension_min": 0.06,
+      "tension_max": 0.42,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 22
+      },
+      "tension_mean": 0.2416,
+      "tension_sd": 0.1051,
+      "tempo_sd": 0.1451,
+      "marker_share": 0.0429,
+      "shots": {
+        "WIDE": 13,
+        "EXTREME_CLOSE_UP": 17,
+        "CLOSE_UP": 24,
+        "MEDIUM": 16
+      },
+      "moods": {
+        "WARM": 21,
+        "COOL": 24,
+        "NEUTRAL": 25
+      }
+    },
+    "MOD_BREEZE_SWEEP": {
+      "group": "LIVELY_PULSE",
+      "n": 69,
+      "tension_min": 0.13,
+      "tension_max": 0.47,
+      "bands": {
+        "low": 22,
+        "mid": 23,
+        "high": 24
+      },
+      "tension_mean": 0.3114,
+      "tension_sd": 0.0973,
+      "tempo_sd": 0.1115,
+      "marker_share": 0.029,
+      "shots": {
+        "EXTREME_CLOSE_UP": 16,
+        "MEDIUM": 19,
+        "CLOSE_UP": 18,
+        "WIDE": 16
+      },
+      "moods": {
+        "COOL": 29,
+        "WARM": 14,
+        "NEUTRAL": 26
+      }
+    },
+    "MOD_BRISK_RELAY": {
+      "group": "LIVELY_PULSE",
+      "n": 72,
+      "tension_min": 0.12,
+      "tension_max": 0.47,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.2947,
+      "tension_sd": 0.105,
+      "tempo_sd": 0.1249,
+      "marker_share": 0.0278,
+      "shots": {
+        "CLOSE_UP": 21,
+        "WIDE": 14,
+        "EXTREME_CLOSE_UP": 18,
+        "MEDIUM": 19
+      },
+      "moods": {
+        "COOL": 24,
+        "NEUTRAL": 27,
+        "WARM": 21
+      }
+    },
+    "MOD_CALIBRATION_SCAN": {
+      "group": "TECHNICAL_EXPLAIN",
+      "n": 71,
+      "tension_min": 0.22,
+      "tension_max": 0.58,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 23
+      },
+      "tension_mean": 0.4028,
+      "tension_sd": 0.1064,
+      "tempo_sd": 0.1969,
+      "marker_share": 0.0282,
+      "shots": {
+        "EXTREME_CLOSE_UP": 16,
+        "MEDIUM": 17,
+        "WIDE": 14,
+        "CLOSE_UP": 24
+      },
+      "moods": {
+        "WARM": 19,
+        "NEUTRAL": 26,
+        "COOL": 26
+      }
+    },
+    "MOD_CHASE_STEP": {
+      "group": "CONTINUOUS_FLOW",
+      "n": 72,
+      "tension_min": 0.36,
+      "tension_max": 0.7,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.5386,
+      "tension_sd": 0.0936,
+      "tempo_sd": 0.131,
+      "marker_share": 0.0278,
+      "shots": {
+        "CLOSE_UP": 17,
+        "EXTREME_CLOSE_UP": 17,
+        "MEDIUM": 21,
+        "WIDE": 17
+      },
+      "moods": {
+        "COOL": 25,
+        "NEUTRAL": 27,
+        "WARM": 20
+      }
+    },
+    "MOD_CHIME_CASCADE": {
+      "group": "LIVELY_PULSE",
+      "n": 71,
+      "tension_min": 0.13,
+      "tension_max": 0.48,
+      "bands": {
+        "low": 23,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.3032,
+      "tension_sd": 0.1061,
+      "tempo_sd": 0.134,
+      "marker_share": 0.0423,
+      "shots": {
+        "EXTREME_CLOSE_UP": 18,
+        "CLOSE_UP": 20,
+        "WIDE": 15,
+        "MEDIUM": 18
+      },
+      "moods": {
+        "NEUTRAL": 25,
+        "WARM": 20,
+        "COOL": 26
+      }
+    },
+    "MOD_COMPARE_SPLIT": {
+      "group": "TECHNICAL_EXPLAIN",
+      "n": 72,
+      "tension_min": 0.22,
+      "tension_max": 0.57,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.4037,
+      "tension_sd": 0.0995,
+      "tempo_sd": 0.1674,
+      "marker_share": 0.0278,
+      "shots": {
+        "CLOSE_UP": 28,
+        "WIDE": 15,
+        "EXTREME_CLOSE_UP": 15,
+        "MEDIUM": 14
+      },
+      "moods": {
+        "WARM": 24,
+        "COOL": 24,
+        "NEUTRAL": 24
+      }
+    },
+    "MOD_CORE_OVERLOAD": {
+      "group": "HIGH_IMPACT_STRIKE",
+      "n": 72,
+      "tension_min": 0.62,
+      "tension_max": 0.97,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.8,
+      "tension_sd": 0.1022,
+      "tempo_sd": 0.176,
+      "marker_share": 0.0278,
+      "shots": {
+        "EXTREME_CLOSE_UP": 17,
+        "CLOSE_UP": 23,
+        "WIDE": 14,
+        "MEDIUM": 18
+      },
+      "moods": {
+        "COOL": 28,
+        "WARM": 21,
+        "NEUTRAL": 23
+      }
+    },
+    "MOD_CROWD_DRIFT": {
+      "group": "CONTINUOUS_FLOW",
+      "n": 70,
+      "tension_min": 0.35,
+      "tension_max": 0.71,
+      "bands": {
+        "low": 22,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.5364,
+      "tension_sd": 0.1057,
+      "tempo_sd": 0.1782,
+      "marker_share": 0.0286,
+      "shots": {
+        "MEDIUM": 20,
+        "CLOSE_UP": 24,
+        "WIDE": 17,
+        "EXTREME_CLOSE_UP": 9
+      },
+      "moods": {
+        "COOL": 24,
+        "WARM": 19,
+        "NEUTRAL": 27
+      }
+    },
+    "MOD_DATA_UNFOLD": {
+      "group": "DISCOVERY_REVEAL",
+      "n": 71,
+      "tension_min": 0.41,
+      "tension_max": 0.76,
+      "bands": {
+        "low": 23,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.5811,
+      "tension_sd": 0.1026,
+      "tempo_sd": 0.1668,
+      "marker_share": 0.0141,
+      "shots": {
+        "EXTREME_CLOSE_UP": 21,
+        "MEDIUM": 17,
+        "WIDE": 14,
+        "CLOSE_UP": 19
+      },
+      "moods": {
+        "NEUTRAL": 25,
+        "COOL": 33,
+        "WARM": 13
+      }
+    },
+    "MOD_DIAGRAM_PAN": {
+      "group": "TECHNICAL_EXPLAIN",
+      "n": 72,
+      "tension_min": 0.22,
+      "tension_max": 0.57,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.4011,
+      "tension_sd": 0.1023,
+      "tempo_sd": 0.1711,
+      "marker_share": 0.0417,
+      "shots": {
+        "CLOSE_UP": 24,
+        "WIDE": 14,
+        "EXTREME_CLOSE_UP": 14,
+        "MEDIUM": 20
+      },
+      "moods": {
+        "WARM": 22,
+        "COOL": 25,
+        "NEUTRAL": 25
+      }
+    },
+    "MOD_DISCOVERY_IRIS": {
+      "group": "DISCOVERY_REVEAL",
+      "n": 70,
+      "tension_min": 0.41,
+      "tension_max": 0.76,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 22
+      },
+      "tension_mean": 0.5816,
+      "tension_sd": 0.101,
+      "tempo_sd": 0.1476,
+      "marker_share": 0.0714,
+      "shots": {
+        "EXTREME_CLOSE_UP": 14,
+        "CLOSE_UP": 28,
+        "MEDIUM": 16,
+        "WIDE": 12
+      },
+      "moods": {
+        "COOL": 22,
+        "NEUTRAL": 26,
+        "WARM": 22
+      }
+    },
+    "MOD_DROP_HARD_CUT": {
+      "group": "HIGH_IMPACT_STRIKE",
+      "n": 68,
+      "tension_min": 0.63,
+      "tension_max": 0.97,
+      "bands": {
+        "low": 22,
+        "mid": 22,
+        "high": 24
+      },
+      "tension_mean": 0.8059,
+      "tension_sd": 0.0976,
+      "tempo_sd": 0.1222,
+      "marker_share": 0.0294,
+      "shots": {
+        "EXTREME_CLOSE_UP": 16,
+        "WIDE": 16,
+        "MEDIUM": 16,
+        "CLOSE_UP": 20
+      },
+      "moods": {
+        "COOL": 28,
+        "NEUTRAL": 25,
+        "WARM": 15
+      }
+    },
+    "MOD_EMPTY_PLATFORM": {
+      "group": "WIDE_BREATHER",
+      "n": 71,
+      "tension_min": 0.06,
+      "tension_max": 0.42,
+      "bands": {
+        "low": 23,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.2533,
+      "tension_sd": 0.1084,
+      "tempo_sd": 0.1563,
+      "marker_share": 0.0282,
+      "shots": {
+        "CLOSE_UP": 22,
+        "MEDIUM": 18,
+        "WIDE": 16,
+        "EXTREME_CLOSE_UP": 15
+      },
+      "moods": {
+        "WARM": 18,
+        "COOL": 23,
+        "NEUTRAL": 30
+      }
+    },
+    "MOD_FRACTURE_GLITCH": {
+      "group": "HIGH_IMPACT_STRIKE",
+      "n": 72,
+      "tension_min": 0.63,
+      "tension_max": 0.98,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.799,
+      "tension_sd": 0.0972,
+      "tempo_sd": 0.1249,
+      "marker_share": 0.0278,
+      "shots": {
+        "EXTREME_CLOSE_UP": 16,
+        "CLOSE_UP": 22,
+        "MEDIUM": 18,
+        "WIDE": 16
+      },
+      "moods": {
+        "COOL": 24,
+        "WARM": 21,
+        "NEUTRAL": 27
+      }
+    },
+    "MOD_GEAR_DEMONSTRATION": {
+      "group": "TECHNICAL_EXPLAIN",
+      "n": 71,
+      "tension_min": 0.24,
+      "tension_max": 0.58,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 23
+      },
+      "tension_mean": 0.4075,
+      "tension_sd": 0.0996,
+      "tempo_sd": 0.1801,
+      "marker_share": 0.0282,
+      "shots": {
+        "CLOSE_UP": 20,
+        "EXTREME_CLOSE_UP": 18,
+        "WIDE": 13,
+        "MEDIUM": 20
+      },
+      "moods": {
+        "COOL": 25,
+        "WARM": 21,
+        "NEUTRAL": 25
+      }
+    },
+    "MOD_GEAR_LOCK_SNAP": {
+      "group": "HIGH_IMPACT_STRIKE",
+      "n": 71,
+      "tension_min": 0.62,
+      "tension_max": 0.98,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 23
+      },
+      "tension_mean": 0.801,
+      "tension_sd": 0.1027,
+      "tempo_sd": 0.1763,
+      "marker_share": 0.0141,
+      "shots": {
+        "EXTREME_CLOSE_UP": 19,
+        "CLOSE_UP": 23,
+        "MEDIUM": 20,
+        "WIDE": 9
+      },
+      "moods": {
+        "COOL": 25,
+        "NEUTRAL": 24,
+        "WARM": 22
+      }
+    },
+    "MOD_IMPACT_RECOIL": {
+      "group": "HIGH_IMPACT_STRIKE",
+      "n": 72,
+      "tension_min": 0.62,
+      "tension_max": 0.98,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.7924,
+      "tension_sd": 0.0999,
+      "tempo_sd": 0.1423,
+      "marker_share": 0.0278,
+      "shots": {
+        "EXTREME_CLOSE_UP": 17,
+        "WIDE": 15,
+        "CLOSE_UP": 20,
+        "MEDIUM": 20
+      },
+      "moods": {
+        "COOL": 26,
+        "WARM": 22,
+        "NEUTRAL": 24
+      }
+    },
+    "MOD_KEYWORD_FOCUS": {
+      "group": "DISCOVERY_REVEAL",
+      "n": 72,
+      "tension_min": 0.42,
+      "tension_max": 0.76,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.5829,
+      "tension_sd": 0.0982,
+      "tempo_sd": 0.1379,
+      "marker_share": 0.0417,
+      "shots": {
+        "EXTREME_CLOSE_UP": 20,
+        "CLOSE_UP": 23,
+        "MEDIUM": 16,
+        "WIDE": 13
+      },
+      "moods": {
+        "COOL": 26,
+        "NEUTRAL": 24,
+        "WARM": 22
+      }
+    },
+    "MOD_LAYER_EXPLAIN": {
+      "group": "TECHNICAL_EXPLAIN",
+      "n": 72,
+      "tension_min": 0.22,
+      "tension_max": 0.58,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.4018,
+      "tension_sd": 0.1083,
+      "tempo_sd": 0.2126,
+      "marker_share": 0.0278,
+      "shots": {
+        "EXTREME_CLOSE_UP": 17,
+        "CLOSE_UP": 22,
+        "WIDE": 16,
+        "MEDIUM": 17
+      },
+      "moods": {
+        "COOL": 27,
+        "NEUTRAL": 24,
+        "WARM": 21
+      }
+    },
+    "MOD_LIGHT_SHUTTLE": {
+      "group": "LIVELY_PULSE",
+      "n": 72,
+      "tension_min": 0.14,
+      "tension_max": 0.48,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.3068,
+      "tension_sd": 0.1002,
+      "tempo_sd": 0.1255,
+      "marker_share": 0.0278,
+      "shots": {
+        "MEDIUM": 20,
+        "WIDE": 18,
+        "CLOSE_UP": 19,
+        "EXTREME_CLOSE_UP": 15
+      },
+      "moods": {
+        "NEUTRAL": 26,
+        "WARM": 24,
+        "COOL": 22
+      }
+    },
+    "MOD_LOCK_STARE": {
+      "group": "SUSPENSE_HOLD",
+      "n": 72,
+      "tension_min": 0.55,
+      "tension_max": 0.91,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.7281,
+      "tension_sd": 0.104,
+      "tempo_sd": 0.1354,
+      "marker_share": 0.0278,
+      "shots": {
+        "EXTREME_CLOSE_UP": 19,
+        "CLOSE_UP": 27,
+        "MEDIUM": 18,
+        "WIDE": 8
+      },
+      "moods": {
+        "COOL": 27,
+        "NEUTRAL": 27,
+        "WARM": 18
+      }
+    },
+    "MOD_MEMORY_DISSOLVE": {
+      "group": "DISCOVERY_REVEAL",
+      "n": 72,
+      "tension_min": 0.41,
+      "tension_max": 0.76,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.5839,
+      "tension_sd": 0.101,
+      "tempo_sd": 0.1425,
+      "marker_share": 0.0278,
+      "shots": {
+        "CLOSE_UP": 25,
+        "MEDIUM": 19,
+        "EXTREME_CLOSE_UP": 15,
+        "WIDE": 13
+      },
+      "moods": {
+        "WARM": 23,
+        "NEUTRAL": 25,
+        "COOL": 24
+      }
+    },
+    "MOD_NEEDLE_CREEP": {
+      "group": "SUSPENSE_HOLD",
+      "n": 72,
+      "tension_min": 0.55,
+      "tension_max": 0.91,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.7351,
+      "tension_sd": 0.0994,
+      "tempo_sd": 0.136,
+      "marker_share": 0.0139,
+      "shots": {
+        "CLOSE_UP": 24,
+        "MEDIUM": 18,
+        "WIDE": 15,
+        "EXTREME_CLOSE_UP": 15
+      },
+      "moods": {
+        "COOL": 38,
+        "NEUTRAL": 28,
+        "WARM": 6
+      }
+    },
+    "MOD_NIGHT_WATCH": {
+      "group": "WIDE_BREATHER",
+      "n": 72,
+      "tension_min": 0.07,
+      "tension_max": 0.42,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.2492,
+      "tension_sd": 0.1011,
+      "tempo_sd": 0.1364,
+      "marker_share": 0.0278,
+      "shots": {
+        "MEDIUM": 17,
+        "EXTREME_CLOSE_UP": 15,
+        "WIDE": 15,
+        "CLOSE_UP": 25
+      },
+      "moods": {
+        "WARM": 21,
+        "COOL": 27,
+        "NEUTRAL": 24
+      }
+    },
+    "MOD_PLAYFUL_TICK": {
+      "group": "LIVELY_PULSE",
+      "n": 71,
+      "tension_min": 0.13,
+      "tension_max": 0.46,
+      "bands": {
+        "low": 24,
+        "mid": 23,
+        "high": 24
+      },
+      "tension_mean": 0.2934,
+      "tension_sd": 0.1014,
+      "tempo_sd": 0.1169,
+      "marker_share": 0.0282,
+      "shots": {
+        "EXTREME_CLOSE_UP": 15,
+        "WIDE": 14,
+        "CLOSE_UP": 25,
+        "MEDIUM": 17
+      },
+      "moods": {
+        "WARM": 22,
+        "COOL": 24,
+        "NEUTRAL": 25
+      }
+    },
+    "MOD_PRESSURE_HOLD": {
+      "group": "SUSPENSE_HOLD",
+      "n": 72,
+      "tension_min": 0.56,
+      "tension_max": 0.91,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.7382,
+      "tension_sd": 0.1048,
+      "tempo_sd": 0.1116,
+      "marker_share": 0.0139,
+      "shots": {
+        "EXTREME_CLOSE_UP": 17,
+        "CLOSE_UP": 24,
+        "MEDIUM": 19,
+        "WIDE": 12
+      },
+      "moods": {
+        "COOL": 28,
+        "NEUTRAL": 23,
+        "WARM": 21
+      }
+    },
+    "MOD_PROCESS_STEP": {
+      "group": "TECHNICAL_EXPLAIN",
+      "n": 68,
+      "tension_min": 0.22,
+      "tension_max": 0.58,
+      "bands": {
+        "low": 22,
+        "mid": 22,
+        "high": 24
+      },
+      "tension_mean": 0.4016,
+      "tension_sd": 0.1071,
+      "tempo_sd": 0.1778,
+      "marker_share": 0.0294,
+      "shots": {
+        "CLOSE_UP": 21,
+        "MEDIUM": 19,
+        "EXTREME_CLOSE_UP": 12,
+        "WIDE": 16
+      },
+      "moods": {
+        "COOL": 30,
+        "NEUTRAL": 20,
+        "WARM": 18
+      }
+    },
+    "MOD_QUICK_SORT": {
+      "group": "LIVELY_PULSE",
+      "n": 72,
+      "tension_min": 0.12,
+      "tension_max": 0.48,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.3058,
+      "tension_sd": 0.1076,
+      "tempo_sd": 0.1505,
+      "marker_share": 0.0278,
+      "shots": {
+        "CLOSE_UP": 21,
+        "MEDIUM": 19,
+        "EXTREME_CLOSE_UP": 15,
+        "WIDE": 17
+      },
+      "moods": {
+        "COOL": 26,
+        "NEUTRAL": 24,
+        "WARM": 22
+      }
+    },
+    "MOD_QUIET_DRIFT": {
+      "group": "WIDE_BREATHER",
+      "n": 72,
+      "tension_min": 0.1,
+      "tension_max": 0.42,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.251,
+      "tension_sd": 0.0941,
+      "tempo_sd": 0.1448,
+      "marker_share": 0.0278,
+      "shots": {
+        "EXTREME_CLOSE_UP": 19,
+        "CLOSE_UP": 23,
+        "MEDIUM": 17,
+        "WIDE": 13
+      },
+      "moods": {
+        "NEUTRAL": 24,
+        "WARM": 23,
+        "COOL": 25
+      }
+    },
+    "MOD_RAIN_SLOW_PUSH": {
+      "group": "WIDE_BREATHER",
+      "n": 72,
+      "tension_min": 0.07,
+      "tension_max": 0.41,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.2394,
+      "tension_sd": 0.1054,
+      "tempo_sd": 0.1072,
+      "marker_share": 0.0139,
+      "shots": {
+        "EXTREME_CLOSE_UP": 16,
+        "CLOSE_UP": 22,
+        "MEDIUM": 19,
+        "WIDE": 15
+      },
+      "moods": {
+        "COOL": 38,
+        "NEUTRAL": 29,
+        "WARM": 5
+      }
+    },
+    "MOD_REVEAL_SCALE": {
+      "group": "DISCOVERY_REVEAL",
+      "n": 71,
+      "tension_min": 0.41,
+      "tension_max": 0.76,
+      "bands": {
+        "low": 24,
+        "mid": 23,
+        "high": 24
+      },
+      "tension_mean": 0.5806,
+      "tension_sd": 0.1027,
+      "tempo_sd": 0.1502,
+      "marker_share": 0.0282,
+      "shots": {
+        "WIDE": 38,
+        "CLOSE_UP": 13,
+        "EXTREME_CLOSE_UP": 8,
+        "MEDIUM": 12
+      },
+      "moods": {
+        "COOL": 26,
+        "NEUTRAL": 23,
+        "WARM": 22
+      }
+    },
+    "MOD_ROUTINE_PULSE": {
+      "group": "CONTINUOUS_FLOW",
+      "n": 72,
+      "tension_min": 0.35,
+      "tension_max": 0.69,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.5286,
+      "tension_sd": 0.1016,
+      "tempo_sd": 0.1306,
+      "marker_share": 0.0417,
+      "shots": {
+        "EXTREME_CLOSE_UP": 12,
+        "CLOSE_UP": 29,
+        "MEDIUM": 19,
+        "WIDE": 12
+      },
+      "moods": {
+        "WARM": 19,
+        "COOL": 24,
+        "NEUTRAL": 29
+      }
+    },
+    "MOD_SEQUENCE_BUILD": {
+      "group": "CONTINUOUS_FLOW",
+      "n": 71,
+      "tension_min": 0.35,
+      "tension_max": 0.71,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 23
+      },
+      "tension_mean": 0.5407,
+      "tension_sd": 0.1063,
+      "tempo_sd": 0.1681,
+      "marker_share": 0.0282,
+      "shots": {
+        "EXTREME_CLOSE_UP": 20,
+        "CLOSE_UP": 22,
+        "MEDIUM": 16,
+        "WIDE": 13
+      },
+      "moods": {
+        "COOL": 25,
+        "NEUTRAL": 25,
+        "WARM": 21
+      }
+    },
+    "MOD_SHADOW_APPROACH": {
+      "group": "SUSPENSE_HOLD",
+      "n": 72,
+      "tension_min": 0.56,
+      "tension_max": 0.91,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.7299,
+      "tension_sd": 0.1026,
+      "tempo_sd": 0.1525,
+      "marker_share": 0.0278,
+      "shots": {
+        "EXTREME_CLOSE_UP": 19,
+        "WIDE": 13,
+        "CLOSE_UP": 21,
+        "MEDIUM": 19
+      },
+      "moods": {
+        "COOL": 42,
+        "NEUTRAL": 25,
+        "WARM": 5
+      }
+    },
+    "MOD_SIGNAL_TRACE": {
+      "group": "DISCOVERY_REVEAL",
+      "n": 72,
+      "tension_min": 0.42,
+      "tension_max": 0.76,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.5858,
+      "tension_sd": 0.0999,
+      "tempo_sd": 0.1814,
+      "marker_share": 0.0278,
+      "shots": {
+        "CLOSE_UP": 20,
+        "EXTREME_CLOSE_UP": 18,
+        "MEDIUM": 20,
+        "WIDE": 14
+      },
+      "moods": {
+        "COOL": 25,
+        "WARM": 23,
+        "NEUTRAL": 24
+      }
+    },
+    "MOD_SILENT_COUNTDOWN": {
+      "group": "SUSPENSE_HOLD",
+      "n": 72,
+      "tension_min": 0.55,
+      "tension_max": 0.91,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.729,
+      "tension_sd": 0.1085,
+      "tempo_sd": 0.1691,
+      "marker_share": 0.0417,
+      "shots": {
+        "CLOSE_UP": 19,
+        "MEDIUM": 18,
+        "WIDE": 20,
+        "EXTREME_CLOSE_UP": 15
+      },
+      "moods": {
+        "COOL": 29,
+        "NEUTRAL": 25,
+        "WARM": 18
+      }
+    },
+    "MOD_SNOW_WIDE": {
+      "group": "WIDE_BREATHER",
+      "n": 72,
+      "tension_min": 0.06,
+      "tension_max": 0.4,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.2417,
+      "tension_sd": 0.1042,
+      "tempo_sd": 0.1634,
+      "marker_share": 0.0278,
+      "shots": {
+        "CLOSE_UP": 21,
+        "EXTREME_CLOSE_UP": 12,
+        "MEDIUM": 20,
+        "WIDE": 19
+      },
+      "moods": {
+        "COOL": 52,
+        "NEUTRAL": 16,
+        "WARM": 4
+      }
+    },
+    "MOD_TRANSIT_TRACK": {
+      "group": "CONTINUOUS_FLOW",
+      "n": 72,
+      "tension_min": 0.35,
+      "tension_max": 0.68,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.5201,
+      "tension_sd": 0.0963,
+      "tempo_sd": 0.1012,
+      "marker_share": 0.0278,
+      "shots": {
+        "EXTREME_CLOSE_UP": 11,
+        "CLOSE_UP": 23,
+        "MEDIUM": 20,
+        "WIDE": 18
+      },
+      "moods": {
+        "COOL": 23,
+        "WARM": 24,
+        "NEUTRAL": 25
+      }
+    },
+    "MOD_TURN_REVERSE": {
+      "group": "CONTINUOUS_FLOW",
+      "n": 72,
+      "tension_min": 0.35,
+      "tension_max": 0.71,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.5314,
+      "tension_sd": 0.1077,
+      "tempo_sd": 0.173,
+      "marker_share": 0.0278,
+      "shots": {
+        "WIDE": 17,
+        "MEDIUM": 16,
+        "EXTREME_CLOSE_UP": 18,
+        "CLOSE_UP": 21
+      },
+      "moods": {
+        "NEUTRAL": 24,
+        "COOL": 24,
+        "WARM": 24
+      }
+    },
+    "MOD_VALVE_TREMOR": {
+      "group": "SUSPENSE_HOLD",
+      "n": 72,
+      "tension_min": 0.56,
+      "tension_max": 0.91,
+      "bands": {
+        "low": 24,
+        "mid": 24,
+        "high": 24
+      },
+      "tension_mean": 0.7372,
+      "tension_sd": 0.1087,
+      "tempo_sd": 0.1334,
+      "marker_share": 0.0278,
+      "shots": {
+        "EXTREME_CLOSE_UP": 20,
+        "MEDIUM": 19,
+        "WIDE": 7,
+        "CLOSE_UP": 26
+      },
+      "moods": {
+        "COOL": 31,
+        "NEUTRAL": 25,
+        "WARM": 16
+      }
+    }
+  },
+  "weak_tier_modules": []
+}
