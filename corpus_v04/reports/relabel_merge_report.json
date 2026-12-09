@@ -1,0 +1,74 @@
+{
+  "kernels": 2997,
+  "updated": 2997,
+  "failed": 0,
+  "mean_abs_change": 0.2349,
+  "tier_counts": {
+    "weak": 1071,
+    "mid": 479,
+    "strong": 1447
+  },
+  "tier_by_split": {
+    "train": {
+      "weak": 578,
+      "mid": 236,
+      "strong": 671
+    },
+    "validation": {
+      "mid": 131,
+      "weak": 244,
+      "strong": 381
+    },
+    "test": {
+      "weak": 249,
+      "mid": 112,
+      "strong": 395
+    }
+  },
+  "module_tension_sd": {
+    "MOD_ALARM_SHUTTER": 0.1713,
+    "MOD_ARCHIVE_HOLD": 0.2713,
+    "MOD_BREEZE_SWEEP": 0.2534,
+    "MOD_BRISK_RELAY": 0.1986,
+    "MOD_CALIBRATION_SCAN": 0.2543,
+    "MOD_CHASE_STEP": 0.2167,
+    "MOD_CHIME_CASCADE": 0.2179,
+    "MOD_COMPARE_SPLIT": 0.2661,
+    "MOD_CORE_OVERLOAD": 0.2075,
+    "MOD_CROWD_DRIFT": 0.2307,
+    "MOD_DATA_UNFOLD": 0.2954,
+    "MOD_DIAGRAM_PAN": 0.2641,
+    "MOD_DISCOVERY_IRIS": 0.2389,
+    "MOD_DROP_HARD_CUT": 0.2075,
+    "MOD_EMPTY_PLATFORM": 0.2808,
+    "MOD_FRACTURE_GLITCH": 0.1874,
+    "MOD_GEAR_DEMONSTRATION": 0.2701,
+    "MOD_GEAR_LOCK_SNAP": 0.1968,
+    "MOD_IMPACT_RECOIL": 0.1655,
+    "MOD_KEYWORD_FOCUS": 0.2694,
+    "MOD_LAYER_EXPLAIN": 0.2534,
+    "MOD_LIGHT_SHUTTLE": 0.267,
+    "MOD_LOCK_STARE": 0.1655,
+    "MOD_MEMORY_DISSOLVE": 0.2866,
+    "MOD_NEEDLE_CREEP": 0.2643,
+    "MOD_NIGHT_WATCH": 0.2428,
+    "MOD_PLAYFUL_TICK": 0.2203,
+    "MOD_PRESSURE_HOLD": 0.2494,
+    "MOD_PROCESS_STEP": 0.2613,
+    "MOD_QUICK_SORT": 0.2755,
+    "MOD_QUIET_DRIFT": 0.2288,
+    "MOD_RAIN_SLOW_PUSH": 0.2342,
+    "MOD_REVEAL_SCALE": 0.2681,
+    "MOD_ROUTINE_PULSE": 0.2526,
+    "MOD_SEQUENCE_BUILD": 0.2194,
+    "MOD_SHADOW_APPROACH": 0.197,
+    "MOD_SIGNAL_TRACE": 0.25,
+    "MOD_SILENT_COUNTDOWN": 0.2954,
+    "MOD_SNOW_WIDE": 0.2725,
+    "MOD_TRANSIT_TRACK": 0.2494,
+    "MOD_TURN_REVERSE": 0.2287,
+    "MOD_VALVE_TREMOR": 0.2043
+  },
+  "sd_min": 0.1655,
+  "sd_max": 0.2954
+}

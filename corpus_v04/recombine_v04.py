@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Step 2 (v0.4): Neutral scene (60/15/15) & outer-frame (>=8/slot) recombination.
 
 Produces 10,000 documents (~42,000 beats) in diffengine.beats.v2 schema:
@@ -26,7 +26,7 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
 HERE = Path(__file__).resolve().parent
-SPLIT_KERNELS = HERE / "kernels_split_v04.jsonl"
+SPLIT_KERNELS = HERE / ("ds_v06/kernels_split_v06b.jsonl" if (HERE / "ds_v06/kernels_split_v06b.jsonl").exists() else "ds_v06/kernels_split_v06.jsonl")
 OUT_DIR = HERE / "data_v04"
 RULE_PATH = OUT_DIR / "split_rule_v04.json"
 
@@ -557,3 +557,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+
