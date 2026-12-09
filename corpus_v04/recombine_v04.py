@@ -26,7 +26,7 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
 HERE = Path(__file__).resolve().parent
-SPLIT_KERNELS = HERE / ("ds_v06/kernels_split_v06b.jsonl" if (HERE / "ds_v06/kernels_split_v06b.jsonl").exists() else "ds_v06/kernels_split_v06.jsonl")
+SPLIT_KERNELS = HERE / ("ds_v06/kernels_split_v06d.jsonl" if (HERE / "ds_v06/kernels_split_v06d.jsonl").exists() else "ds_v06/kernels_split_v06b.jsonl")
 OUT_DIR = HERE / "data_v04"
 RULE_PATH = OUT_DIR / "split_rule_v04.json"
 
@@ -557,6 +557,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
 
 

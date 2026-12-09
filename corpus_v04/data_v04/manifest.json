@@ -36,7 +36,7 @@
         "strong": 11210,
         "weak": 11183
       },
-      "sha256": "f20b6f0368c7e8f9909828bdf9a107cc9921b7c2dc11f0a6a80e4e28cb882e0d"
+      "sha256": "d47d2ab43f25ca05d31efb346dad8220a0b96d4548cbf784afa0ce27dbe5015c"
     },
     "validation": {
       "docs": 1000,
@@ -49,11 +49,11 @@
         "popular_science": 250
       },
       "tiers": {
-        "mid": 1397,
-        "strong": 1404,
+        "mid": 1398,
+        "strong": 1403,
         "weak": 1399
       },
-      "sha256": "3971594140f1d0b0de6989dee29cdf02ff87195e22841ee5c70750bd9a7631dc"
+      "sha256": "2c21ea7729a3c37147812e8337fa09b4a029642cfbe68cd6b827ba819ed3e460"
     },
     "test": {
       "docs": 1000,
@@ -67,10 +67,10 @@
       },
       "tiers": {
         "mid": 1399,
-        "strong": 1405,
-        "weak": 1396
+        "strong": 1406,
+        "weak": 1395
       },
-      "sha256": "0a5ea189f6f5fdc27080ef6ad52ffa981a59af5ee5528e8c89aa4994762e76d5"
+      "sha256": "7f2089ca64dba87a11bb763b7c47c9f565d71d7a16d900e4a5e1f0958d0dde42"
     },
     "probe": {
       "docs": 300,

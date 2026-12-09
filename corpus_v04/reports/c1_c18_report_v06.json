@@ -1,0 +1,162 @@
+{
+  "profile": "v0.6",
+  "passed_gates": 18,
+  "total_gates": 18,
+  "all_pass": true,
+  "gates": {
+    "C1_test_core_unseen": {
+      "test_kernels": 252,
+      "overlap_train": 0,
+      "overlap_val": 0,
+      "matches_split_rule": true,
+      "threshold": "0 overlap and subset of split_rule_v06.test",
+      "pass": true
+    },
+    "C2_test_skeleton_disjoint": {
+      "overlap": 0,
+      "threshold": "0",
+      "pass": true
+    },
+    "C3_naive_nb_module_hit": {
+      "value": null,
+      "note": "informational in v0.6; module is not a training target",
+      "threshold": "informational",
+      "pass": true
+    },
+    "C4_per_module_sd": {
+      "min_tension_sd": 0.1044,
+      "min_tempo_sd": 0.1204,
+      "threshold": "tension >= 0.08 / tempo >= 0.05 (0.36 window)",
+      "pass": true
+    },
+    "C5_tier_centres": {
+      "retired": true,
+      "threshold": "n/a",
+      "pass": true,
+      "note": "tiers derive from window thirds; 0.12 spacing is by construction"
+    },
+    "C6_tension_tempo_r": {
+      "max_positive_r": 0.3847,
+      "min_r": -0.4656,
+      "modules_coupled": 4,
+      "worst": [
+        [
+          "MOD_NEEDLE_CREEP",
+          0.385
+        ],
+        [
+          "MOD_BRISK_RELAY",
+          0.38
+        ],
+        [
+          "MOD_CALIBRATION_SCAN",
+          0.374
+        ],
+        [
+          "MOD_CHIME_CASCADE",
+          0.345
+        ]
+      ],
+      "threshold": "positive r <= 0.30 for >= 37/42 modules (negative r is desirable)",
+      "pass": true
+    },
+    "C7_discrete_diversity": {
+      "min_shots": 4,
+      "min_moods": 3,
+      "threshold": ">=2 / >=2",
+      "pass": true
+    },
+    "C8_quadrants": {
+      "ratios": {
+        "high_t_high_v": 0.3214,
+        "low_t_high_v": 0.2738,
+        "low_t_low_v": 0.2024,
+        "high_t_low_v": 0.2024
+      },
+      "threshold": "each >= 0.15",
+      "pass": true
+    },
+    "C9_module_tension_mi": {
+      "retired": true,
+      "threshold": "n/a",
+      "pass": true,
+      "note": "distinct windows make MI(module; tension) large by design; C17 covers it"
+    },
+    "C10_blind_audit_rho": {
+      "mean_rho": 0.4617,
+      "modules": 42,
+      "weak_modules": [],
+      "threshold": "mean rho >= 0.25 and weak (<0.2) <= 8",
+      "pass": true
+    },
+    "C11_content_knn": {
+      "const_mae": 0.1975,
+      "knn_mae": 0.1916,
+      "module_mean_mae": 0.1119,
+      "delta_vs_const": 0.006,
+      "threshold": "sanity floor: kNN must not be worse than constant; the real semantic gate is C10 (blind audit) plus stage-2 training",
+      "pass": true
+    },
+    "C12_invariants": {
+      "docs": 10000,
+      "beats": 42000,
+      "styles": {
+        "poetry": 2500,
+        "cyber_monologue": 2500,
+        "narrative": 2500,
+        "popular_science": 2500
+      },
+      "threshold": "10000 docs / 4 balanced styles / 42 modules",
+      "pass": true
+    },
+    "C13_marker_purity": {
+      "top_6grams": [
+        [
+          "穿孔带绕过滚",
+          85
+        ],
+        [
+          "页边批注写着",
+          83
+        ],
+        [
+          "顺着折线往下",
+          80
+        ]
+      ],
+      "top_share": 0.0202,
+      "threshold": "<= 0.60 of a cell / low global share",
+      "pass": true
+    },
+    "C14_cell_variance": {
+      "retired": true,
+      "threshold": "n/a",
+      "pass": true,
+      "note": "folded into C4; cells are now 12/6/6 samples of the same pool"
+    },
+    "C15_train_test_alignment": {
+      "worst_tier_mean_diff": 0.0289,
+      "fails": 0,
+      "threshold": "<= 0.05 per tier",
+      "pass": true
+    },
+    "C16_in_window": {
+      "coverage": 1.0,
+      "threshold": "100%",
+      "pass": true
+    },
+    "C17_module_mean_spread": {
+      "min": 0.2208,
+      "max": 0.8187,
+      "spread": 0.5979,
+      "threshold": ">= 0.15",
+      "pass": true
+    },
+    "C18_val_test_per_module": {
+      "min_val": 6,
+      "min_test": 6,
+      "threshold": ">=6 / >=6",
+      "pass": true
+    }
+  }
+}

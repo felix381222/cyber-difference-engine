@@ -1,0 +1,76 @@
+{
+  "replaced_modules": [
+    "MOD_ARCHIVE_HOLD",
+    "MOD_CHIME_CASCADE",
+    "MOD_EMPTY_PLATFORM",
+    "MOD_GEAR_LOCK_SNAP",
+    "MOD_MEMORY_DISSOLVE",
+    "MOD_NEEDLE_CREEP",
+    "MOD_PROCESS_STEP",
+    "MOD_SILENT_COUNTDOWN"
+  ],
+  "kernels": 1008,
+  "splits": {
+    "train": 504,
+    "validation": 252,
+    "test": 252
+  },
+  "per_module": {
+    "MOD_MEMORY_DISSOLVE": {
+      "n": 24,
+      "drops": {
+        "tempo-clamped": 4
+      },
+      "tension_sd": 0.115
+    },
+    "MOD_EMPTY_PLATFORM": {
+      "n": 24,
+      "drops": {
+        "tempo-clamped": 9
+      },
+      "tension_sd": 0.1061
+    },
+    "MOD_GEAR_LOCK_SNAP": {
+      "n": 24,
+      "drops": {
+        "tempo-clamped": 11
+      },
+      "tension_sd": 0.1091
+    },
+    "MOD_SILENT_COUNTDOWN": {
+      "n": 24,
+      "drops": {
+        "tempo-clamped": 12
+      },
+      "tension_sd": 0.1114
+    },
+    "MOD_CHIME_CASCADE": {
+      "n": 24,
+      "drops": {
+        "tempo-clamped": 15
+      },
+      "tension_sd": 0.1089
+    },
+    "MOD_PROCESS_STEP": {
+      "n": 24,
+      "drops": {
+        "tempo-clamped": 7
+      },
+      "tension_sd": 0.1044
+    },
+    "MOD_NEEDLE_CREEP": {
+      "n": 24,
+      "drops": {
+        "tempo-clamped": 12
+      },
+      "tension_sd": 0.1082
+    },
+    "MOD_ARCHIVE_HOLD": {
+      "n": 24,
+      "drops": {
+        "tempo-clamped": 11
+      },
+      "tension_sd": 0.1103
+    }
+  }
+}
