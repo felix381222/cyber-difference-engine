@@ -1,0 +1,86 @@
+{
+  "schema_version": "diffengine.beats.v2",
+  "recipe": "v04-neutral-recombination-12-6-6",
+  "seed": 20261209,
+  "total_train_val_test_docs": 10000,
+  "total_train_val_test_beats": 42000,
+  "neutrality_check": {
+    "scene_counts": {
+      "train": 60,
+      "validation": 15,
+      "test": 15
+    },
+    "frame_counts_total": {
+      "train": 96,
+      "validation": 96,
+      "test": 96
+    },
+    "frames_per_split_style_slot": 8,
+    "scenes_disjoint": true,
+    "frames_disjoint": true,
+    "frames_neutral_verified": true
+  },
+  "splits": {
+    "train": {
+      "docs": 8000,
+      "beats": 33600,
+      "avg_beats_per_doc": 4.2,
+      "styles": {
+        "cyber_monologue": 2000,
+        "narrative": 2000,
+        "poetry": 2000,
+        "popular_science": 2000
+      },
+      "tiers": {
+        "mid": 11207,
+        "strong": 11210,
+        "weak": 11183
+      },
+      "sha256": "b87fe440636218085c2ab1e1804cc8685fe9df086b67d043bdfd58d047db48fd"
+    },
+    "validation": {
+      "docs": 1000,
+      "beats": 4200,
+      "avg_beats_per_doc": 4.2,
+      "styles": {
+        "cyber_monologue": 250,
+        "narrative": 250,
+        "poetry": 250,
+        "popular_science": 250
+      },
+      "tiers": {
+        "mid": 1403,
+        "strong": 1400,
+        "weak": 1397
+      },
+      "sha256": "cf8f3771302d2ab0f822363a50b0578d11062d3853e0ed849c6456089fce1c53"
+    },
+    "test": {
+      "docs": 1000,
+      "beats": 4200,
+      "avg_beats_per_doc": 4.2,
+      "styles": {
+        "cyber_monologue": 250,
+        "narrative": 250,
+        "poetry": 250,
+        "popular_science": 250
+      },
+      "tiers": {
+        "mid": 1414,
+        "strong": 1396,
+        "weak": 1390
+      },
+      "sha256": "6b993a86f243c4e4b7e8cc164e8d9619f1697e10da3b4c2b8f607834c54a40f3"
+    },
+    "probe": {
+      "docs": 300,
+      "beats": 900,
+      "sha256": "2269e4b85b08a54d1e10ffb354a2d175499ac963a29d5c8a3fc89a08b4cc44cb"
+    },
+    "counterexamples": {
+      "docs": 80,
+      "beats": 240,
+      "sha256": "e22975efec60ddc74e4cc7c6492b9816389fd252e3364d47b1becfcec7ca8cb0"
+    }
+  }
+}

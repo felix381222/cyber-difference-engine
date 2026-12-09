@@ -1,0 +1,88 @@
+{
+  "train_beats": 33600,
+  "test_beats": 4200,
+  "probe_beats": 900,
+  "constant_baseline": {
+    "test": {
+      "tension_mae": 0.1861,
+      "tempo_mae": 0.2102
+    },
+    "probe": {
+      "tension_mae": 0.243,
+      "tempo_mae": 0.2502
+    }
+  },
+  "tfidf_ridge_char_1_3gram": {
+    "vocab_size": 29038,
+    "test": {
+      "tension_mae": 0.1734,
+      "tension_pearson_r": 0.3127,
+      "tempo_mae": 0.1696,
+      "tempo_pearson_r": 0.5415,
+      "ablation_masked_tension_mae": 0.1896,
+      "ablation_delta_mae": 0.0162
+    },
+    "probe": {
+      "tension_mae": 0.2105,
+      "tension_pearson_r": 0.5109,
+      "tempo_mae": 0.2042,
+      "tempo_pearson_r": 0.5256
+    },
+    "probe_vs_test_tension_mae_ratio": 1.2138,
+    "probe_vs_test_tempo_mae_ratio": 1.2045,
+    "v04_plan_risk_trigger_gt_1_50": false
+  },
+  "naive_bayes_char_1_3gram": {
+    "test": {
+      "shot_scale_macro_f1": 0.378,
+      "mood_macro_f1": 0.3581,
+      "module_acceptable_hit_rate": 0.125
+    },
+    "probe": {
+      "shot_scale_macro_f1": 0.2487,
+      "mood_macro_f1": 0.2815,
+      "module_acceptable_hit_rate": 0.1667
+    }
+  },
+  "lexical_rule_baseline": {
+    "test": {
+      "tension_mae": 0.1911,
+      "tempo_mae": 0.1929
+    },
+    "probe": {
+      "tension_mae": 0.1803,
+      "tempo_mae": 0.2162
+    }
+  },
+  "counterexamples_tension_direction": {
+    "correct": 32,
+    "evaluated_pairs": 38,
+    "accuracy": 0.8421
+  },
+  "probe_by_style": {
+    "cyber_monologue": {
+      "beats": 225,
+      "ridge_tension_mae": 0.2039,
+      "ridge_tempo_mae": 0.2219,
+      "const_tension_mae": 0.2496
+    },
+    "narrative": {
+      "beats": 225,
+      "ridge_tension_mae": 0.2393,
+      "ridge_tempo_mae": 0.1968,
+      "const_tension_mae": 0.2488
+    },
+    "poetry": {
+      "beats": 225,
+      "ridge_tension_mae": 0.235,
+      "ridge_tempo_mae": 0.2214,
+      "const_tension_mae": 0.2722
+    },
+    "popular_science": {
+      "beats": 225,
+      "ridge_tension_mae": 0.1639,
+      "ridge_tempo_mae": 0.1768,
+      "const_tension_mae": 0.2014
+    }
+  }
+}

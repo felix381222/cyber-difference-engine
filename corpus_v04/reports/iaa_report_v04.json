@@ -1,0 +1,11 @@
+{
+  "annotation_source": "qwen3.5-9b_teacher_v04_vs_local_rule_v04",
+  "total_kernels": 2997,
+  "tension_mae": 0.0991,
+  "tempo_mae": 0.197,
+  "shot_scale_agreement": 0.2926,
+  "shot_scale_cohen_kappa": 0.0577,
+  "mood_agreement": 0.376,
+  "mood_cohen_kappa": 0.0574,
+  "band_vs_derived_tier_match_rate": 0.9666
+}
