@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Compass, Cpu, Layers, Loader2, Play, SlidersHorizontal, Zap } from "lucide-react";
+import { SceneStudio } from "./scene/Studio";
 import { AnimatorStage } from "./components/AnimatorStage";
 import { ModuleCatalog } from "./components/ModuleCatalog";
 import { PrefabFoundry } from "./components/PrefabFoundry";
@@ -13,7 +14,7 @@ import type {
   TimelineBeat,
 } from "./types";
 
-type TabMode = "STAGE" | "PREFABS" | "CATALOG";
+type TabMode = "SCENE" | "STAGE" | "PREFABS" | "CATALOG";
 
 const FALLBACK_THEME: MacroTheme = {
   id: "THEME_BRASS_ARCHIVE",
@@ -38,7 +39,16 @@ const CURVE_PRESETS = [
 ];
 
 export default function App() {
-  const [tab, setTab] = useState<TabMode>("STAGE");
+  const [tab, setTab] = useState<TabMode>(() => location.hash === "#scene" ? "SCENE" : "STAGE");
+  const [initLegacy,setInitLegacy]=useState(tab!=="SCENE");
+  useEffect(()=>{
+    const route=()=>{
+      if(location.hash==="#scene") { setTab("SCENE"); setIsPlaying(false); }
+      else if(location.hash==="") { setInitLegacy(true); setTab("STAGE"); }
+    };
+    window.addEventListener("hashchange",route);
+    return ()=>window.removeEventListener("hashchange",route);
+  },[]);
   const [catalog, setCatalog] = useState<CatalogResponse | null>(null);
   const [samples, setSamples] = useState<SampleScript[]>([]);
   const [themeId, setThemeId] = useState<string>("THEME_BRASS_ARCHIVE");
@@ -118,6 +128,7 @@ export default function App() {
 
   // Initial load: catalog + curated samples + first auto-compilation
   useEffect(() => {
+    if(!initLegacy) return;
     let active = true;
     (async () => {
       try {
@@ -142,7 +153,7 @@ export default function App() {
       active = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [initLegacy]);
 
   const handleTimeTick = useCallback((nextT: number, reachedEnd: boolean) => {
     setCurrentTime(nextT);
@@ -177,6 +188,7 @@ export default function App() {
                 赛博极繁差分机 · CYBER DIFFERENCE ENGINE STUDIO
               </h1>
               <div className="text-[10px] font-mono-tech text-[var(--cde-muted)] mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                {tab==="SCENE" ? <span className="text-[var(--cde-primary)]">CDE.SCENE / 1 · CORE2D / 1 · 本地逐帧播放器</span> : <>
                 <span className="flex items-center gap-1 text-[var(--cde-primary)]">
                   <Cpu className="h-3 w-3" />
                   BGE-SMALL-ZH INT8 ({catalog?.model.int8_size_mb ?? 23.97} MiB)
@@ -184,12 +196,13 @@ export default function App() {
                 <span>MODULES: {catalog?.model.module_count ?? 42}</span>
                 <span>PRIMITIVES: {catalog?.model.primitive_count ?? 60}</span>
                 <span>PREFABS: {prefabs.length}</span>
+                </>}
               </div>
             </div>
           </div>
 
           {/* 3 Macro Theme Switchers */}
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div hidden={tab==="SCENE"} className="flex flex-wrap items-center gap-1.5">
             {(catalog?.themes || [FALLBACK_THEME]).map((t) => {
               const selected = t.id === themeId;
               return (
@@ -220,10 +233,11 @@ export default function App() {
 
       {/* Navigation Tabs Strip */}
       <nav className="border-b border-[var(--cde-border)] bg-[var(--cde-surface)] px-4">
-        <div className="mx-auto max-w-[1600px] flex items-center gap-1">
+        <div className="mx-auto max-w-[1600px] flex flex-wrap items-center gap-1">
           {(
             [
               { id: "STAGE", label: "[01] 导演工作台 STAGE", icon: Play },
+              { id: "SCENE", label: "通用 2D 导演", icon: SlidersHorizontal },
               { id: "PREFABS", label: `[02] 预制组件库 & GEMINI 桥 (${prefabs.length})`, icon: Layers },
               { id: "CATALOG", label: "[03] 42 模组相空间 CATALOG", icon: Compass },
             ] as const
@@ -231,7 +245,13 @@ export default function App() {
             <button
               key={id}
               type="button"
-              onClick={() => setTab(id)}
+              data-testid={id==="SCENE"?"scene-mode":undefined}
+              onClick={() => {
+                if(id==="SCENE") setIsPlaying(false);
+                else setInitLegacy(true);
+                history.replaceState(null, "", location.pathname+location.search+(id==="SCENE"?"#scene":""));
+                setTab(id);
+              }}
               className={`flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-mono-tech uppercase tracking-wider cursor-pointer ${
                 tab === id
                   ? "border-[var(--cde-primary)] text-[var(--cde-primary)] font-bold bg-[var(--cde-bg)]"
@@ -247,7 +267,10 @@ export default function App() {
 
       {/* Main Content */}
       <main className="mx-auto w-full max-w-[1600px] flex-1 p-4 space-y-4">
-        {error && (
+        <div hidden={tab!=="SCENE"}>
+          <SceneStudio active={tab==="SCENE"} />
+        </div>
+        {tab!=="SCENE" && error && (
           <div className="border border-[#ff6755] bg-[#ff6755]/12 px-4 py-2.5 text-xs font-mono-tech text-[#ff6755]">
             [BUS_ERROR] {error}
           </div>

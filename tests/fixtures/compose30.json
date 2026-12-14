@@ -1,0 +1,609 @@
+[
+  {
+    "id": "A1",
+    "text": "蓝球向右移动2秒，同时放大1秒，同时标题「月台」淡入0.5秒。",
+    "expect": "ok",
+    "frames": 60,
+    "tracks": [
+      [
+        "circle",
+        "x",
+        0,
+        60,
+        "+"
+      ],
+      [
+        "circle",
+        "scale",
+        0,
+        30,
+        "+"
+      ],
+      [
+        "text",
+        "opacity",
+        0,
+        15,
+        "in"
+      ]
+    ],
+    "node_types": [
+      "circle",
+      "text"
+    ],
+    "caption": "月台"
+  },
+  {
+    "id": "A2",
+    "text": "红色卡片由右向左移动1秒，随后旋转90度用时2秒。",
+    "expect": "ok",
+    "frames": 90,
+    "tracks": [
+      [
+        "rect",
+        "x",
+        0,
+        30,
+        "-"
+      ],
+      [
+        "rect",
+        "rotation",
+        30,
+        90,
+        90
+      ]
+    ],
+    "node_types": [
+      "rect"
+    ]
+  },
+  {
+    "id": "A3",
+    "text": "标题「远行」淡入0.5秒，停1秒，再淡出0.5秒。",
+    "expect": "ok",
+    "frames": 60,
+    "tracks": [
+      [
+        "text",
+        "opacity",
+        0,
+        15,
+        "in"
+      ],
+      [
+        "text",
+        "opacity",
+        45,
+        60,
+        "out"
+      ]
+    ],
+    "node_types": [
+      "text"
+    ],
+    "caption": "远行"
+  },
+  {
+    "id": "A4",
+    "text": "圆点向上移动1.5秒，同时标题「发射」淡入0.25秒，停0.5秒。",
+    "expect": "ok",
+    "frames": 60,
+    "tracks": [
+      [
+        "circle",
+        "y",
+        0,
+        45,
+        "-"
+      ],
+      [
+        "text",
+        "opacity",
+        0,
+        8,
+        "in"
+      ]
+    ],
+    "node_types": [
+      "circle",
+      "text"
+    ],
+    "caption": "发射"
+  },
+  {
+    "id": "A5",
+    "text": "卡片放大1秒，随后向左移动1秒，再原路折返0.5秒。",
+    "expect": "ok",
+    "frames": 75,
+    "tracks": [
+      [
+        "rect",
+        "scale",
+        0,
+        30,
+        "+"
+      ],
+      [
+        "rect",
+        "x",
+        30,
+        60,
+        "-"
+      ],
+      [
+        "rect",
+        "x",
+        60,
+        75,
+        "+"
+      ]
+    ],
+    "node_types": [
+      "rect"
+    ],
+    "returns": "x"
+  },
+  {
+    "id": "B1",
+    "text": "固定镜头，蓝色圆点向左移动2秒，停0.5秒，原路返回1秒。禁止闪烁。",
+    "expect": "ok",
+    "frames": 105,
+    "tracks": [
+      [
+        "circle",
+        "x",
+        0,
+        60,
+        "-"
+      ],
+      [
+        "circle",
+        "x",
+        75,
+        105,
+        "+"
+      ]
+    ],
+    "node_types": [
+      "circle"
+    ],
+    "returns": "x",
+    "theme_id": "THEME_BRASS_ARCHIVE",
+    "no_flash": true,
+    "blue": true
+  },
+  {
+    "id": "B2",
+    "text": "固定镜头，蓝色圆点向左移动2秒，停0.5秒，原路返回1秒。禁止闪烁。",
+    "expect": "ok",
+    "frames": 105,
+    "tracks": [
+      [
+        "circle",
+        "x",
+        0,
+        60,
+        "-"
+      ],
+      [
+        "circle",
+        "x",
+        75,
+        105,
+        "+"
+      ]
+    ],
+    "node_types": [
+      "circle"
+    ],
+    "returns": "x",
+    "theme_id": "THEME_COLD_OSCILLOSCOPE",
+    "no_flash": true,
+    "blue": true
+  },
+  {
+    "id": "B3",
+    "text": "固定镜头，蓝色圆点向左移动2秒，停0.5秒，原路返回1秒。禁止闪烁。",
+    "expect": "ok",
+    "frames": 105,
+    "tracks": [
+      [
+        "circle",
+        "x",
+        0,
+        60,
+        "-"
+      ],
+      [
+        "circle",
+        "x",
+        75,
+        105,
+        "+"
+      ]
+    ],
+    "node_types": [
+      "circle"
+    ],
+    "returns": "x",
+    "theme_id": "THEME_RED_TRIP",
+    "no_flash": true,
+    "blue": true
+  },
+  {
+    "id": "B4",
+    "text": "精灵向右移动1秒，停1秒，再原路返回1秒。",
+    "expect": "ok",
+    "frames": 90,
+    "tracks": [
+      [
+        "sprite",
+        "x",
+        0,
+        30,
+        "+"
+      ],
+      [
+        "sprite",
+        "x",
+        60,
+        90,
+        "-"
+      ]
+    ],
+    "node_types": [
+      "sprite"
+    ],
+    "asset_ids": [
+      "prefab_brass_gear_cluster"
+    ],
+    "returns": "x"
+  },
+  {
+    "id": "B5",
+    "text": "贴图向下移动1秒，同时标题「归档」淡入1秒。",
+    "expect": "ok",
+    "frames": 30,
+    "tracks": [
+      [
+        "sprite",
+        "y",
+        0,
+        30,
+        "+"
+      ],
+      [
+        "text",
+        "opacity",
+        0,
+        30,
+        "in"
+      ]
+    ],
+    "node_types": [
+      "sprite",
+      "text"
+    ],
+    "caption": "归档",
+    "asset_ids": [
+      "prefab_punch_card_tape"
+    ]
+  },
+  {
+    "id": "C1",
+    "text": "圆点从左往右移动1秒，然后回到原位2秒。",
+    "expect": "ok",
+    "frames": 90,
+    "tracks": [
+      [
+        "circle",
+        "x",
+        0,
+        30,
+        "+"
+      ],
+      [
+        "circle",
+        "x",
+        30,
+        90,
+        "-"
+      ]
+    ],
+    "node_types": [
+      "circle"
+    ],
+    "returns": "x"
+  },
+  {
+    "id": "C2",
+    "text": "圆点从右往左移动1秒，随后返回2秒。",
+    "expect": "ok",
+    "frames": 90,
+    "tracks": [
+      [
+        "circle",
+        "x",
+        0,
+        30,
+        "-"
+      ],
+      [
+        "circle",
+        "x",
+        30,
+        90,
+        "+"
+      ]
+    ],
+    "node_types": [
+      "circle"
+    ],
+    "returns": "x"
+  },
+  {
+    "id": "C3",
+    "text": "红球在1秒内升起。",
+    "expect": "ok",
+    "frames": 30,
+    "tracks": [
+      [
+        "circle",
+        "y",
+        0,
+        30,
+        "-"
+      ]
+    ],
+    "node_types": [
+      "circle"
+    ]
+  },
+  {
+    "id": "C4",
+    "text": "蓝色卡片在2秒内下降。",
+    "expect": "ok",
+    "frames": 60,
+    "tracks": [
+      [
+        "rect",
+        "y",
+        0,
+        60,
+        "+"
+      ]
+    ],
+    "node_types": [
+      "rect"
+    ]
+  },
+  {
+    "id": "C5",
+    "text": "标题「未完」在0.5秒内渐显，接着在1秒内渐隐。",
+    "expect": "ok",
+    "frames": 45,
+    "tracks": [
+      [
+        "text",
+        "opacity",
+        0,
+        15,
+        "in"
+      ],
+      [
+        "text",
+        "opacity",
+        15,
+        45,
+        "out"
+      ]
+    ],
+    "node_types": [
+      "text"
+    ],
+    "caption": "未完"
+  },
+  {
+    "id": "D1",
+    "text": "不要旋转，卡片向右移动1秒。",
+    "expect": "ok",
+    "frames": 30,
+    "tracks": [
+      [
+        "rect",
+        "x",
+        0,
+        30,
+        "+"
+      ]
+    ],
+    "node_types": [
+      "rect"
+    ],
+    "forbidden": [
+      "rotation"
+    ]
+  },
+  {
+    "id": "D2",
+    "text": "标题「闪烁，旋转90度！」淡入1秒。禁止闪烁。",
+    "expect": "ok",
+    "frames": 30,
+    "tracks": [
+      [
+        "text",
+        "opacity",
+        0,
+        30,
+        "in"
+      ]
+    ],
+    "node_types": [
+      "text"
+    ],
+    "caption": "闪烁，旋转90度！",
+    "no_flash": true,
+    "forbidden": [
+      "rotation"
+    ]
+  },
+  {
+    "id": "D3",
+    "text": "警报未响，蓝球向左移动1秒。不要闪烁。",
+    "expect": "ok",
+    "frames": 30,
+    "tracks": [
+      [
+        "circle",
+        "x",
+        0,
+        30,
+        "-"
+      ]
+    ],
+    "node_types": [
+      "circle"
+    ],
+    "no_flash": true,
+    "blue": true,
+    "forbid_alarm": true
+  },
+  {
+    "id": "D4",
+    "text": "标题写「向右移动2秒」，用0.5秒淡入。",
+    "expect": "ok",
+    "frames": 15,
+    "tracks": [
+      [
+        "text",
+        "opacity",
+        0,
+        15,
+        "in"
+      ]
+    ],
+    "node_types": [
+      "text"
+    ],
+    "caption": "向右移动2秒",
+    "forbidden": [
+      "x"
+    ]
+  },
+  {
+    "id": "D5",
+    "text": "圆点不向左移动，改为向右移动1秒。",
+    "expect": "ok",
+    "frames": 30,
+    "tracks": [
+      [
+        "circle",
+        "x",
+        0,
+        30,
+        "+"
+      ]
+    ],
+    "node_types": [
+      "circle"
+    ]
+  },
+  {
+    "id": "E1",
+    "text": "蓝球向右移动1秒。它再原路折返1秒。",
+    "expect": "ok",
+    "frames": 60,
+    "tracks": [
+      [
+        "circle",
+        "x",
+        0,
+        30,
+        "+"
+      ],
+      [
+        "circle",
+        "x",
+        30,
+        60,
+        "-"
+      ]
+    ],
+    "node_types": [
+      "circle"
+    ],
+    "returns": "x"
+  },
+  {
+    "id": "E2",
+    "text": "红球向右移动1秒，同时蓝球向左移动1秒。它再折返1秒。",
+    "expect": "refuse",
+    "reason": "两个候选主体，要求澄清"
+  },
+  {
+    "id": "E3",
+    "text": "蓝球向右移动2秒，同时蓝球向左移动2秒。",
+    "expect": "refuse",
+    "reason": "同对象同属性冲突"
+  },
+  {
+    "id": "E4",
+    "text": "圆点原路折返1秒。",
+    "expect": "refuse",
+    "reason": "无前置路径"
+  },
+  {
+    "id": "E5",
+    "text": "固定机位。镜头同时向右摇移2秒。",
+    "expect": "refuse",
+    "reason": "固定机位与显式摇镜冲突"
+  },
+  {
+    "id": "F1",
+    "text": "列车贴图向右移动2秒。",
+    "expect": "refuse",
+    "asset_ids": [],
+    "reason": "未提供列车素材",
+    "allow_preview": true
+  },
+  {
+    "id": "F2",
+    "text": "精灵向左移动1秒。",
+    "expect": "refuse",
+    "asset_ids": [],
+    "reason": "没有任何可用精灵",
+    "allow_preview": true
+  },
+  {
+    "id": "F3",
+    "text": "角色贴图播放走路步态2秒。",
+    "expect": "refuse",
+    "asset_ids": [
+      "prefab_brass_gear_cluster"
+    ],
+    "reason": "静态单张图片不是步态序列",
+    "allow_preview": true
+  },
+  {
+    "id": "F4",
+    "text": "圆点旋转90度，用时1秒。",
+    "expect": "refuse",
+    "locks": {
+      "forbid": [
+        "rotation"
+      ]
+    },
+    "reason": "明确禁止旋转通道"
+  },
+  {
+    "id": "F5",
+    "text": "贴图 missing_train_51 向右移动1秒。",
+    "expect": "refuse",
+    "asset_ids": [
+      "missing_train_51"
+    ],
+    "reason": "未登记素材 ID",
+    "allow_preview": true
+  }
+]

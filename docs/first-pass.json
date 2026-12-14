@@ -1,0 +1,283 @@
+{
+  "utc": "2026-12-14T15:55:17.311788+00:00",
+  "health": {
+    "status": "ok",
+    "model_size_mb": 23.97
+  },
+  "fixture_sha256_lf": "eee81705c35a65c19feed99294df2861031f23d95f7df4c82ce25af88e332019",
+  "smoke_failures": {},
+  "cases": [
+    {
+      "id": "arrival",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 120,
+      "scene_sha256": "972c4c1f9d7fe76cd73c8cc5e3854cce22def2a1181802f64d2a0450973b2b80",
+      "pass": true
+    },
+    {
+      "id": "shorthand",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 120,
+      "scene_sha256": "972c4c1f9d7fe76cd73c8cc5e3854cce22def2a1181802f64d2a0450973b2b80",
+      "pass": true
+    },
+    {
+      "id": "mirror",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 120,
+      "scene_sha256": "eb5d96095299c95b8655f5361ad859ad93b562ce4935537c87997afb8e97cb5d",
+      "pass": true
+    },
+    {
+      "id": "long_hold",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 150,
+      "scene_sha256": "d31fc7750f2944ae4fdde1bd2191036b1a43e9a58951adcd65c8aa6c5c69aa82",
+      "pass": true
+    },
+    {
+      "id": "no_return",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 90,
+      "scene_sha256": "6dae5d68d09e7e9d3ef01daed3c70016b46ae38eb3277df2ff26e8097a70c8c7",
+      "pass": true
+    },
+    {
+      "id": "A1",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 60,
+      "scene_sha256": "582321403c2eab99eeb8b6bbac1bae9aa0883b8c426d7706f55c8f3db83196a8",
+      "pass": true
+    },
+    {
+      "id": "A2",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 90,
+      "scene_sha256": "d6bc4f2bcac6fe4faa5031a36f9b9f1db22b0d0cc30ad48eee87e8d9886fb1bc",
+      "pass": true
+    },
+    {
+      "id": "A3",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 60,
+      "scene_sha256": "0d114e920cb87fbde54809d5cddc884b254004e4cb9067eadd22d15fdbf6fb73",
+      "pass": true
+    },
+    {
+      "id": "A4",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 60,
+      "scene_sha256": "7f8f375539e9b49e602f7feaa73d47214e3149049f5660ae07fc7233c8dd1971",
+      "pass": true
+    },
+    {
+      "id": "A5",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 75,
+      "scene_sha256": "4fa8ec706ae7480771f6f5fdb30db63070c79835f0f8cecdb74acce8c3286396",
+      "pass": true
+    },
+    {
+      "id": "B1",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 105,
+      "scene_sha256": "9b9db3c513ca35ad3d2bc1da7656fcda6a1a31a304c1312165991a278650efb4",
+      "pass": true
+    },
+    {
+      "id": "B2",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 105,
+      "scene_sha256": "1e73ecf66c6e2f27df2028267e6bc95e4b44b70cfdc48d3e0418c9e34fac1d96",
+      "pass": true
+    },
+    {
+      "id": "B3",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 105,
+      "scene_sha256": "e30c8258384a185e28556214fca8c814d651b6d277a6bd72ceff888671643c2c",
+      "pass": true
+    },
+    {
+      "id": "B4",
+      "expected": "ok",
+      "pass": false,
+      "detail": "Remote end closed connection without response"
+    },
+    {
+      "id": "B5",
+      "expected": "ok",
+      "pass": false,
+      "detail": "Remote end closed connection without response"
+    },
+    {
+      "id": "C1",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 90,
+      "scene_sha256": "d48c9c73bee2b3a6afb13aee49dcadc2db540e4a3483f337d438b1484e7fb06a",
+      "pass": true
+    },
+    {
+      "id": "C2",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 90,
+      "scene_sha256": "2de83abbb4df7e0c5bc97f70918d405925dbfb398af2b20558761af9b15ce69c",
+      "pass": true
+    },
+    {
+      "id": "C3",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 30,
+      "scene_sha256": "9ff57d28e777826f04ea0aee012a8cfc3ee9a0375c41834bf439af011789f2b8",
+      "pass": true
+    },
+    {
+      "id": "C4",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 60,
+      "scene_sha256": "6073cde9246d5dc4dbc053f8acfa01bcfbb643a570732a5a701caadafa630982",
+      "pass": true
+    },
+    {
+      "id": "C5",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 45,
+      "scene_sha256": "2b787f06a8093b25b2e523914709c046cdb6e5f87a747690a31ed02cf93a0bd3",
+      "pass": true
+    },
+    {
+      "id": "D1",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 30,
+      "scene_sha256": "d5f1ad5d84cca6239a6a450a62f96648a1222525d165b1979c8fe55ea1625d09",
+      "pass": true
+    },
+    {
+      "id": "D2",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 30,
+      "scene_sha256": "c87c8f0a9b7ae2a62d0dcd16faa8afb231c4b3ddaa432c825f752a981bf0ed11",
+      "pass": true
+    },
+    {
+      "id": "D3",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 30,
+      "scene_sha256": "dc14ffa394258e45919e0cf108d070e33cae0007c55c2069d62ca0b3075a9bcd",
+      "pass": true
+    },
+    {
+      "id": "D4",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 45,
+      "scene_sha256": "8c7069488ca2db6f4c06cd71f8fe819ade9682f8f5921929ffe460ade9519811",
+      "pass": false,
+      "detail": "frames=45, expected 15"
+    },
+    {
+      "id": "D5",
+      "expected": "ok",
+      "actual": "needs_input",
+      "pass": false,
+      "detail": "unexpected needs_input: [{'code': 'NEGATED', 'level': 'info', 'message': '该子句是否定或限制，不触发动作。', 'span': [0, 7]}, {'code': 'SUBJECT_REQUIRED', 'level': 'error', 'message': '请指定主体，例如“蓝色圆点向右移动 2 秒”。', 'span': ["
+    },
+    {
+      "id": "E1",
+      "expected": "ok",
+      "actual": "ok",
+      "frames": 60,
+      "scene_sha256": "3b635c59c19d59d9667e4299f639512e55b7d2c6543a4e98fcf1578e9d0cc9f8",
+      "pass": true
+    },
+    {
+      "id": "E2",
+      "expected": "refuse",
+      "actual": "needs_input",
+      "pass": true
+    },
+    {
+      "id": "E3",
+      "expected": "refuse",
+      "actual": "blocked",
+      "pass": true
+    },
+    {
+      "id": "E4",
+      "expected": "refuse",
+      "actual": "needs_input",
+      "pass": true
+    },
+    {
+      "id": "E5",
+      "expected": "refuse",
+      "actual": "needs_input",
+      "pass": true
+    },
+    {
+      "id": "F1",
+      "expected": "refuse",
+      "pass": false,
+      "detail": "Remote end closed connection without response"
+    },
+    {
+      "id": "F2",
+      "expected": "refuse",
+      "pass": false,
+      "detail": "Remote end closed connection without response"
+    },
+    {
+      "id": "F3",
+      "expected": "refuse",
+      "actual": "needs_input",
+      "pass": true
+    },
+    {
+      "id": "F4",
+      "expected": "refuse",
+      "actual": "blocked",
+      "pass": true
+    },
+    {
+      "id": "F5",
+      "expected": "refuse",
+      "pass": false,
+      "detail": "Remote end closed connection without response"
+    }
+  ],
+  "primary": {
+    "count": 5,
+    "passed": 5,
+    "correct_execution": 5,
+    "correct_refusal_or_preview": 0,
+    "preview_count": 0
+  },
+  "benchmark": {
+    "count": 30,
+    "passed": 23,
+    "correct_execution": 17,
+    "correct_refusal_or_preview": 6,
+    "preview_count": 0
+  }
+}

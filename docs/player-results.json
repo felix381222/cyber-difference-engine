@@ -1,0 +1,78 @@
+{
+  "utc": "2026-12-14T15:58:30.696901+00:00",
+  "chromium": "158.0.8127.0",
+  "tests": {
+    "connected": {
+      "api_requests": [
+        "/api/compose",
+        "/api/compose",
+        "/api/compose",
+        "/api/compose",
+        "/api/compose",
+        "/api/compose",
+        "/api/compose",
+        "/api/compose"
+      ],
+      "page_errors": [],
+      "blocked_external": [],
+      "compiled_json_md": true,
+      "compiled_rgb_sha256": {
+        "0": "138cddbb28e9d5437a04b1af64c2a2bc7a5d8d3e40d4ae930b05d3135b92008c",
+        "59": "0c95f4ffd1482636a6b987a26ef1efacc8a4bd786b8f116756d67f29a890be87",
+        "60": "0c95f4ffd1482636a6b987a26ef1efacc8a4bd786b8f116756d67f29a890be87",
+        "89": "0c95f4ffd1482636a6b987a26ef1efacc8a4bd786b8f116756d67f29a890be87",
+        "90": "0c95f4ffd1482636a6b987a26ef1efacc8a4bd786b8f116756d67f29a890be87",
+        "119": "f57b01a72f1b8d27e67dd944fc4423964a5a24513cec3b1a621d5b54d3b27935"
+      },
+      "examples": {
+        "卡片": 75,
+        "条形图": 90,
+        "流程": 90,
+        "计数": 60,
+        "贴图": 60
+      },
+      "changed_asset_rejected": true,
+      "missing_sprite_export_disabled": true,
+      "invalid_return": "needs_input",
+      "status": "pass"
+    },
+    "isolated": {
+      "api_requests": [],
+      "page_errors": [],
+      "blocked_external": [],
+      "replayed_compiled_json": true,
+      "frames": 120,
+      "title_red_delta": [
+        0,
+        39,
+        75,
+        107,
+        135,
+        159,
+        179,
+        196,
+        210,
+        219,
+        225,
+        227
+      ],
+      "rgb_sha256": {
+        "0": "138cddbb28e9d5437a04b1af64c2a2bc7a5d8d3e40d4ae930b05d3135b92008c",
+        "11": "9909d4612209e2584bbddd74c2b02b593071fa6f5c31c9128a58c330588c6adc",
+        "59": "0c95f4ffd1482636a6b987a26ef1efacc8a4bd786b8f116756d67f29a890be87",
+        "60": "0c95f4ffd1482636a6b987a26ef1efacc8a4bd786b8f116756d67f29a890be87",
+        "89": "0c95f4ffd1482636a6b987a26ef1efacc8a4bd786b8f116756d67f29a890be87",
+        "90": "0c95f4ffd1482636a6b987a26ef1efacc8a4bd786b8f116756d67f29a890be87",
+        "119": "f57b01a72f1b8d27e67dd944fc4423964a5a24513cec3b1a621d5b54d3b27935"
+      },
+      "locked_edit_continuity": true,
+      "rejected_imports": [
+        "schema",
+        "overlap",
+        "instruction"
+      ],
+      "preview_exports_disabled": true,
+      "status": "pass"
+    }
+  }
+}

@@ -14,14 +14,23 @@ from __future__ import annotations
 
 import json
 import math
-from pathlib import Path
 import re
 import time
-from typing import Any
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
 
-import numpy as np
-import onnxruntime as ort
-from transformers import AutoTokenizer
+if TYPE_CHECKING:
+    import numpy as np
+
+if __package__:
+    from .control_registry import ShotLexicon, blocked_reasons
+else:
+    from control_registry import ShotLexicon, blocked_reasons
+
+
+class PlanningBlocked(ValueError):
+    """A shot cannot be selected without violating the hard constraints."""
+
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PACK_SRC = REPO_ROOT / "difference_engine" / "pack_src"
@@ -33,6 +42,7 @@ MOOD_LABELS = ["COOL", "NEUTRAL", "WARM"]
 
 
 def softmax(x: np.ndarray) -> np.ndarray:
+    import numpy as np
     e = np.exp(x - np.max(x, axis=-1, keepdims=True))
     return e / np.sum(e, axis=-1, keepdims=True)
 
@@ -80,7 +90,7 @@ def narrative_curve(progress: float, preset: str = "classic_arc") -> float:
 
 
 class CyberDirectorService:
-    def __init__(self, artifact_dir: Path = ARTIFACT_DIR, pack_src: Path = PACK_SRC):
+    def __init__(self, artifact_dir: Path = ARTIFACT_DIR, pack_src: Path = PACK_SRC, *, offline=False):
         self.artifact_dir = artifact_dir
         self.pack_src = pack_src
 
@@ -92,9 +102,19 @@ class CyberDirectorService:
         self.transition = json.loads((pack_src / "transition_matrix.json").read_text("utf-8"))
         self.lexicon = json.loads((pack_src / "trigger_lexicon.json").read_text("utf-8"))
 
+        self.shot_lexicon = ShotLexicon(self.lexicon, self.modules)
+        self.lexicon_entries = self.shot_lexicon.index
+        self.model_size_mb = 0
+        self.offline = offline
+        if offline:
+            return
+        import numpy as np
+        import onnxruntime as ort
+        from transformers import AutoTokenizer
+
         # Load INT8 ONNX model + tokenizer + embeddings.f16
         tok_dir = artifact_dir / "tokenizer"
-        self.tokenizer = AutoTokenizer.from_pretrained(tok_dir)
+        self.tokenizer = AutoTokenizer.from_pretrained(tok_dir, local_files_only=True)
         so = ort.SessionOptions()
         so.intra_op_num_threads = 4
         so.inter_op_num_threads = 1
@@ -111,8 +131,6 @@ class CyberDirectorService:
         # Precompute lookup index from module_id -> embedding row
         self.mod_emb_index = {mid: idx for idx, mid in enumerate(self.module_ids_emb)}
 
-        # Pre-index trigger terms for fast explicit cue detection
-        self.lexicon_entries = self.lexicon.get("entries", [])
 
     def get_prefabs_manifest(self) -> dict[str, Any]:
         mf = PREFABS_DIR / "manifest.json"
@@ -123,10 +141,10 @@ class CyberDirectorService:
     def get_catalog(self) -> dict[str, Any]:
         return {
             "model": {
-                "name": "BAAI/bge-small-zh-v1.5 (Stage-2 Fine-Tuned INT8 ONNX)",
+                "name": "core2d rules (no inference)" if self.offline else "BAAI/bge-small-zh-v1.5 (Stage-2 Fine-Tuned INT8 ONNX)",
                 "artifact": self.artifact_dir.name,
                 "int8_size_mb": self.model_size_mb,
-                "embedding_dim": int(self.module_embeddings.shape[1]),
+                "embedding_dim": 0 if self.offline else int(self.module_embeddings.shape[1]),
                 "module_count": len(self.modules),
                 "primitive_count": len(self.primitives),
                 "theme_count": len(self.themes),
@@ -140,33 +158,11 @@ class CyberDirectorService:
         }
 
     def match_lexicon(self, text: str) -> tuple[list[dict[str, Any]], dict[str, float]]:
-        hits: list[dict[str, Any]] = []
-        mod_boost: dict[str, float] = {}
-        for entry in self.lexicon_entries:
-            term = entry.get("term", "")
-            if term and term in text:
-                w = float(entry.get("weight", 0.15))
-                hits.append(
-                    {
-                        "term": term,
-                        "kind": entry.get("kind", "keyword"),
-                        "weight": w,
-                        "modules": entry.get("modules", []),
-                    }
-                )
-                for mid in entry.get("modules", []):
-                    mod_boost[mid] = mod_boost.get(mid, 0.0) + w
-        # Also match module trigger_keywords directly
-        for m in self.modules:
-            for kw in m.get("trigger_keywords", []):
-                if kw and kw in text:
-                    mod_boost[m["id"]] = mod_boost.get(m["id"], 0.0) + 0.12
-                    if not any(h["term"] == kw for h in hits):
-                        hits.append({"term": kw, "kind": "module_trigger", "weight": 0.12, "modules": [m["id"]]})
-        hits.sort(key=lambda x: -x["weight"])
-        return hits[:8], mod_boost
+        hits, boosts, _ = self.shot_lexicon.match(text)
+        return hits[:8], boosts
 
     def infer_beats(self, texts: list[str]) -> tuple[dict[str, np.ndarray], float]:
+        import numpy as np
         t0 = time.perf_counter()
         enc = self.tokenizer(texts, padding=True, truncation=True, max_length=96, return_tensors="np")
         outs = self.session.run(
@@ -192,22 +188,26 @@ class CyberDirectorService:
 
     def _eval_param_bindings(self, module: dict[str, Any], tension: float, tempo: float, beat_idx: int, top_verb: str) -> dict[str, Any]:
         resolved: dict[str, Any] = {}
-        # Safe numeric evaluation for known binding keys
-        rms_peak = min(1.0, 0.25 + 0.65 * tension + 0.1 * tempo)
-        index_hex = f"{beat_idx + 1:02X}"
-        for k, expr in module.get("param_bindings", {}).items():
-            if "gear_rpm" in k:
-                resolved[k] = round(15.0 + 95.0 * tension, 2)
-            elif "shake_amp" in k:
-                resolved[k] = round(0.02 + 0.06 * rms_peak, 4)
-            elif "chroma_shift" in k:
-                resolved[k] = round(0.004 + 0.015 * tension, 4)
-            elif "reg_header" in k:
-                resolved[k] = f"REG_0x{index_hex} // {top_verb or 'SYNC'}"
+        # Only the two grammars in the reviewed manifest are accepted; never eval.
+        values = {"beat.tempo": tempo, "beat.tension": tension,
+                  "audio.rms_peak": min(1.0, .25 + .65 * tension + .1 * tempo)}
+        for key, expr in module.get("param_bindings", {}).items():
+            header = re.fullmatch(r"'([A-Za-z0-9_]+)' \+ beat\.index_hex \+ ' // ' \+ token\.top_verb", expr)
+            formula = re.fullmatch(r"(?:(\d+(?:\.\d+)?) \+ )?(\d+(?:\.\d+)?) \* (beat\.tempo|beat\.tension|audio\.rms_peak)", expr)
+            if header:
+                resolved[key] = f"{header[1]}{beat_idx + 1:02X} // {top_verb or 'SYNC'}"
+            elif formula:
+                resolved[key] = round(float(formula[1] or 0) + float(formula[2]) * values[formula[3]], 4)
             else:
-                # Generic linear fallback
-                resolved[k] = round(0.1 + 0.8 * tension, 3) if isinstance(expr, str) else expr
+                raise PlanningBlocked(f"Unsupported binding in {module['id']}: {key}")
         return resolved
+
+    def compose(self, text, **options):
+        if __package__:
+            from .scene_compiler import compose
+        else:
+            from scene_compiler import compose
+        return compose(self, {"text": text, **options})
 
     def direct(
         self,
@@ -216,6 +216,9 @@ class CyberDirectorService:
         curve_preset: str = "classic_arc",
         weights: dict[str, float] | None = None,
     ) -> dict[str, Any]:
+        if self.offline:
+            raise PlanningBlocked("Legacy /api/direct requires the local ONNX model; use /api/compose.")
+        import numpy as np
         theme = self.themes.get(theme_id, next(iter(self.themes.values())))
         max_pair_complexity = int(theme.get("max_pair_complexity", 14))
         w = {
@@ -239,7 +242,7 @@ class CyberDirectorService:
 
         recent_modules: list[str] = []
         recent_groups: list[str] = []
-        cooldown_map: dict[str, int] = {}
+        history = []
         prev_module: dict[str, Any] | None = None
 
         timeline: list[dict[str, Any]] = []
@@ -259,7 +262,8 @@ class CyberDirectorService:
             shot_scale = SHOT_SCALE_LABELS[shot_idx]
             mood = MOOD_LABELS[mood_idx]
 
-            lex_hits, lex_boost = self.match_lexicon(text)
+            lex_hits, lex_boost, denied = self.shot_lexicon.match(text)
+            lex_hits = lex_hits[:8]
 
             # Duration: 2.0s - 5.2s scaled inversely with tempo and proportionally to length
             duration_s = round(max(2.0, min(5.2, 3.6 + 0.035 * len(text) - 1.55 * tempo)), 2)
@@ -273,19 +277,10 @@ class CyberDirectorService:
                 v_lo, v_hi = dc["tempo_range"]
 
                 # Hard constraints check
-                hard_blocked = False
-                block_reasons = []
-                if prev_module is not None:
-                    prev_grp = prev_module["group"]
-                    if prev_grp in dc.get("forbidden_prev_groups", []) or (prev_grp, grp) in forbidden_pairs:
-                        hard_blocked = True
-                        block_reasons.append("forbidden_prev_group")
-                    if int(prev_module["complexity_cost"]) + int(m["complexity_cost"]) > max_pair_complexity:
-                        hard_blocked = True
-                        block_reasons.append("complexity_budget")
-                if cooldown_map.get(mid, 0) > 0:
-                    hard_blocked = True
-                    block_reasons.append("cooldown")
+                block_reasons = blocked_reasons(m, history, self.transition, max_pair_complexity)
+                if mid in denied:
+                    block_reasons.append("negated")
+                hard_blocked = bool(block_reasons)
 
                 emb_row = self.mod_emb_index[mid]
                 sim_score = float(sim_matrix[i, emb_row])
@@ -348,8 +343,9 @@ class CyberDirectorService:
                 )
 
             valid = [c for c in candidates if not c["hard_blocked"]]
-            pool = valid if valid else candidates
-            pool.sort(key=lambda c: -c["total"])
+            if not valid:
+                raise PlanningBlocked(f"第 {i+1} 拍没有满足预算、禁转、否定和冷却的合法镜头。")
+            pool = sorted(valid, key=lambda c: (-c["total"], c["module"]["id"]))
             chosen = pool[0]
             chosen_mod = chosen["module"]
 
@@ -359,18 +355,11 @@ class CyberDirectorService:
                 if int(prev_module["complexity_cost"]) + int(chosen_mod["complexity_cost"]) > max_pair_complexity:
                     budget_violations += 1
 
-            # Update cooldowns & history
-            for k in list(cooldown_map.keys()):
-                cooldown_map[k] -= 1
-                if cooldown_map[k] <= 0:
-                    del cooldown_map[k]
-            cd = int(chosen_mod["director_constraints"].get("cooldown_beats", 2))
-            if cd > 0:
-                cooldown_map[chosen_mod["id"]] = cd
+            history.append(chosen_mod)
             recent_modules.append(chosen_mod["id"])
             recent_groups.append(chosen_mod["group"])
 
-            top_verb = lex_hits[0]["term"] if lex_hits else chosen_mod.get("trigger_keywords", ["SYNC"])[0]
+            top_verb = next((h["term"] for h in lex_hits if h["kind"] != "punctuation"), "SYNC")
             bindings = self._eval_param_bindings(chosen_mod, tension, tempo, i, top_verb)
 
             top3 = [
@@ -443,4 +432,5 @@ class CyberDirectorService:
                 "curve_fit_mae": round(curve_mae, 4),
             },
             "timeline": timeline,
+            "diagnostics": [{"code": "ESTIMATED_RMS", "message": "无音轨，audio.rms_peak 由张力和速度估计。"}],
         }

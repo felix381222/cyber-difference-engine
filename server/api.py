@@ -2,6 +2,9 @@
 """Lightweight HTTP JSON API server for Cyber Difference Engine Frontend.
 
 Serves:
+  GET  /api/controls         (capabilities and aliases)
+  POST /api/compose          (offline rules -> scene/1 + storyboard)
+  POST /api/validate         (strict scene contract and approved asset checks)
   GET  /api/health
   GET  /api/catalog           (L1 primitives, L2 modules, L3 themes, transition matrix, prefabs)
   GET  /api/samples           (curated sample scripts from probe.jsonl & counterexamples.jsonl)
@@ -11,15 +14,21 @@ Serves:
 from __future__ import annotations
 
 import argparse
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
-from pathlib import Path
 import re
 import subprocess
 import sys
 import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from director_engine import CyberDirectorService, REPO_ROOT
+if __package__:
+    from . import control_registry, scene_compiler, scene_validate
+    from .director_engine import REPO_ROOT, CyberDirectorService, PlanningBlocked
+else:
+    import control_registry
+    import scene_compiler
+    import scene_validate
+    from director_engine import REPO_ROOT, CyberDirectorService, PlanningBlocked
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -121,6 +130,8 @@ def make_handler(service: CyberDirectorService):
             path = self.path.split("?")[0]
             if path == "/api/health":
                 self._send_json(200, {"status": "ok", "model_size_mb": service.model_size_mb})
+            elif path == "/api/controls":
+                self._send_json(200, control_registry.catalogue())
             elif path == "/api/catalog":
                 self._send_json(200, service.get_catalog())
             elif path == "/api/prefabs":
@@ -132,12 +143,35 @@ def make_handler(service: CyberDirectorService):
 
         def do_POST(self) -> None:
             path = self.path.split("?")[0]
-            length = int(self.headers.get("Content-Length", "0"))
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                length = -1
+            if length < 0 or length > 1024 * 1024:
+                self._send_json(413, {"error":"Body must not exceed 1 MiB"})
+                return
             raw_body = self.rfile.read(length) if length > 0 else b"{}"
             try:
                 body = json.loads(raw_body.decode("utf-8"))
-            except json.JSONDecodeError as e:
+                if not isinstance(body,dict):
+                    raise ValueError("Object required")
+                json.dumps(body, allow_nan=False, ensure_ascii=False).encode("utf-8")
+            except (ValueError, RecursionError) as e:
                 self._send_json(400, {"error": f"Invalid JSON: {e}"})
+                return
+
+            if path == "/api/compose":
+                self._send_json(200, scene_compiler.compose(service, body))
+                return
+
+            if path == "/api/validate":
+                try:
+                    config = scene_validate.options(service, body, validating=True)
+                    scene_validate.validate(service, body["scene"], **config)
+                    status = "preview_only" if body["scene"].get("preview_only") else "ok"
+                    self._send_json(200, {"status": status, "diagnostics":[]})
+                except scene_validate.Issue as exc:
+                    self._send_json(200, scene_compiler.fail(exc))
                 return
 
             if path == "/api/direct":
@@ -148,11 +182,21 @@ def make_handler(service: CyberDirectorService):
                 theme_id = str(body.get("theme_id", "THEME_BRASS_ARCHIVE"))
                 curve_preset = str(body.get("curve_preset", "classic_arc"))
                 weights = body.get("weights") if isinstance(body.get("weights"), dict) else None
-                result = service.direct(text, theme_id=theme_id, curve_preset=curve_preset, weights=weights)
+                if weights and not all(type(v) in (int,float) and abs(v) <= 1000 for v in weights.values()):
+                    self._send_json(400, {"error":"Invalid weights"})
+                    return
+                try:
+                    result = service.direct(text, theme_id=theme_id, curve_preset=curve_preset, weights=weights)
+                except PlanningBlocked as exc:
+                    self._send_json(422, {"error":str(exc), "status":"blocked"})
+                    return
                 self._send_json(200, result)
                 return
 
             if path == "/api/bridge/generate":
+                if service.offline:
+                    self._send_json(403, {"error":"Unavailable in offline mode"})
+                    return
                 raw_id = str(body.get("id", "")).strip()
                 prompt = str(body.get("prompt", "")).strip()
                 if not raw_id or not prompt:
@@ -206,10 +250,11 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--offline", action="store_true", help="Only load deterministic scene rules, no model dependencies")
     args = p.parse_args()
 
-    print("[api] Initializing CyberDirectorService (BGE INT8 ONNX + embeddings.f16)...")
-    service = CyberDirectorService()
+    print("[api] Initializing offline core2d rules..." if args.offline else "[api] Initializing BGE INT8 ONNX...")
+    service = CyberDirectorService(offline=args.offline)
     server = ThreadingHTTPServer((args.host, args.port), make_handler(service))
     print(f"[api] Listening on http://{args.host}:{args.port} (42 modules, {service.model_size_mb} MiB INT8 ONNX)")
     try:

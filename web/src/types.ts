@@ -157,3 +157,5 @@ export interface SampleScript {
   theme_id: string;
   text: string;
 }
+
+export type { SceneV1 } from "./scene/core";

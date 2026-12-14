@@ -1,0 +1,22 @@
+{
+  "schema": "cde.scene/1",
+  "profile": "core2d/1",
+  "canvas": { "width": 1280, "height": 720, "fps": 30, "frames": 120, "background": "#151819" },
+  "seed": 17,
+  "camera": { "mode": "fixed" },
+  "assets": [],
+  "nodes": [
+    { "id": "dot1", "type": "circle", "z": 1, "x": 160, "y": 390, "r": 36, "fill": "#398BFF", "opacity": 1 },
+    { "id": "title1", "type": "text", "z": 2, "x": 640, "y": 180, "text": "到站", "font": "sans-serif", "size": 64, "fill": "#F8E8B5", "opacity": 0 }
+  ],
+  "clips": [
+    { "id": "go", "node": "dot1", "property": "x", "start": 0, "end": 60, "from": 160, "to": 1120, "ease": "linear" },
+    { "id": "fade", "node": "title1", "property": "opacity", "start": 0, "end": 12, "from": 0, "to": 1, "ease": "outQuad" },
+    { "id": "back", "node": "dot1", "property": "x", "start": 90, "end": 120, "from": 1120, "to": 160, "ease": "linear" }
+  ],
+  "cues": [
+    { "id": "b1", "range": [0, 60], "clip_ids": ["go", "fade"], "module_hint": "MOD_TRANSIT_TRACK" },
+    { "id": "b2", "range": [60, 90], "clip_ids": [], "module_hint": null },
+    { "id": "b3", "range": [90, 120], "clip_ids": ["back"], "module_hint": "MOD_TURN_REVERSE" }
+  ]
+}
