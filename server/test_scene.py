@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 from server.api import make_handler
 from server.control_registry import digest_asset, manifest
 from server.director_engine import CyberDirectorService
-from server.intent import Issue
+from server.intent import Issue, parse
 from server.scene_validate import validate
 
 EXAMPLE = (
@@ -118,6 +118,84 @@ class SceneTest(unittest.TestCase):
         self.assertTrue(r["scene"]["preview_only"])
         self.assertEqual(r["scene"]["assets"], [])
 
+    @staticmethod
+    def without_shot_hints(scene):
+        """Shot hints are suggestions; temporal surface forms must not change them."""
+        scene = copy.deepcopy(scene)
+        for cue in scene.get("cues", []):
+            cue.pop("module_hint", None)
+        return scene
+
+    def test_temporal_surface_forms(self):
+        for variant, canonical in (
+            ("标题「开场」淡入，花1.2秒。", "标题「开场」淡入1.2秒。"),
+            ("标题「开场」淡入，一共2秒。", "标题「开场」淡入2秒。"),
+            ("标题「开场」淡入，总共持续3秒。", "标题「开场」淡入3秒。"),
+            ("数字从5增长到65%，这个过程持续1.5秒。", "数字从5增长到65%，持续1.5秒。"),
+            ("流程「排版」→「审核」依次出现，共持续3秒。", "流程「排版」→「审核」依次出现共3秒。"),
+            (
+                "标题「开场」淡入0.6秒后停留1秒，再淡出0.4秒。",
+                "标题「开场」淡入0.6秒，停留1秒，再淡出0.4秒。",
+            ),
+        ):
+            with self.subTest(text=variant):
+                self.assertEqual(
+                    self.without_shot_hints(self.make(variant)),
+                    self.without_shot_hints(self.make(canonical)),
+                )
+
+    def test_temporal_offsets_and_boundaries(self):
+        attached = "标题「晨光」淡入，花1秒。"
+        clauses = parse(attached, 30)
+        self.assertEqual(len(clauses), 1)
+        self.assertEqual(attached[slice(*clauses[0].span)], "标题「晨光」淡入，花1秒")
+        self.assertEqual(clauses[0].seconds, 1)
+        split = "标题「晨光」淡入0.8秒后停留1秒。"
+        self.assertEqual(
+            [c.source for c in parse(split, 30)], ["标题「晨光」淡入0.8秒", "停留1秒"]
+        )
+
+    def test_entry_direction_and_same_time_clause(self):
+        canonical = self.make("卡片从右侧滑入1秒，同时字幕「已归档」淡入0.5秒。")
+        variant = self.make("卡片从右边滑进来，花1秒；同一时间，字幕「已归档」淡入，花0.5秒。")
+        self.assertEqual(self.without_shot_hints(variant), self.without_shot_hints(canonical))
+        card = next(n for n in variant["nodes"] if n["type"] == "rect")
+        clip = next(c for c in variant["clips"] if c["node"] == card["id"] and c["property"] == "x")
+        self.assertEqual((clip["from"], clip["to"]), (1520, 640))
+        left = self.make("卡片从左边滑进来，花1秒。")
+        left_clip = next(c for c in left["clips"] if c["property"] == "x")
+        self.assertEqual((left_clip["from"], left_clip["to"]), (-240, 640))
+        # Lateral motion has a different start point from entry from that side.
+        lateral = self.make("卡片向右移动，花1秒。")
+        lateral_clip = next(c for c in lateral["clips"] if c["property"] == "x")
+        self.assertEqual((lateral_clip["from"], lateral_clip["to"]), (160, 1120))
+
+    def test_chart_sequence_flag(self):
+        scene = self.make("柱状图 12、24、36 按顺序升起，总共3秒。")
+        canonical = self.make("柱状图 12、24、36 依次升起，共3秒。")
+        self.assertEqual(self.without_shot_hints(scene), self.without_shot_hints(canonical))
+        heights = [c for c in scene["clips"] if c["property"] == "height"]
+        self.assertEqual([(c["start"], c["end"]) for c in heights], [(0, 30), (30, 60), (60, 90)])
+
+    def test_same_time_inside_phrase_is_not_a_separator(self):
+        result = self.service.compose("圆点向右移动1秒，并且在同一时间向左移动1秒。")
+        self.assertEqual(result["status"], "blocked")
+        self.assertIn("TRACK_CONFLICT", {d["code"] for d in result["diagnostics"]})
+
+    def test_temporal_words_inside_quotes_stay_literal(self):
+        scene = self.make("标题「按顺序1秒后停留，总共3秒」淡入1.5秒。")
+        self.assertEqual([n["text"] for n in scene["nodes"] if n["type"] == "text"], ["按顺序1秒后停留，总共3秒"])
+        self.assertEqual(scene["canvas"]["frames"], 45)
+        self.assertEqual(len(scene["cues"]), 1)
+
+    def test_negation_scope_is_not_widened(self):
+        # "不" remains local and ambiguous; only the explicit global ban locks rotation.
+        local = self.service.compose("红色圆点向右移动1秒，不旋转。再旋转90度1秒。")
+        banned = self.service.compose("红色圆点向右移动1秒，不要旋转。再旋转90度1秒。")
+        self.assertEqual(local["status"], "ok")
+        self.assertEqual(banned["status"], "blocked")
+        self.assertIn("LOCK_CONFLICT", {d["code"] for d in banned["diagnostics"]})
+
     def test_unhandled_is_not_success(self):
         for t in (
             "卡片滑入。",
@@ -154,6 +232,108 @@ class SceneTest(unittest.TestCase):
             with self.assertRaises(Issue):
                 validate(self.service, bad, self.theme, set())
 
+    def test_absolute_units_and_detached_phrasing(self):
+        for text in (
+            "自第1.25秒起，粉色方块向右移动0.75秒。",
+            "粉色方块从1250毫秒起算向右移动，持续750毫秒。",
+            "粉色方块向右移动18帧，开始于第30帧。",
+            "粉色方块用0.75秒，在第30帧开始，向右移动。",
+            "粉色方块在1.25秒时，用18帧向右移动。",
+            "粉色方块，向右移动，花750ms，从1.25s开始。",
+            "粉色方块自第３０帧开始，持续０.７５秒，向右移动。",
+        ):
+            with self.subTest(text=text):
+                scene = self.make(text, fps=24)
+                self.assertEqual(scene["canvas"]["frames"], 48)
+                self.assertEqual([q["range"] for q in scene["cues"]], [[0, 30], [30, 48]])
+                self.assertEqual(scene["cues"][0]["clip_ids"], [])
+                self.assertIsNone(scene["cues"][0]["module_hint"])
+                self.assertEqual(scene["nodes"][0]["opacity"], 1)
+                clip, = scene["clips"]
+                self.assertEqual((clip["property"], clip["start"], clip["end"]), ("x", 30, 48))
+                self.assertEqual(scene["nodes"][0]["x"], clip["from"])
+                self.assertGreater(clip["to"], clip["from"])
+
+    def test_anchor_is_not_a_duration(self):
+        for start in ("自0秒起", "第0帧开始", "从零毫秒起算"):
+            actual = self.make("紫色方块" + start + "逆时针旋转45度，用时0.5秒。")
+            self.assertEqual(actual, self.make("紫色方块逆时针旋转45度，用时0.5秒。"))
+        # No duration in this command; defaults still belong to the control.
+        scene = self.make("黄色方块从第二秒开始向左移动。")
+        self.assertEqual(scene["canvas"]["frames"], 90)
+        self.assertEqual(scene["clips"][0]["start"], 60)
+
+    def test_anchor_keeps_initial_opacity(self):
+        for verb, expected in (("淡入", 0), ("淡出", 1)):
+            scene = self.make(f"字幕「雾」从第12帧开始{verb}，用时6帧。")
+            clip, = scene["clips"]
+            self.assertEqual(clip["property"], "opacity")
+            self.assertEqual(clip["start"], 12)
+            self.assertEqual(clip["from"], expected)
+            self.assertEqual(clip["to"], 1-expected)
+            self.assertEqual(scene["nodes"][0]["opacity"], expected)
+
+    def test_anchor_original_offsets(self):
+        text = "从第７帧起，标题「🌒第0秒起，不要淡入」淡入，花11帧。"
+        action, = parse(text, 30)
+        self.assertEqual(text[slice(*action.span)], action.source)
+        self.assertEqual(text[action.anchor.start:action.anchor.end], "从第７帧起")
+        self.assertEqual(text[slice(*action.duration_span)], "11帧")
+        scene = self.make(text)
+        self.assertEqual(scene["nodes"][0]["text"], "🌒第0秒起，不要淡入")
+        self.assertEqual(scene["canvas"]["frames"], 18)
+
+    def test_atomic_timing_failure(self):
+        cases = [
+            ("球从第3秒开始向右移动0秒。", "TIME_LIMIT"),
+            ("球从第0秒起向右移动0帧。", "TIME_LIMIT"),
+            ("球从第-2秒开始向右移动1秒。", "TIME_LIMIT"),
+            ("球自负一秒起向右移动。", "TIME_LIMIT"),
+            ("球从第1.2帧起向右移动1秒。", "FRAME_NUMBER"),
+            ("球从第119秒起向右移动2秒。", "TIME_LIMIT"),
+            ("球从第120秒起向右移动。", "START_LIMIT"),
+            ("球从第2秒起向右移动，第2秒开始。", "MULTIPLE_STARTS"),
+            ("球在第2秒起移动1秒，持续3秒。", "MULTIPLE_TIMES"),
+            ("球从第几秒起向右移动1秒。", "AMBIGUOUS_START"),
+            ("球从2秒到4秒向右移动。", "AMBIGUOUS_START"),
+            ("球自3秒开始向右移动，同时放大。", "ANCHOR_SCOPE"),
+            ("球从3秒起旋转并淡入。", "ANCHOR_SCOPE"),
+            ("球自3秒开始，先淡出再淡入。", "ANCHOR_SCOPE"),
+            ("球自3秒起，做一项未定义表演，然后向右移动。", "UNSUPPORTED"),
+            ("禁止旋转。方块从1秒起旋转45度。", "LOCK_CONFLICT"),
+            ("标题「潮」在第1秒起淡入1秒，24帧/秒。", "FPS_OPTION"),
+        ]
+        for text, reason in cases:
+            with self.subTest(text=text):
+                result = self.service.compose(text)
+                self.assertIsNone(result["scene"])
+                self.assertEqual(result["diagnostics"][-1]["code"], reason)
+
+    def test_anchor_clock_rounds_absolute_end(self):
+        scene = self.make("白色卡片自150毫秒起从左侧滑入，持续150毫秒。", fps=10)
+        self.assertEqual([q["range"] for q in scene["cues"]], [[0, 2], [2, 3]])
+        self.assertLess(scene["nodes"][0]["x"], 0)
+        self.assertEqual(len(scene["clips"]), 1)
+        result = self.service.compose("白色卡片自1秒起向左移动，持续1毫秒。")
+        self.assertEqual(result["diagnostics"][-1]["code"], "SHORT_CLIP")
+
+    def test_single_timed_subject(self):
+        for text, start in (
+            ("紫色方块用1.3秒，向右移动。", 0),
+            ("紫色方块在1.3秒内，向右移动。", 0),
+            ("从第12帧起，紫色方块在1.3秒内，向右移动。", 12),
+            ("紫色方块在第12帧开始，在1.3秒内，向右移动。", 12),
+        ):
+            clip, = self.make(text)["clips"]
+            self.assertEqual((clip["start"], clip["end"]), (start, start+39))
+        self.assertIsNone(self.service.compose("紫色方块随意翻滚用1秒，向右移动。")["scene"])
+
+    def test_duration_tails_are_not_anchors(self):
+        for suffix in ("内", "里", "中", "之中", "之内"):
+            scene = self.make(f"方块在3秒{suffix}向上移动。")
+            self.assertEqual(scene["canvas"]["frames"], 90)
+            self.assertEqual(scene["clips"][0]["start"], 0)
+
     def test_http_offline(self):
         http = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(self.service))
         worker = threading.Thread(target=http.serve_forever, daemon=True)
@@ -168,6 +348,9 @@ class SceneTest(unittest.TestCase):
                 return json.load(r)
 
         self.assertEqual(req("controls")["profile"], "core2d/1")
+        anchored = req("compose", {"text":"从第3秒起，方块向上移动1秒。", "fps":24})
+        self.assertEqual(anchored["scene"]["clips"][0]["start"], 72)
+        self.assertEqual(req("validate", {"scene": anchored["scene"]})["status"], "ok")
         scene = req("compose", {"text": EXAMPLE})["scene"]
         self.assertEqual(scene, self.make())
         self.assertEqual(req("validate", {"scene": scene})["status"], "ok")

@@ -108,6 +108,20 @@ class Compiler:
         )
 
     def begin(self, c):
+        if c.anchor is not None:
+            # Delay the track, not the lifetime of its node. The blank cue
+            # preserves scene/1's contiguous ranges and never fires a shot.
+            anchor = c.anchor
+            frame = self.frame(anchor.at)
+            anchor_span = [anchor.start, anchor.end]
+            self.clock = anchor.at
+            if frame:
+                gap = dict(id="b1", range=[0, frame], clip_ids=[], module_hint=None)
+                self.groups.append(dict(cue=gap, actions=[f"保持初态 [0,{frame})"],
+                                        sources=[], spans=[anchor_span], hints=[]))
+                self.scene["cues"].append(gap)
+            self.note("TIME_ANCHOR", f"绝对起点为第 {frame} 帧（从 0 计）。",
+                      anchor_span=anchor_span, duration_span=c.duration_span, start_frame=frame)
         if not c.concurrent or not self.groups:
             self.group_start = self.clock
             self.current = dict(
@@ -119,7 +133,13 @@ class Compiler:
             self.groups.append(dict(cue=self.current, actions=[], sources=[], spans=[], hints=[]))
             self.scene["cues"].append(self.current)
         self.groups[-1]["sources"].append(c.text)
-        self.groups[-1]["spans"].append(c.span)
+        spans = self.groups[-1]["spans"]
+        spans.append(c.span)
+        if c.anchor is not None:
+            for span in ([c.anchor.start, c.anchor.end], c.duration_span):
+                if span and not (c.span[0] <= span[0] and span[1] <= c.span[1]):
+                    spans.append(span)
+            spans.sort()
 
     def interval(self, seconds):
         end = self.group_start + seconds
@@ -245,7 +265,7 @@ class Compiler:
         vertical = bool(re.search("[上下升降落浮沉抬]", word))
         prop = "y" if vertical else "x"
         edges = (130, 590) if vertical else (160, 1120)
-        entry = bool(re.search("入|进场|出现", word))
+        entry = bool(re.search(r"入|进场|出现|(?:滑|移|飞)进", word))
         exit_ = bool(re.search("出|退场", word)) and not entry
         dirs = re.findall("[左右上下]", word)
         positive = dirs[-1] in "右下" if dirs else bool(re.search("降|落|沉|前进", word))
@@ -325,7 +345,7 @@ class Compiler:
             c.text,
         ):
             need("UNSUPPORTED", "未支持该动作，请改用直线平移、等比缩放、旋转或渐变。")
-        if re.search("滑入|飞入|移入|进入|滑出|移出|飞出", c.text) and not intent.MOTION.search(c.text):
+        if re.search("滑入|飞入|移入|进入|滑出|移出|飞出|滑进|飞进|移进", c.text) and not intent.MOTION.search(c.text):
             need("DIRECTION", "请指明从哪一侧进出，例如“从左侧滑入”。")
         actions = c.actions()
         if re.search("计数|数字|数值|百分比", c.text) and re.search("到|至|→", c.text):
@@ -357,7 +377,7 @@ class Compiler:
                 )
         aggregate = actions and actions[0][0] in ("data.chart", "data.flow")
         only_hold = actions and all(a == "time.hold" for a, _ in actions)
-        if not aggregate and not only_hold:
+        if not aggregate and (not only_hold or c.anchor is not None):
             node = self.resolve(c, actions)
             if not c.concurrent or self.focus is None:
                 self.focus = node
@@ -373,6 +393,7 @@ class Compiler:
             node
             and node not in self.seen
             and self.group_start
+            and c.anchor is None
             and not any(a == "appearance.in" for a, _ in actions)
         ):
             self.initial(node, "opacity", 0)
@@ -450,6 +471,8 @@ class Compiler:
                 self.bans.update(k for k, pat in intent.BANS.items() if pat.search(c.text))
         for c in clauses:
             self.process(c)
+        if any(c.anchor is not None for c in clauses) and len(self.nodes) != 1:
+            need("ANCHOR_SCOPE", "绝对起点只支持一个主体，请去掉额外声明。")
         if not self.nodes:
             need("EMPTY", "没有可绘制的主体。请给出圆点、标题、图表、卡片或贴图。")
         if not self.groups:
@@ -595,7 +618,7 @@ class Compiler:
             h = round(360 * float(s) / maximum, 4)
             start, end = (
                 (a + (b - a) * i // n, a + (b - a) * (i + 1) // n)
-                if re.search("依次|逐个|逐一", c.text)
+                if c.sequential
                 else (a, b)
             )
             bar = self.add(
