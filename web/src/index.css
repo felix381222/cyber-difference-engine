@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --cde-bg: #151819;
+  --cde-surface: #1b2022;
+  --cde-surface-hi: #22282b;
+  --cde-primary: #d2a65a;
+  --cde-secondary: #526b77;
+  --cde-text: #f8e8b5;
+  --cde-muted: #9b9987;
+  --cde-border: rgba(210, 166, 90, 0.28);
+  --cde-border-strong: rgba(210, 166, 90, 0.62);
+  --cde-hazard: #ff6755;
+}
+
+* {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--cde-bg);
+  color: var(--cde-text);
+  font-family: "JetBrains Mono", "IBM Plex Mono", "Noto Sans SC", monospace;
+}
+
+.font-display {
+  font-family: "Space Grotesk", "Noto Sans SC", sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", "IBM Plex Mono", "Noto Sans SC", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle CRT scanline substrate texture */
+.cde-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.14) 2px,
+    rgba(0, 0, 0, 0.14) 4px
+  );
+}
+
+/* Blueprint dot-grid background */
+.cde-blueprint-grid {
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--cde-primary) 16%, transparent) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Industrial razor scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cde-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--cde-primary) 42%, transparent);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cde-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

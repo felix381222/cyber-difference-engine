@@ -1,0 +1,298 @@
+{
+  "bge_small_fp32_onnx": {
+    "validation": {
+      "tension_mae": 0.1718,
+      "tension_pearson_r": 0.4819,
+      "tension_spearman_rho": 0.4631,
+      "tempo_mae": 0.1145,
+      "tempo_pearson_r": 0.809,
+      "tempo_spearman_rho": 0.8133,
+      "shot_scale_macro_f1": 0.4651,
+      "shot_scale_acc": 0.459,
+      "mood_macro_f1": 0.508,
+      "mood_acc": 0.5238,
+      "composite_score": 2.6997,
+      "retrieval": {
+        "cosine_only_top1": 0.1498,
+        "cosine_only_top3": 0.264,
+        "cosine_only_top5": 0.3333,
+        "director_utility_top1": 0.0902,
+        "director_utility_top3": 0.1779,
+        "director_utility_top5": 0.254
+      }
+    },
+    "test": {
+      "tension_mae": 0.1768,
+      "tension_pearson_r": 0.4499,
+      "tension_spearman_rho": 0.4146,
+      "tempo_mae": 0.1284,
+      "tempo_pearson_r": 0.7403,
+      "tempo_spearman_rho": 0.7479,
+      "shot_scale_macro_f1": 0.4768,
+      "shot_scale_acc": 0.4762,
+      "mood_macro_f1": 0.4457,
+      "mood_acc": 0.4512,
+      "composite_score": 2.6128,
+      "retrieval": {
+        "cosine_only_top1": 0.1524,
+        "cosine_only_top3": 0.3036,
+        "cosine_only_top5": 0.3962,
+        "director_utility_top1": 0.0833,
+        "director_utility_top3": 0.1769,
+        "director_utility_top5": 0.256
+      },
+      "ablation_masked_tension_mae": 0.206,
+      "ablation_tension_delta_mae": 0.0292,
+      "ablation_masked_tempo_mae": 0.2237,
+      "ablation_tempo_delta_mae": 0.0953
+    },
+    "probe": {
+      "tension_mae": 0.1751,
+      "tension_pearson_r": 0.6193,
+      "tension_spearman_rho": 0.6057,
+      "tempo_mae": 0.1612,
+      "tempo_pearson_r": 0.6205,
+      "tempo_spearman_rho": 0.6285,
+      "shot_scale_macro_f1": 0.4783,
+      "shot_scale_acc": 0.5256,
+      "mood_macro_f1": 0.3444,
+      "mood_acc": 0.35,
+      "composite_score": 2.5715,
+      "retrieval": {
+        "cosine_only_top1": 0.4256,
+        "cosine_only_top3": 0.6789,
+        "cosine_only_top5": 0.75,
+        "director_utility_top1": 0.3356,
+        "director_utility_top3": 0.6044,
+        "director_utility_top5": 0.69
+      }
+    },
+    "probe_by_style": {
+      "cyber_monologue": {
+        "beats": 225,
+        "tension_mae": 0.1744,
+        "tempo_mae": 0.1141
+      },
+      "narrative": {
+        "beats": 225,
+        "tension_mae": 0.2091,
+        "tempo_mae": 0.2037
+      },
+      "poetry": {
+        "beats": 225,
+        "tension_mae": 0.1775,
+        "tempo_mae": 0.1334
+      },
+      "popular_science": {
+        "beats": 225,
+        "tension_mae": 0.1393,
+        "tempo_mae": 0.1935
+      }
+    },
+    "probe_vs_test_tension_mae_ratio": 0.9904,
+    "probe_vs_test_tempo_mae_ratio": 1.2555,
+    "v04_plan_risk_trigger_gt_1_50": false,
+    "counterexamples_tension_direction": {
+      "correct": 31,
+      "evaluated_pairs": 38,
+      "accuracy": 0.8158
+    },
+    "counterexamples_tempo_direction": {
+      "correct": 25,
+      "evaluated_pairs": 31,
+      "accuracy": 0.8065
+    }
+  },
+  "bge_small_int8_onnx": {
+    "validation": {
+      "tension_mae": 0.1702,
+      "tension_pearson_r": 0.4889,
+      "tension_spearman_rho": 0.4703,
+      "tempo_mae": 0.1158,
+      "tempo_pearson_r": 0.8073,
+      "tempo_spearman_rho": 0.8115,
+      "shot_scale_macro_f1": 0.4583,
+      "shot_scale_acc": 0.4548,
+      "mood_macro_f1": 0.5008,
+      "mood_acc": 0.5114,
+      "composite_score": 2.6978,
+      "retrieval": {
+        "cosine_only_top1": 0.1433,
+        "cosine_only_top3": 0.2612,
+        "cosine_only_top5": 0.3421,
+        "director_utility_top1": 0.0886,
+        "director_utility_top3": 0.1788,
+        "director_utility_top5": 0.2479
+      }
+    },
+    "test": {
+      "tension_mae": 0.175,
+      "tension_pearson_r": 0.4565,
+      "tension_spearman_rho": 0.4228,
+      "tempo_mae": 0.1297,
+      "tempo_pearson_r": 0.7339,
+      "tempo_spearman_rho": 0.7416,
+      "shot_scale_macro_f1": 0.4707,
+      "shot_scale_acc": 0.4714,
+      "mood_macro_f1": 0.4413,
+      "mood_acc": 0.4455,
+      "composite_score": 2.6097,
+      "retrieval": {
+        "cosine_only_top1": 0.1567,
+        "cosine_only_top3": 0.3083,
+        "cosine_only_top5": 0.4005,
+        "director_utility_top1": 0.0821,
+        "director_utility_top3": 0.176,
+        "director_utility_top5": 0.2567
+      },
+      "ablation_masked_tension_mae": 0.2053,
+      "ablation_tension_delta_mae": 0.0303,
+      "ablation_masked_tempo_mae": 0.2232,
+      "ablation_tempo_delta_mae": 0.0935
+    },
+    "probe": {
+      "tension_mae": 0.1734,
+      "tension_pearson_r": 0.6254,
+      "tension_spearman_rho": 0.6111,
+      "tempo_mae": 0.1634,
+      "tempo_pearson_r": 0.6105,
+      "tempo_spearman_rho": 0.6173,
+      "shot_scale_macro_f1": 0.4827,
+      "shot_scale_acc": 0.5244,
+      "mood_macro_f1": 0.3415,
+      "mood_acc": 0.3467,
+      "composite_score": 2.5696,
+      "retrieval": {
+        "cosine_only_top1": 0.3989,
+        "cosine_only_top3": 0.65,
+        "cosine_only_top5": 0.7489,
+        "director_utility_top1": 0.3522,
+        "director_utility_top3": 0.5978,
+        "director_utility_top5": 0.6911
+      }
+    },
+    "probe_by_style": {
+      "cyber_monologue": {
+        "beats": 225,
+        "tension_mae": 0.1714,
+        "tempo_mae": 0.1154
+      },
+      "narrative": {
+        "beats": 225,
+        "tension_mae": 0.2034,
+        "tempo_mae": 0.206
+      },
+      "poetry": {
+        "beats": 225,
+        "tension_mae": 0.1826,
+        "tempo_mae": 0.134
+      },
+      "popular_science": {
+        "beats": 225,
+        "tension_mae": 0.1365,
+        "tempo_mae": 0.1982
+      }
+    },
+    "probe_vs_test_tension_mae_ratio": 0.9909,
+    "probe_vs_test_tempo_mae_ratio": 1.2598,
+    "v04_plan_risk_trigger_gt_1_50": false,
+    "counterexamples_tension_direction": {
+      "correct": 31,
+      "evaluated_pairs": 38,
+      "accuracy": 0.8158
+    },
+    "counterexamples_tempo_direction": {
+      "correct": 27,
+      "evaluated_pairs": 31,
+      "accuracy": 0.871
+    }
+  },
+  "baselines_v07": {
+    "train_beats": 33600,
+    "test_beats": 4200,
+    "probe_beats": 900,
+    "constant_baseline": {
+      "test": {
+        "tension_mae": 0.1878,
+        "tempo_mae": 0.2134
+      },
+      "probe": {
+        "tension_mae": 0.2427,
+        "tempo_mae": 0.2513
+      }
+    },
+    "tfidf_ridge_char_1_3gram": {
+      "vocab_size": 21659,
+      "test": {
+        "tension_mae": 0.1785,
+        "tension_pearson_r": 0.3775,
+        "tempo_mae": 0.1345,
+        "tempo_pearson_r": 0.7156,
+        "ablation_masked_tension_mae": 0.1925,
+        "ablation_delta_mae": 0.014
+      },
+      "probe": {
+        "tension_mae": 0.2113,
+        "tension_pearson_r": 0.5251,
+        "tempo_mae": 0.2003,
+        "tempo_pearson_r": 0.6127
+      },
+      "probe_vs_test_tension_mae_ratio": 1.1833,
+      "probe_vs_test_tempo_mae_ratio": 1.4893,
+      "v04_plan_risk_trigger_gt_1_50": false
+    },
+    "naive_bayes_char_1_3gram": {
+      "test": {
+        "shot_scale_macro_f1": 0.4855,
+        "mood_macro_f1": 0.4536,
+        "module_acceptable_hit_rate": 0.0952
+      },
+      "probe": {
+        "shot_scale_macro_f1": 0.303,
+        "mood_macro_f1": 0.4022,
+        "module_acceptable_hit_rate": 0.0633
+      }
+    },
+    "lexical_rule_baseline": {
+      "test": {
+        "tension_mae": 0.2212,
+        "tempo_mae": 0.1692
+      },
+      "probe": {
+        "tension_mae": 0.1803,
+        "tempo_mae": 0.2162
+      }
+    },
+    "counterexamples_tension_direction": {
+      "correct": 27,
+      "evaluated_pairs": 38,
+      "accuracy": 0.7105
+    },
+    "probe_by_style": {
+      "cyber_monologue": {
+        "beats": 225,
+        "ridge_tension_mae": 0.1986,
+        "ridge_tempo_mae": 0.198,
+        "const_tension_mae": 0.2501
+      },
+      "narrative": {
+        "beats": 225,
+        "ridge_tension_mae": 0.253,
+        "ridge_tempo_mae": 0.226,
+        "const_tension_mae": 0.2482
+      },
+      "poetry": {
+        "beats": 225,
+        "ridge_tension_mae": 0.216,
+        "ridge_tempo_mae": 0.2073,
+        "const_tension_mae": 0.2717
+      },
+      "popular_science": {
+        "beats": 225,
+        "ridge_tension_mae": 0.1775,
+        "ridge_tempo_mae": 0.1698,
+        "const_tension_mae": 0.201
+      }
+    }
+  }
+}

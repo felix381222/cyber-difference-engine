@@ -15,3 +15,15 @@ localmusic-week01-mvp/
 # 临时产物
 *.log
 *.tmp
+
+# Python 虚拟环境
+.venv/
+
+# 前端依赖与构建产物
+web/node_modules/
+web/dist/
+*.tsbuildinfo
+
+# 大体积训练权重与 FP32 中间产物（保留 INT8 推理模型与评测报告）
+artifacts/**/best_model.pt
+artifacts/**/bge_director_fp32.onnx

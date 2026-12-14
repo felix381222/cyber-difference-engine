@@ -1,0 +1,85 @@
+{
+  "fp32_size_mb": 94.54,
+  "int8_size_mb": 23.97,
+  "parity_pt_vs_fp32": {
+    "embedding_mean_cosine": 1.0,
+    "tension_max_abs_diff": 0.0,
+    "tension_mean_abs_diff": 0.0,
+    "tempo_max_abs_diff": 0.0,
+    "tempo_mean_abs_diff": 0.0,
+    "shot_argmax_agreement": 1.0,
+    "mood_argmax_agreement": 1.0
+  },
+  "parity_fp32_vs_int8": {
+    "embedding_mean_cosine": 0.991724,
+    "tension_max_abs_diff": 0.016988,
+    "tension_mean_abs_diff": 0.009109,
+    "tempo_max_abs_diff": 0.038101,
+    "tempo_mean_abs_diff": 0.014677,
+    "shot_argmax_agreement": 1.0,
+    "mood_argmax_agreement": 0.875
+  },
+  "cpu_single_beat_latency_fp32": {
+    "p50_ms": 2.84,
+    "p95_ms": 3.44,
+    "mean_ms": 2.91
+  },
+  "cpu_single_beat_latency_int8": {
+    "p50_ms": 1.37,
+    "p95_ms": 1.58,
+    "mean_ms": 1.39
+  },
+  "embeddings": {
+    "dtype": "float16_le",
+    "shape": [
+      42,
+      512
+    ],
+    "module_ids": [
+      "MOD_GEAR_LOCK_SNAP",
+      "MOD_IMPACT_RECOIL",
+      "MOD_ALARM_SHUTTER",
+      "MOD_CORE_OVERLOAD",
+      "MOD_FRACTURE_GLITCH",
+      "MOD_DROP_HARD_CUT",
+      "MOD_RAIN_SLOW_PUSH",
+      "MOD_EMPTY_PLATFORM",
+      "MOD_ARCHIVE_HOLD",
+      "MOD_QUIET_DRIFT",
+      "MOD_SNOW_WIDE",
+      "MOD_NIGHT_WATCH",
+      "MOD_DISCOVERY_IRIS",
+      "MOD_REVEAL_SCALE",
+      "MOD_KEYWORD_FOCUS",
+      "MOD_SIGNAL_TRACE",
+      "MOD_DATA_UNFOLD",
+      "MOD_MEMORY_DISSOLVE",
+      "MOD_GEAR_DEMONSTRATION",
+      "MOD_DIAGRAM_PAN",
+      "MOD_CALIBRATION_SCAN",
+      "MOD_LAYER_EXPLAIN",
+      "MOD_PROCESS_STEP",
+      "MOD_COMPARE_SPLIT",
+      "MOD_TRANSIT_TRACK",
+      "MOD_CHASE_STEP",
+      "MOD_ROUTINE_PULSE",
+      "MOD_TURN_REVERSE",
+      "MOD_CROWD_DRIFT",
+      "MOD_SEQUENCE_BUILD",
+      "MOD_NEEDLE_CREEP",
+      "MOD_PRESSURE_HOLD",
+      "MOD_LOCK_STARE",
+      "MOD_SILENT_COUNTDOWN",
+      "MOD_VALVE_TREMOR",
+      "MOD_SHADOW_APPROACH",
+      "MOD_BRISK_RELAY",
+      "MOD_PLAYFUL_TICK",
+      "MOD_QUICK_SORT",
+      "MOD_LIGHT_SHUTTLE",
+      "MOD_CHIME_CASCADE",
+      "MOD_BREEZE_SWEEP"
+    ],
+    "sha256": "c2f0f321265e1e483c2f1e96492b7b5ebd00b3d8b5b502272993796ff34ad684",
+    "size_bytes": 43008
+  }
+}
