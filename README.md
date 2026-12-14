@@ -1,10 +1,19 @@
 # 赛博极繁差分机 · Cyber Difference Engine
 
-无端侧大模型的「自动导演」动画生成机的**数据与资产层**：把中文文本切成节拍、估计 4 维导演参数、由确定性引擎选择镜头模组，最后交给 Android 端渲染成片。
+把中文关键词或短句编排成 2D 动画分镜与可回放的 `cde.scene/1` 时间线。通用模式可在 CPU 上纯规则运行；原有 v0.8 的镜头导演可继续使用仓库内已有的 BGE INT8 ONNX 模型。本轮未增加或重新训练模型。
 
-本仓库当前阶段：**规则模式（rules_only）**，不含训练好的神经网络权重；语料与引擎用于阶段一的纯规则闭环与阶段二微调的前置数据。
+## 启动通用 2D 工作台
 
----
+终端一（仓库根目录）：`python -S server/api.py --offline`
+终端二：`cd web && npm ci && npm run dev`
+打开 `http://127.0.0.1:5173/#scene`。可编译分镜、逐帧定位、导入 JSON 离线回放，以及导出 JSON、Markdown 与逐帧 PNG。主要入口：`POST /api/compose`、`POST /api/validate` 和 `GET /api/controls`。旧 `/api/direct` 需要以原有 ONNX 模式启动。
+
+- [通用导演设计](docs/general-2d-director-design.md)
+- [单动作起始时间和时长的用法](docs/time-anchor.md)
+- [验收和局限](docs/director-integration.md)
+- [训练方案（暂不训练）](docs/intent-training-plan.md) 与 [语料改写试点工具](tools/intent_corpus/README.md)
+
+以下目录及状态表保留为项目早期数据工作的历史记录，不代表当前运行时状态。
 
 ## 目录
 

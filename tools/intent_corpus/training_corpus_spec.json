@@ -1,0 +1,963 @@
+{
+  "schema": "cde.intent.pilot/1",
+  "source_commit": "11dbd819603e58c3472192eccb221dd442229853",
+  "purpose": "仅扩写虚构中文导演指令。目标是意图召回及槽位映射，不训练脚本生成、渲染参数、张力速度或执行结果。",
+  "profile": {
+    "theme_id": "THEME_BRASS_ARCHIVE",
+    "fps": 30,
+    "seed": 17,
+    "locks": {},
+    "asset_ids": "omit: use reviewed local manifest"
+  },
+  "pilot": {
+    "max_seeds": 20,
+    "variants_per_seed": 2,
+    "styles": [
+      "plain",
+      "colloquial"
+    ],
+    "batch_size": 5,
+    "max_logical_batches": 4,
+    "max_generated_rows": 40,
+    "allow_subset": true,
+    "notes": "仅供小样上限，不是费用授权。遵循用户及主任务更小预算；不足时按完整 family_id 取子集，不自动补齐或无限重试。"
+  },
+  "action_ids": [
+    "motion.move",
+    "motion.return",
+    "appearance.in",
+    "appearance.out",
+    "motion.grow",
+    "motion.shrink",
+    "motion.rotate",
+    "time.hold",
+    "data.chart",
+    "data.flow",
+    "data.count"
+  ],
+  "target_semantics": {
+    "subjects": "IR 身份 → 控件类别；chart/flow 是逻辑实体，后端展开为多节点。",
+    "events": "group 从0开始；同组同起点，下一组在上一组最长动作完成后开始；null subject 是画面保持。duration_ms 为整数；slots 为显式语义，null 必须留空，不准补全。",
+    "forbid": "明确禁止的动作；不得写到正例事件中。",
+    "quoted": "按原顺序逐字保留，括号内不触发动作或否定。",
+    "expected_status": "用于后端验收与分桶，不作模型训练类别；按实际清单重新求值。",
+    "compiler_reference": "仅规范原句在本提交下的回归指纹，非人类金标。Python json.dumps(scene,sort_keys=True,ensure_ascii=False,separators=(\",\",\":\")).encode(\"utf-8\") 的 SHA-256；新措辞切勿仅以全哈希筛选。"
+  },
+  "api_contract": {
+    "send_only": [
+      "seed_id",
+      "canonical_text"
+    ],
+    "prompt_zh": "将每个虚构动画指令各改写成两句自然中文，分别为 plain（直接、清楚）、colloquial（口语但精确）。只换措辞，不增减动作、形状、对象、颜色、方向、先后、并行、禁令、起止值、倍数和时长。保留原有阿拉伯数字、单位含义和「」内原文及次序。缺方向或去程要继续缺失，矛盾继续矛盾，禁止帮忙纠错、引入其他素材、脚本或注释。不得把禁止动作改成执行，不得把标题内容当动作。每句最多160字符且与原句不同。只返回JSON对象 {\"items\":[{\"seed_id\":\"原ID\",\"style\":\"plain\",\"text\":\"改写句\"},{\"seed_id\":\"原ID\",\"style\":\"colloquial\",\"text\":\"改写句\"}]}，字段不得增删。",
+    "response_schema": {
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "seed_id",
+              "style",
+              "text"
+            ],
+            "properties": {
+              "seed_id": {
+                "type": "string",
+                "pattern": "^[a-z]+_[0-9]+$"
+              },
+              "style": {
+                "enum": [
+                  "plain",
+                  "colloquial"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "local_join": {
+    "unique_on": [
+      "seed_id",
+      "style"
+    ],
+    "required_row_fields": [
+      "seed_id",
+      "family_id",
+      "split",
+      "style",
+      "text",
+      "target",
+      "provenance",
+      "review"
+    ],
+    "provenance": [
+      "provider",
+      "model",
+      "generated_at_utc",
+      "prompt_sha256",
+      "batch_id"
+    ],
+    "review": [
+      "bucket",
+      "status",
+      "issues",
+      "observed_status"
+    ],
+    "buckets": [
+      "ok",
+      "preview_only",
+      "needs_input",
+      "blocked"
+    ],
+    "review_status": [
+      "candidate",
+      "verified_silver",
+      "quarantine",
+      "human_verified"
+    ],
+    "rules": [
+      "输出 ID 须来自当批；拒绝未知字段、重复、缺项、过长及非纯文本；不将失败条目重新标成正例。",
+      "按 seed_id 本地连接不可改写的 target、family_id、split。禁止回传模型生成的标签或执行外来代码；键和原始请求头不得写入交付文件。",
+      "先校验引号、数值、单位、方向、极性、对象、时间顺序；再用本地 CyberDirectorService(offline=True).compose(text) 验证。判断计划的主体、属性、起终值、时序等语义而非只看状态，镜头提示不作为硬金标。",
+      "同义但不被当前规则识别的改写只进入 quarantine，人工核实后可保留为召回困难样本，不能直接当负例。未人工验证不叫金标。",
+      "训练按 family_id 分组，每个语义核合计等权。所有本批只供训练试点，不作为盲测；按目标状态分桶保存，去除大小写、全半角、空白、标点等近重复，绝不删否定/数字。"
+    ]
+  },
+  "seeds": [
+    {
+      "seed_id": "path_0",
+      "family_id": "path",
+      "contrast_axis": "direction",
+      "canonical_text": "绿色方块向左移动1.5秒，停0.5秒，再原路返回1秒。",
+      "split": "pilot_train_only",
+      "target": {
+        "expected_status": "ok",
+        "reason": null,
+        "subjects": {
+          "box1": "box"
+        },
+        "events": [
+          {
+            "subject": "box1",
+            "action": "motion.move",
+            "group": 0,
+            "duration_ms": 1500,
+            "slots": {
+              "direction": "left",
+              "color": "绿"
+            }
+          },
+          {
+            "subject": null,
+            "action": "time.hold",
+            "group": 1,
+            "duration_ms": 500,
+            "slots": {}
+          },
+          {
+            "subject": "box1",
+            "action": "motion.return",
+            "group": 2,
+            "duration_ms": 1000,
+            "slots": {
+              "path_group": 0
+            }
+          }
+        ],
+        "forbid": [],
+        "quoted": []
+      },
+      "compiler_reference": {
+        "frames": 90,
+        "nodes": [
+          "box1"
+        ],
+        "scene_sha256": "707a3a3ccd1f8ba421e2415963e61fa41df64fc7c638b74bf0c5040dfcd8770b"
+      }
+    },
+    {
+      "seed_id": "path_1",
+      "family_id": "path",
+      "contrast_axis": "direction",
+      "canonical_text": "绿色方块向右移动1.5秒，停0.5秒，再原路返回1秒。",
+      "split": "pilot_train_only",
+      "target": {
+        "expected_status": "ok",
+        "reason": null,
+        "subjects": {
+          "box1": "box"
+        },
+        "events": [
+          {
+            "subject": "box1",
+            "action": "motion.move",
+            "group": 0,
+            "duration_ms": 1500,
+            "slots": {
+              "direction": "right",
+              "color": "绿"
+            }
+          },
+          {
+            "subject": null,
+            "action": "time.hold",
+            "group": 1,
+            "duration_ms": 500,
+            "slots": {}
+          },
+          {
+            "subject": "box1",
+            "action": "motion.return",
+            "group": 2,
+            "duration_ms": 1000,
+            "slots": {
+              "path_group": 0
+            }
+          }
+        ],
+        "forbid": [],
+        "quoted": []
+      },
+      "compiler_reference": {
+        "frames": 90,
+        "nodes": [
+          "box1"
+        ],
+        "scene_sha256": "2baa729d36dbdde2c8279d1f851f1e71b2cccc2a38823d0a5bbd87761f7a06fc"
+      }
+    },
+    {
+      "seed_id": "sync_0",
+      "family_id": "sync",
+      "contrast_axis": "parallel_vs_serial",
+      "canonical_text": "紫色圆点向上移动2秒，同时放大到1.5倍2秒。",
+      "split": "pilot_train_only",
+      "target": {
+        "expected_status": "ok",
+        "reason": null,
+        "subjects": {
+          "dot1": "dot"
+        },
+        "events": [
+          {
+            "subject": "dot1",
+            "action": "motion.move",
+            "group": 0,
+            "duration_ms": 2000,
+            "slots": {
+              "direction": "up",
+              "color": "紫"
+            }
+          },
+          {
+            "subject": "dot1",
+            "action": "motion.grow",
+            "group": 0,
+            "duration_ms": 2000,
+            "slots": {
+              "scale_to": 1.5
+            }
+          }
+        ],
+        "forbid": [],
+        "quoted": []
+      },
+      "compiler_reference": {
+        "frames": 60,
+        "nodes": [
+          "dot1"
+        ],
+        "scene_sha256": "f0f99aba1031415edf90e5376cfb522ad363af9348a878be30b60418e6cba311"
+      }
+    },
+    {
+      "seed_id": "sync_1",
+      "family_id": "sync",
+      "contrast_axis": "parallel_vs_serial",
+      "canonical_text": "紫色圆点向上移动2秒，再放大到1.5倍2秒。",
+      "split": "pilot_train_only",
+      "target": {
+        "expected_status": "ok",
+        "reason": null,
+        "subjects": {
+          "dot1": "dot"
+        },
+        "events": [
+          {
+            "subject": "dot1",
+            "action": "motion.move",
+            "group": 0,
+            "duration_ms": 2000,
+            "slots": {
+              "direction": "up",
+              "color": "紫"
+            }
+          },
+          {
+            "subject": "dot1",
+            "action": "motion.grow",
+            "group": 1,
+            "duration_ms": 2000,
+            "slots": {
+              "scale_to": 1.5
+            }
+          }
+        ],
+        "forbid": [],
+        "quoted": []
+      },
+      "compiler_reference": {
+        "frames": 120,
+        "nodes": [
+          "dot1"
+        ],
+        "scene_sha256": "6443cdc85feb9711522bef514fc5786f01201eee6420138ca59ddc5c9c52c3f8"
+      }
+    },
+    {
+      "seed_id": "panel_0",
+      "family_id": "panel",
+      "contrast_axis": "entry_side",
+      "canonical_text": "卡片从右侧滑入1秒，同时字幕「已归档」淡入0.5秒。",
+      "split": "pilot_train_only",
+      "target": {
+        "expected_status": "ok",
+        "reason": null,
+        "subjects": {
+          "card1": "card",
+          "caption1": "caption"
+        },
+        "events": [
+          {
+            "subject": "card1",
+            "action": "motion.move",
+            "group": 0,
+            "duration_ms": 1000,
+            "slots": {
+              "entry_from": "right"
+            }
+          },
+          {
+            "subject": "caption1",
+            "action": "appearance.in",
+            "group": 0,
+            "duration_ms": 500,
+            "slots": {
+              "text": "已归档"
+            }
+          }
+        ],
+        "forbid": [],
+        "quoted": [
+          "已归档"
+        ]
+      },
+      "compiler_reference": {
+        "frames": 30,
+        "nodes": [
+          "card1",
+          "caption1"
+        ],
+        "scene_sha256": "8d5f0b7176a8bacef3fe55228901e0741edd84a5d537b3d7cb5be5839373fff0"
+      }
+    },
+    {
+      "seed_id": "panel_1",
+      "family_id": "panel",
+      "contrast_axis": "entry_side",
+      "canonical_text": "卡片从左侧滑入1秒，同时字幕「已归档」淡入0.5秒。",
+      "split": "pilot_train_only",
+      "target": {
+        "expected_status": "ok",
+        "reason": null,
+        "subjects": {
+          "card1": "card",
+          "caption1": "caption"
+        },
+        "events": [
+          {
+            "subject": "card1",
+            "action": "motion.move",
+            "group": 0,
+            "duration_ms": 1000,
+            "slots": {
+              "entry_from": "left"
+            }
+          },
+          {
+            "subject": "caption1",
+            "action": "appearance.in",
+            "group": 0,
+            "duration_ms": 500,
+            "slots": {
+              "text": "已归档"
+            }
+          }
+        ],
+        "forbid": [],
+        "quoted": [
+          "已归档"
+        ]
+      },
+      "compiler_reference": {
+        "frames": 30,
+        "nodes": [
+          "card1",
+          "caption1"
+        ],
+        "scene_sha256": "715de3998f7fe07150dd847424396e8ae6e03472f744601f0425c30a245f1229"
+      }
+    },
+    {
+      "seed_id": "quote_0",
+      "family_id": "quote",
+      "contrast_axis": "literal_only",
+      "canonical_text": "标题「旋转」淡入1秒。",
+      "split": "pilot_train_only",
+      "target": {
+        "expected_status": "ok",
+        "reason": null,
+        "subjects": {
+          "title1": "title"
+        },
+        "events": [
+          {
+            "subject": "title1",
+            "action": "appearance.in",
+            "group": 0,
+            "duration_ms": 1000,
+            "slots": {
+              "text": "旋转"
+            }
+          }
+        ],
+        "forbid": [],
+        "quoted": [
+          "旋转"
+        ]
+      },
+      "compiler_reference": {
+        "frames": 30,
+        "nodes": [
+          "title1"
+        ],
+        "scene_sha256": "9e1a0db98a3fe7cf7e57b58a2e9e03e32c8a0588267720961966dbe4069c64b6"
+      }
+    },
+    {
+      "seed_id": "quote_1",
+      "family_id": "quote",
+      "contrast_axis": "literal_only",
+      "canonical_text": "标题「不要旋转」淡入1秒。",
+      "split": "pilot_train_only",
+      "target": {
+        "expected_status": "ok",
+        "reason": null,
+        "subjects": {
+          "title1": "title"
+        },
+        "events": [
+          {
+            "subject": "title1",
+            "action": "appearance.in",
+            "group": 0,
+            "duration_ms": 1000,
+            "slots": {
+              "text": "不要旋转"
+            }
+          }
+        ],
+        "forbid": [],
+        "quoted": [
+          "不要旋转"
+        ]
+      },
+      "compiler_reference": {
+        "frames": 30,
+        "nodes": [
+          "title1"
+        ],
+        "scene_sha256": "f39d613ec96fcca094bd808106235d732c73e2bd846f92ab5cbcddec72b88c61"
+      }
+    },
+    {
+      "seed_id": "polarity_0",
+      "family_id": "polarity",
+      "contrast_axis": "positive_vs_prohibition",
+      "canonical_text": "红色圆点向右移动1秒，同时旋转90度1秒。",
+      "split": "pilot_train_only",
+      "target": {
+        "expected_status": "ok",
+        "reason": null,
+        "subjects": {
+          "dot1": "dot"
+        },
+        "events": [
+          {
+            "subject": "dot1",
+            "action": "motion.move",
+            "group": 0,
+            "duration_ms": 1000,
+            "slots": {
+              "direction": "right",
+              "color": "红"
+            }
+          },
+          {
+            "subject": "dot1",
+            "action": "motion.rotate",
+            "group": 0,
+            "duration_ms": 1000,
+            "slots": {
+              "degrees": 90
+            }
+          }
+        ],
+        "forbid": [],
+        "quoted": []
+      },
+      "compiler_reference": {
+        "frames": 30,
+        "nodes": [
+          "dot1"
+        ],
+        "scene_sha256": "b25e0be49bd10fd6cf17313e3b164c73da81ccb76bfc9379914caae889c11680"
+      }
+    },
+    {
+      "seed_id": "polarity_1",
+      "family_id": "polarity",
+      "contrast_axis": "positive_vs_prohibition",
+      "canonical_text": "红色圆点向右移动1秒，不要旋转。",
+      "split": "pilot_train_only",
+      "target": {
+        "expected_status": "ok",
+        "reason": null,
+        "subjects": {
+          "dot1": "dot"
+        },
+        "events": [
+          {
+            "subject": "dot1",
+            "action": "motion.move",
+            "group": 0,
+            "duration_ms": 1000,
+            "slots": {
+              "direction": "right",
+              "color": "红"
+            }
+          }
+        ],
+        "forbid": [
+          "motion.rotate"
+        ],
+        "quoted": []
+      },
+      "compiler_reference": {
+        "frames": 30,
+        "nodes": [
+          "dot1"
+        ],
+        "scene_sha256": "92a1b730ae61c9998a55b25344f712b7538f95d5176f73a3d4efb040400da5a6"
+      }
+    },
+    {
+      "seed_id": "asset_0",
+      "family_id": "asset",
+      "contrast_axis": "asset_availability",
+      "canonical_text": "齿轮贴图向左移动2秒。",
+      "split": "pilot_train_only",
+      "target": {
+        "expected_status": "ok",
+        "reason": null,
+        "subjects": {
+          "sprite1": "sprite"
+        },
+        "events": [
+          {
+            "subject": "sprite1",
+            "action": "motion.move",
+            "group": 0,
+            "duration_ms": 2000,
+            "slots": {
+              "direction": "left",
+              "asset_name": "齿轮"
+            }
+          }
+        ],
+        "forbid": [],
+        "quoted": []
+      },
+      "compiler_reference": {
+        "frames": 60,
+        "nodes": [
+          "sprite1"
+        ],
+        "scene_sha256": "6ce6742911f9e57193fad3373733e5658799475fb7caafcd1a4a0632507650ef"
+      }
+    },
+    {
+      "seed_id": "asset_1",
+      "family_id": "asset",
+      "contrast_axis": "asset_availability",
+      "canonical_text": "列车贴图向左移动2秒。",
+      "split": "pilot_train_only",
+      "target": {
+        "expected_status": "preview_only",
+        "reason": "MISSING_ASSET",
+        "subjects": {
+          "sprite1": "sprite"
+        },
+        "events": [
+          {
+            "subject": "sprite1",
+            "action": "motion.move",
+            "group": 0,
+            "duration_ms": 2000,
+            "slots": {
+              "direction": "left",
+              "asset_name": "列车"
+            }
+          }
+        ],
+        "forbid": [],
+        "quoted": []
+      },
+      "compiler_reference": {
+        "frames": 60,
+        "nodes": [
+          "sprite1"
+        ],
+        "scene_sha256": "4bffcec906dc511fd7c8a024540ea18e54f02a49b00107a2845192f679b2e924"
+      }
+    },
+    {
+      "seed_id": "conflict_0",
+      "family_id": "conflict",
+      "contrast_axis": "parallel_vs_serial",
+      "canonical_text": "圆点向右移动1秒，再向左移动1秒。",
+      "split": "pilot_train_only",
+      "target": {
+        "expected_status": "ok",
+        "reason": null,
+        "subjects": {
+          "dot1": "dot"
+        },
+        "events": [
+          {
+            "subject": "dot1",
+            "action": "motion.move",
+            "group": 0,
+            "duration_ms": 1000,
+            "slots": {
+              "direction": "right"
+            }
+          },
+          {
+            "subject": "dot1",
+            "action": "motion.move",
+            "group": 1,
+            "duration_ms": 1000,
+            "slots": {
+              "direction": "left"
+            }
+          }
+        ],
+        "forbid": [],
+        "quoted": []
+      },
+      "compiler_reference": {
+        "frames": 60,
+        "nodes": [
+          "dot1"
+        ],
+        "scene_sha256": "ab1d78fdeba695f1d11c74e6d1ff44094a921ee76ad19cbd08e4bc7ec2e80276"
+      }
+    },
+    {
+      "seed_id": "conflict_1",
+      "family_id": "conflict",
+      "contrast_axis": "parallel_vs_serial",
+      "canonical_text": "圆点向右移动1秒，同时向左移动1秒。",
+      "split": "pilot_train_only",
+      "target": {
+        "expected_status": "blocked",
+        "reason": "TRACK_CONFLICT",
+        "subjects": {
+          "dot1": "dot"
+        },
+        "events": [
+          {
+            "subject": "dot1",
+            "action": "motion.move",
+            "group": 0,
+            "duration_ms": 1000,
+            "slots": {
+              "direction": "right"
+            }
+          },
+          {
+            "subject": "dot1",
+            "action": "motion.move",
+            "group": 0,
+            "duration_ms": 1000,
+            "slots": {
+              "direction": "left"
+            }
+          }
+        ],
+        "forbid": [],
+        "quoted": []
+      },
+      "compiler_reference": null
+    },
+    {
+      "seed_id": "orphan_0",
+      "family_id": "orphan",
+      "contrast_axis": "missing_path",
+      "canonical_text": "圆点原路返回1秒。",
+      "split": "pilot_train_only",
+      "target": {
+        "expected_status": "needs_input",
+        "reason": "PATH_REQUIRED",
+        "subjects": {
+          "dot1": "dot"
+        },
+        "events": [
+          {
+            "subject": "dot1",
+            "action": "motion.return",
+            "group": 0,
+            "duration_ms": 1000,
+            "slots": {
+              "path_group": null
+            }
+          }
+        ],
+        "forbid": [],
+        "quoted": []
+      },
+      "compiler_reference": null
+    },
+    {
+      "seed_id": "ambiguous_0",
+      "family_id": "ambiguous",
+      "contrast_axis": "missing_direction",
+      "canonical_text": "圆点移动1秒。",
+      "split": "pilot_train_only",
+      "target": {
+        "expected_status": "needs_input",
+        "reason": "DIRECTION",
+        "subjects": {
+          "dot1": "dot"
+        },
+        "events": [
+          {
+            "subject": "dot1",
+            "action": "motion.move",
+            "group": 0,
+            "duration_ms": 1000,
+            "slots": {
+              "direction": null
+            }
+          }
+        ],
+        "forbid": [],
+        "quoted": []
+      },
+      "compiler_reference": null
+    },
+    {
+      "seed_id": "counter_0",
+      "family_id": "counter",
+      "contrast_axis": "numeric",
+      "canonical_text": "数字从5增长到65%，持续1.5秒。",
+      "split": "pilot_train_only",
+      "target": {
+        "expected_status": "ok",
+        "reason": null,
+        "subjects": {
+          "counter1": "counter"
+        },
+        "events": [
+          {
+            "subject": "counter1",
+            "action": "data.count",
+            "group": 0,
+            "duration_ms": 1500,
+            "slots": {
+              "from": 5,
+              "to": 65,
+              "unit": "%"
+            }
+          }
+        ],
+        "forbid": [],
+        "quoted": []
+      },
+      "compiler_reference": {
+        "frames": 45,
+        "nodes": [
+          "counter1"
+        ],
+        "scene_sha256": "d822739994f5d39c81d396740c254836d4cd771e65a5b9f44ba10b63251777bb"
+      }
+    },
+    {
+      "seed_id": "flow_0",
+      "family_id": "flow",
+      "contrast_axis": "ordered_labels",
+      "canonical_text": "流程「拾光」→「冲洗」→「装订」依次出现共3秒。",
+      "split": "pilot_train_only",
+      "target": {
+        "expected_status": "ok",
+        "reason": null,
+        "subjects": {
+          "flow1": "flow"
+        },
+        "events": [
+          {
+            "subject": "flow1",
+            "action": "data.flow",
+            "group": 0,
+            "duration_ms": 3000,
+            "slots": {
+              "labels": [
+                "拾光",
+                "冲洗",
+                "装订"
+              ],
+              "stagger": true
+            }
+          }
+        ],
+        "forbid": [],
+        "quoted": [
+          "拾光",
+          "冲洗",
+          "装订"
+        ]
+      },
+      "compiler_reference": {
+        "frames": 90,
+        "nodes": [
+          "step1",
+          "step2",
+          "arrow1",
+          "step3",
+          "arrow2"
+        ],
+        "scene_sha256": "4e218da59a73314ff20df0f42f2fa0d2314a92f9af5b4e55d18d7a037389819c"
+      }
+    },
+    {
+      "seed_id": "chart_0",
+      "family_id": "chart",
+      "contrast_axis": "ordered_values",
+      "canonical_text": "柱状图 14、32、21 依次升起共3秒。",
+      "split": "pilot_train_only",
+      "target": {
+        "expected_status": "ok",
+        "reason": null,
+        "subjects": {
+          "chart1": "chart"
+        },
+        "events": [
+          {
+            "subject": "chart1",
+            "action": "data.chart",
+            "group": 0,
+            "duration_ms": 3000,
+            "slots": {
+              "values": [
+                14,
+                32,
+                21
+              ],
+              "stagger": true
+            }
+          }
+        ],
+        "forbid": [],
+        "quoted": []
+      },
+      "compiler_reference": {
+        "frames": 90,
+        "nodes": [
+          "bar1",
+          "value1",
+          "bar2",
+          "value2",
+          "bar3",
+          "value3"
+        ],
+        "scene_sha256": "85f2923052763bceb58ba2245aae08d5c8b848226569d6b4412437e210d59e80"
+      }
+    },
+    {
+      "seed_id": "title_0",
+      "family_id": "title",
+      "contrast_axis": "held_opacity",
+      "canonical_text": "标题「雨落齿轮」淡入0.6秒，停留1秒，再淡出0.4秒。",
+      "split": "pilot_train_only",
+      "target": {
+        "expected_status": "ok",
+        "reason": null,
+        "subjects": {
+          "title1": "title"
+        },
+        "events": [
+          {
+            "subject": "title1",
+            "action": "appearance.in",
+            "group": 0,
+            "duration_ms": 600,
+            "slots": {
+              "text": "雨落齿轮"
+            }
+          },
+          {
+            "subject": null,
+            "action": "time.hold",
+            "group": 1,
+            "duration_ms": 1000,
+            "slots": {}
+          },
+          {
+            "subject": "title1",
+            "action": "appearance.out",
+            "group": 2,
+            "duration_ms": 400,
+            "slots": {}
+          }
+        ],
+        "forbid": [],
+        "quoted": [
+          "雨落齿轮"
+        ]
+      },
+      "compiler_reference": {
+        "frames": 60,
+        "nodes": [
+          "title1"
+        ],
+        "scene_sha256": "c0cdd574b570a2535ff9019c5770813c00a3908f541e2fe58b0f9e0fd8f9c152"
+      }
+    }
+  ]
+}
