@@ -81,6 +81,7 @@ def options(service, body, validating=False):
         "appearance.in": "fade_in",
         "appearance.out": "fade_out",
         "data.count": "value",
+        "count": "value",
     }.items():
         if action in bans:
             bans.add(ban)

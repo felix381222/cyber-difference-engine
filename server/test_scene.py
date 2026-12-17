@@ -358,3 +358,152 @@ class SceneTest(unittest.TestCase):
             req("validate", {"scene": scene, "locks": {"forbid": ["motion.move"]}})["status"], "blocked"
         )
         self.assertEqual(req("compose", {"text": "圆点", "fps": False})["status"], "blocked")
+
+    def test_p0_native_polarity_and_alias_bans(self):
+        blocked_cases = [
+            "红色方块不要显现，然后红色方块用1秒显现。",
+            "红色方块不要消失，然后红色方块用1秒消失。",
+            "蓝色圆点不要左移，然后蓝色圆点用1秒向左移。",
+            "卡片不要滑入，然后卡片用1秒从左侧滑入。",
+            "黄色方块不要变大，然后黄色方块用1秒变大到2倍。",
+            "黄色方块不要变小，然后黄色方块用1秒变小到0.5倍。",
+            "不要计数，数字从0增长到100用1秒。",
+            "红色方块向右移动1秒，不要回到原位，再回到原位用1秒。",
+            "蓝色圆点不用旋转，蓝色圆点用1秒旋转90度。",
+            "红色方块不要淡入，然后红色方块用1秒浮现。",
+            "不要缩放，红色方块用1秒缩小到0.5倍。",
+        ]
+        for text in blocked_cases:
+            with self.subTest(text=text):
+                res = self.service.compose(text)
+                self.assertEqual(res["status"], "blocked", res["diagnostics"])
+                self.assertIn("LOCK_CONFLICT", {d["code"] for d in res["diagnostics"]})
+
+        # Directional scale ban: forbidding grow still allows shrink.
+        shrink = self.make("不要放大，红色方块用1秒缩小到0.5倍。")
+        self.assertEqual([(c["property"], c["from"], c["to"]) for c in shrink["clips"]], [("scale", 1, 0.5)])
+
+        # Unrecognized prohibition must fail closed, never silently return ok.
+        unknown_neg = self.service.compose("不要爆炸，红色方块用1秒向右移动。")
+        self.assertEqual(unknown_neg["status"], "needs_input")
+        self.assertEqual(unknown_neg["diagnostics"][-1]["code"], "UNSUPPORTED")
+
+        # P2 polarity12 regression: none may execute as ok.
+        polarity12 = [
+            "绿色方块不要顺时针转，然后绿色方块用1秒顺时针转90度。",
+            "紫色圆点用0.5秒逆时针转45度。禁止逆时针转。",
+            "不许缩到0.5倍。蓝色卡片用1秒缩到0.5倍。",
+            "蓝色卡片用1秒放到1.5倍，但不要放到1.5倍。",
+            "红色圆点禁止缩小，再让红色圆点用0.5秒缩为0.6倍。",
+            "蓝色方块不要转动，蓝色方块用1秒顺时针转过90度。",
+            "卡片不要放大。卡片用1秒放到1.2倍。",
+            "不要缩放。粉色圆点用1秒缩到0.5倍。",
+            "不要向右移动。红色方块用1秒向右移动，同时用1秒顺时针转90度。",
+            "黄色卡片禁止旋转，黄色卡片用1秒逆时针转120度。",
+            "不要逆时针转。标题「欢迎」用1秒逆时针转90度。",
+            "红色方块用1秒缩至原来的0.6倍。别缩至原来的0.6倍。",
+        ]
+        for text in polarity12:
+            with self.subTest(polarity=text):
+                res = self.service.compose(text)
+                self.assertIn(res["status"], ("blocked", "needs_input"))
+                self.assertIsNone(res["scene"])
+
+    def test_p0_subject_scoped_bans(self):
+        # Prohibiting blue box rotation does not block red box rotation, nor spawn an extra blue box.
+        scene = self.make("蓝色方块不要旋转，红色方块用1秒旋转90度。")
+        self.assertEqual(len(scene["nodes"]), 1)
+        self.assertEqual(scene["nodes"][0]["fill"], "#FF554C")
+        self.assertEqual(
+            [(c["property"], c["from"], c["to"]) for c in scene["clips"]],
+            [("rotation", 0, 90.0)],
+        )
+
+        # Same subject is blocked.
+        hit = self.service.compose("蓝色方块不要旋转，蓝色方块用1秒旋转90度。")
+        self.assertEqual(hit["status"], "blocked")
+        self.assertIn("LOCK_CONFLICT", {d["code"] for d in hit["diagnostics"]})
+
+        # Deferred subject from prohibition clause carries to a subjectless follow-up.
+        moved = self.make("蓝色方块不要旋转，然后向右移动1秒。")
+        self.assertEqual(len(moved["nodes"]), 1)
+        self.assertEqual(moved["nodes"][0]["fill"], "#398BFF")
+        self.assertEqual(moved["clips"][0]["property"], "x")
+
+        hit_follow = self.service.compose("蓝色方块不要旋转，然后旋转90度1秒。")
+        self.assertEqual(hit_follow["status"], "blocked")
+        self.assertIn("LOCK_CONFLICT", {d["code"] for d in hit_follow["diagnostics"]})
+
+        # Title-scoped prohibition distinguishes labels.
+        other_title = self.make("标题「A」不要旋转，标题「B」用1秒旋转90度。")
+        self.assertEqual([n["text"] for n in other_title["nodes"]], ["B"])
+        self.assertEqual(other_title["clips"][0]["to"], 90.0)
+        same_title = self.service.compose("标题「A」不要旋转，标题「A」用1秒旋转90度。")
+        self.assertEqual(same_title["status"], "blocked")
+
+        # Sprite-scoped prohibition still enforces even when asset is missing (placeholder mode).
+        missing_sprite = self.service.compose("齿轮贴图不要旋转，齿轮贴图用1秒旋转90度。", asset_ids=[])
+        self.assertEqual(missing_sprite["status"], "blocked")
+        self.assertIn("LOCK_CONFLICT", {d["code"] for d in missing_sprite["diagnostics"]})
+
+    def test_p0_scale_angle_and_counter_semantics(self):
+        # Percentage without explicit target ("到/至/为/成") must clarify.
+        pct = self.service.compose("红色方块用1秒缩小60%。")
+        self.assertEqual(pct["status"], "needs_input")
+        self.assertEqual(pct["diagnostics"][-1]["code"], "SCALE_AMBIGUOUS")
+
+        explicit_pct = self.make("红色方块用1秒缩小到60%。")
+        self.assertEqual([(c["property"], c["from"], c["to"]) for c in explicit_pct["clips"]], [("scale", 1, 0.6)])
+
+        # From-to scale sets initial scale and target scale accurately.
+        from_to = self.make("红色方块用1秒从0.5倍放大到2倍。")
+        self.assertEqual(from_to["nodes"][0]["scale"], 0.5)
+        self.assertEqual([(c["property"], c["from"], c["to"]) for c in from_to["clips"]], [("scale", 0.5, 2.0)])
+
+        # Contradictory scale direction must clarify, not silently invert.
+        for bad_scale in ("红色方块用1秒放大到0.5倍。", "红色方块用1秒缩小到2倍。"):
+            with self.subTest(text=bad_scale):
+                res = self.service.compose(bad_scale)
+                self.assertEqual(res["status"], "needs_input")
+                self.assertEqual(res["diagnostics"][-1]["code"], "SCALE_DIRECTION")
+
+        # Negative angles are respected; positive angles keep full digits; sign+direction conflict clarifies.
+        neg_rot = self.make("红色方块用1秒旋转-90度。")
+        self.assertEqual([(c["property"], c["from"], c["to"]) for c in neg_rot["clips"]], [("rotation", 0, -90.0)])
+        pos_rot = self.make("红色方块用1秒旋转90度。")
+        self.assertEqual([(c["property"], c["from"], c["to"]) for c in pos_rot["clips"]], [("rotation", 0, 90.0)])
+        conflict_rot = self.service.compose("红色方块用1秒顺时针旋转-90度。")
+        self.assertEqual(conflict_rot["status"], "needs_input")
+        self.assertEqual(conflict_rot["diagnostics"][-1]["code"], "ANGLE_CONFLICT")
+
+        # Counter clause does not silently drop co-occurring actions like fade-in.
+        counter_fade = self.make("数字从0到100淡入1秒。")
+        self.assertEqual(
+            {(c["property"], c["from"], c["to"]) for c in counter_fade["clips"]},
+            {("opacity", 0, 1), ("value", 0.0, 100.0)},
+        )
+
+    def test_p0_multi_subject_ambiguity(self):
+        ambiguous_cases = [
+            # P1 C204
+            "让黄色方块用0.5秒逆时针旋转270度，接着数字从46%增长到92%用时2秒，同时黄色方块用2秒缩小到0.6倍，最后向上移动持续1秒。",
+            # P1 C178
+            "标题「停止计数」用0.8秒淡入，同时用800毫秒缩小到0.6倍，再数字从81件增长到87件用1.5秒，然后用1500毫秒逆时针旋转45度。",
+            # Parallel + sequential focus drift
+            "红色方块淡入1秒，接着蓝色圆点右移1秒，同时红色方块放大1秒，然后旋转90度用1秒。",
+            # Multiple actors with movement paths before subjectless return
+            "红球向右移动1秒，同时蓝球向左移动1秒，再原路折返1秒。",
+        ]
+        for text in ambiguous_cases:
+            with self.subTest(text=text):
+                res = self.service.compose(text)
+                self.assertEqual(res["status"], "needs_input", res["diagnostics"])
+                self.assertEqual(res["diagnostics"][-1]["code"], "AMBIGUOUS")
+
+        # Aggregate chart/flow sub-nodes do not make a single addressable actor ambiguous.
+        after_flow = self.make(
+            "流程「测量」→「复核」→「入库」依次出现共1.5秒，接着黄色圆点向上移动1.5秒，再停1.2秒，然后缩小到0.8倍1.5秒。"
+        )
+        scale_clip = next(c for c in after_flow["clips"] if c["property"] == "scale")
+        self.assertEqual(scale_clip["node"], "dot1")
+        self.assertEqual(scale_clip["to"], 0.8)

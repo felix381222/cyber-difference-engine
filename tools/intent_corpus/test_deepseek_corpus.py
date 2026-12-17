@@ -40,7 +40,8 @@ class CorpusTests(unittest.TestCase):
     def cli(self, *args):
         return subprocess.run(
             [sys.executable, str(HERE / "deepseek_corpus.py"), *args],
-            env={}, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=10,
+            env={"PYTHONUTF8": "1"}, stdin=subprocess.DEVNULL, capture_output=True,
+            text=True, encoding="utf-8", timeout=10,
         )
 
     def live(self, *flags):

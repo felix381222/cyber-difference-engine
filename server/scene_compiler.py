@@ -67,6 +67,8 @@ class Compiler:
         )
         self.notes, self.span, self.history = [], None, []
         self.nodes, self.state, self.roles, self.paths = {}, {}, {}, {}
+        self.actors, self.sprite_hints = [], {}
+        self.subject_bans, self.pending_subject = [], None
         self.counts, self.end_by_track = Counter(), {}
         self.focus, self.clock, self.group_start = None, Fraction(0), Fraction(0)
         self.current = None
@@ -89,6 +91,8 @@ class Compiler:
         node_id = self.uid(role, True)
         node = dict(id=node_id, type=typ, x=x, y=y, z=len(self.nodes) + 1, fill=fill, opacity=1, **props)
         self.nodes[node_id], self.roles[node_id] = node, role
+        if role in reg.ENTITIES:
+            self.actors.append(node_id)
         self.state[node_id] = dict(scale=1, rotation=0, **node)
         self.scene["nodes"].append(node)
         return node_id
@@ -171,7 +175,47 @@ class Compiler:
         self.scene["clips"].append(clip)
         self.current["clip_ids"].append(clip["id"])
 
-    def approve(self, action, alias):
+    def _subject_spec(self, c):
+        text = c.text
+        obj = list(reg.OBJECT_RE.finditer(text))
+        role = reg.OBJECT_WORDS[obj[0].group()] if obj else None
+        ids = [r["id"] for r in reg.manifest() if r["id"] in text or r["name"] in text]
+        raw_ids = re.findall(r"prefab_[a-zA-Z0-9_-]+", text)
+        by_name = [
+            key for key, words in reg.ASSET_WORDS.items() if any(word in text for word in words.split())
+        ]
+        asset_ids = tuple(dict.fromkeys(ids or raw_ids or by_name))
+        if asset_ids or reg.ASSET_RE.search(text):
+            role = "sprite"
+        if role is None and c.labels:
+            role = "title"
+        if role not in ("dot", "box", "card", "title", "caption", "sprite"):
+            return None
+        return dict(
+            role=role,
+            color=px_color(text),
+            label=c.labels[0] if c.labels else None,
+            asset_ids=asset_ids,
+        )
+
+    def _subject_matches(self, spec, node_id):
+        node = self.nodes[node_id]
+        if self.roles[node_id] != spec["role"]:
+            return False
+        if spec["color"] and node.get("fill") != spec["color"]:
+            return False
+        if spec["label"] and node.get("text") != spec["label"]:
+            return False
+        if spec["asset_ids"] and (node.get("asset_id") or self.sprite_hints.get(node_id)) not in spec["asset_ids"]:
+            return False
+        return True
+
+    def approve(self, action, alias, node=None):
+        active_bans = set(self.bans)
+        if node is not None:
+            for spec, keys in self.subject_bans:
+                if self._subject_matches(spec, node):
+                    active_bans.update(keys)
         forbid = {
             "motion.move": "motion",
             "motion.return": "return",
@@ -180,8 +224,15 @@ class Compiler:
             "motion.rotate": "rotation",
             "motion.grow": "scale",
             "motion.shrink": "scale",
+            "data.count": "count",
         }.get(action)
-        if forbid in self.bans or action in self.bans or (forbid == "return" and "motion" in self.bans):
+        if (
+            forbid in active_bans
+            or action in active_bans
+            or (forbid == "return" and "motion" in active_bans)
+            or (forbid == "count" and "value" in active_bans)
+            or (forbid in ("fade_in", "fade_out") and "opacity" in active_bans)
+        ):
             raise Issue("LOCK_CONFLICT", f"动作「{alias}」与已锁定的限制冲突。")
 
     def resolve(self, c, actions):
@@ -197,17 +248,26 @@ class Compiler:
         if role is None and c.labels:
             role = "title"
         if not role:
-            if re.search("它|他|她|其", text) and len(self.nodes) != 1:
+            if not self.actors and self.pending_subject is not None:
+                pending, self.pending_subject = self.pending_subject, None
+                self.focus = self.resolve(pending, [])
+            if re.search("它|他|她|其", text) and len(self.actors) != 1:
                 need("AMBIGUOUS", "“它”可能指多个对象，请补充对象名或颜色。")
             if any(a == "motion.return" for a, _ in actions):
-                if self.focus in self.paths:
-                    return self.focus
-                if len(self.paths) == 1:
-                    return next(iter(self.paths))
+                path_actors = [n for n in self.actors if n in self.paths]
+                if len(path_actors) == 1:
+                    return path_actors[0]
+                if len(path_actors) > 1:
+                    need("AMBIGUOUS", "多个对象都有先前路径，请指明要折返的对象。")
                 need("PATH_REQUIRED", "折返需要唯一的先前路径，请指定对象和去程。")
-            if self.focus:
-                return self.focus
+            required_props = {p for a, _ in actions for p in reg.ACTIONS[a][1].split()}
+            eligible = [n for n in self.actors if required_props <= reg.WRITABLE[self.nodes[n]["type"]]]
+            if len(eligible) == 1:
+                return eligible[0]
+            if len(eligible) > 1:
+                need("AMBIGUOUS", "场景中存在多个可用主体，请指明该动作的对象。")
             need("SUBJECT_REQUIRED", "请指定主体，例如“蓝色圆点向右移动 2 秒”。")
+        self.pending_subject = None
         if len(c.labels) > 1:
             need("AMBIGUOUS", "请将多个标题或字幕分开描述。")
         label = c.labels[0] if c.labels else None
@@ -296,24 +356,62 @@ class Compiler:
         self.move(*args)
 
     def resize(self, node, c, word, a, b, action):
-        factor = re.search(r"(\d+(?:\.\d+)?)\s*(倍|%|x)", c.text, re.I)
-        value = (
-            (float(factor[1]) / (100 if factor[2] == "%" else 1))
-            if factor
-            else (1.5 if action == "motion.grow" else 0.65)
-        )
+        if re.search(r"(?:减少|降低|增加|提高)\s*\d+(?:\.\d+)?\s*(?:倍|%|x)", c.text, re.I):
+            need("SCALE_AMBIGUOUS", "请用“放大到/缩小到 N 倍”或“放大到/缩小到 N%”明确目标比例，不要使用相对增减。")
+        factors = list(re.finditer(r"(\d+(?:\.\d+)?)\s*(倍|%|x)", c.text, re.I))
+        if len(factors) > 2:
+            need("SCALE_AMBIGUOUS", "同一缩放动作包含多个比例，请只给出明确的目标比例。")
+        cur = self.state[node]["scale"]
+        if len(factors) == 2:
+            m0, m1 = factors
+            has_from = bool(re.search(r"(?:从|由|自)\s*$", c.text[: m0.start()]))
+            has_to = bool(re.search(r"(?:到|至|为|成|→|->)", c.text[m0.end() : m1.start()]))
+            if not (has_from and has_to):
+                need("SCALE_AMBIGUOUS", "同一缩放动作包含多个比例，请明确起止或目标比例。")
+            start_val = float(m0[1]) / (100 if m0[2] == "%" else 1)
+            value = float(m1[1]) / (100 if m1[2] == "%" else 1)
+            if start_val <= 0:
+                raise Issue("VALUE_LIMIT", "缩放比例必须大于 0。")
+            if (node, "scale") not in self.end_by_track and node not in self.seen:
+                self.initial(node, "scale", start_val)
+                cur = start_val
+            elif abs(cur - start_val) > 1e-6:
+                need("SCALE_DISCONTINUOUS", "缩放起始比例与对象当前比例不一致。")
+        elif len(factors) == 1:
+            m = factors[0]
+            if m[2] == "%" and not re.search(r"(?:到|至|为|成)\s*(?:原来的?|原尺寸的?)?$", c.text[: m.start()]):
+                need("SCALE_AMBIGUOUS", "百分数缩放请明确写“放大到/缩小到 N%”，避免相对增减歧义。")
+            value = float(m[1]) / (100 if m[2] == "%" else 1)
+        else:
+            value = 1.5 if action == "motion.grow" else 0.65
+        if value <= 0:
+            raise Issue("VALUE_LIMIT", "缩放比例必须大于 0。")
+        if action == "motion.grow" and value <= cur:
+            need("SCALE_DIRECTION", f"放大目标比例（{value:g}）须大于当前比例（{cur:g}）。")
+        if action == "motion.shrink" and word != "缩放" and value >= cur:
+            need("SCALE_DIRECTION", f"缩小目标比例（{value:g}）须小于当前比例（{cur:g}）。")
         self.clip("scale", node, "scale", a, b, value, "outQuad")
 
     def rotate(self, node, c, word, a, b, action):
-        angle = re.search(rf"({intent.NUMBER})\s*(度|°|圈)", c.text)
-        degrees = float(intent.number(angle[1])) * (360 if angle[2] == "圈" else 1) if angle else 360
+        angle = re.search(rf"([+\-−负])?\s*({intent.NUMBER})\s*(度|°|圈)", c.text)
+        if angle:
+            sign_char, raw_num, unit = angle[1], angle[2], angle[3]
+            degrees = float(intent.number(raw_num)) * (360 if unit == "圈" else 1)
+            neg_num = sign_char in ("-", "−", "负")
+            ccw = "逆" in c.text
+            cw = "顺" in c.text
+            if neg_num and (ccw or cw):
+                need("ANGLE_CONFLICT", "请不要同时使用顺/逆时针和负角度，避免方向歧义。")
+            signed = -degrees if (neg_num or ccw) else degrees
+        else:
+            signed = -360 if "逆" in c.text else 360
         self.clip(
             "spin",
             node,
             "rotation",
             a,
             b,
-            self.state[node]["rotation"] + (-1 if "逆" in c.text else 1) * degrees,
+            self.state[node]["rotation"] + signed,
         )
 
     def process(self, c):
@@ -323,10 +421,13 @@ class Compiler:
             return
         negative = reg.NEGATION.search(c.text)
         if negative:
-            # A cancelled predicate may still introduce the subject of a correction.
+            if not intent.ban_keys(c):
+                need("UNSUPPORTED", "不能确定否定的是哪个动作，请明确对象和动作。", c.span)
+            # Defer subject introduction so a subject-scoped prohibition does not
+            # spawn an unrequested static node when another subject acts next.
             subject = reg.OBJECT_RE.search(c.text[: negative.start()])
             if subject and reg.OBJECT_WORDS[subject.group()] in ("dot", "box", "card"):
-                self.focus = self.resolve(c, [])
+                self.pending_subject = c
             self.note("NEGATED", "该子句是否定或限制，不触发动作。")
             return
         if re.search(r"(?:循环|重复|往返|来回|反复|[2-9二两三四五六七八九十]+(?:次|遍|趟|圈次))", c.text):
@@ -348,8 +449,12 @@ class Compiler:
         if re.search("滑入|飞入|移入|进入|滑出|移出|飞出|滑进|飞进|移进", c.text) and not intent.MOTION.search(c.text):
             need("DIRECTION", "请指明从哪一侧进出，例如“从左侧滑入”。")
         actions = c.actions()
-        if re.search("计数|数字|数值|百分比", c.text) and re.search("到|至|→", c.text):
-            actions = [("data.count", "数值")]
+        if (
+            re.search("计数|数字|数值|百分比", c.text)
+            and re.search("到|至|→", c.text)
+            and not any(a == "data.count" for a, _ in actions)
+        ):
+            actions.append(("data.count", "数值"))
         if not actions:
             # A declaration must consist exclusively of known entity descriptors.
             # Otherwise an unparsed predicate could get silently dropped after an
@@ -401,7 +506,7 @@ class Compiler:
                 "show", node, "opacity", self.frame(self.group_start), self.frame(self.group_start) + 1, 1
             )
         for action, word in actions:
-            self.approve(action, word)
+            self.approve(action, word, node)
             _, _, duration, hints, expand = reg.ACTIONS[action]
             seconds = c.seconds or Fraction(str(duration))
             if c.seconds is None:
@@ -468,7 +573,13 @@ class Compiler:
         clauses = intent.parse(text, self.fps)
         for c in clauses:
             if intent.POLARITY.search(c.text):
-                self.bans.update(k for k, pat in intent.BANS.items() if pat.search(c.text))
+                keys = intent.ban_keys(c)
+                if keys:
+                    spec = self._subject_spec(c)
+                    if spec is not None:
+                        self.subject_bans.append((spec, keys))
+                    else:
+                        self.bans.update(keys)
         for c in clauses:
             self.process(c)
         if any(c.anchor is not None for c in clauses) and len(self.nodes) != 1:
@@ -543,7 +654,10 @@ class Compiler:
                 missing_asset=missing,
                 fallback="rect",
             )
-            return self.add("sprite", "rect", 640, 390, fill, width=160, height=120)
+            node_id = self.add("sprite", "rect", 640, 390, fill, width=160, height=120)
+            if asset_id:
+                self.sprite_hints[node_id] = asset_id
+            return node_id
         if asset not in self.scene["assets"]:
             self.scene["assets"].append(asset)
         factor = 220 / max(asset["width"], asset["height"])

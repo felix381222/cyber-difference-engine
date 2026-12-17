@@ -73,7 +73,11 @@ class PackTest(unittest.TestCase):
     def test_grain_shader_requires_utime(self):
         frag = self.src / "shaders" / "post_effect.frag"
         self.assertIn("uniform float uTime;", frag.read_text("utf-8"))
-        frag.write_text(frag.read_text("utf-8").replace("uniform float uTime;\n", ""), encoding="utf-8")
+        frag.write_text(
+            frag.read_text("utf-8").replace("uniform float uTime;\n", ""),
+            encoding="utf-8",
+            newline="\n",
+        )
         self.assertIn("uniform float uTime", self.cli("lint", self.src, ok=False))
 
     def test_tiny_continuous_hole_is_detected(self):

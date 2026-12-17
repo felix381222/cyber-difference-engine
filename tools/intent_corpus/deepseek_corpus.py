@@ -222,9 +222,25 @@ def write_json_file(path: Path, obj: dict):
     tmp.replace(path)
 
 
+def stdin_is_real_tty() -> bool:
+    if not sys.stdin or not sys.stdin.isatty():
+        return False
+    if os.name == "nt":
+        import ctypes
+        import msvcrt
+
+        try:
+            handle = msvcrt.get_osfhandle(sys.stdin.fileno())
+            mode = ctypes.c_uint32()
+            return bool(ctypes.windll.kernel32.GetConsoleMode(handle, ctypes.byref(mode)))
+        except (OSError, ValueError, AttributeError):
+            return False
+    return True
+
+
 def data_secret(args) -> str:
     if args.prompt_key:
-        if not sys.stdin.isatty():
+        if not stdin_is_real_tty():
             raise Rejected("key_prompt_requires_a_local_tty")
         try:
             with warnings.catch_warnings():

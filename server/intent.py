@@ -59,19 +59,46 @@ SPECIAL = re.compile(
 CAMERA = re.compile(
     r"推镜|拉镜|摇镜|运镜|推近|拉远|跟拍|镜头移动|镜头推进|慢推|镜头摇|变焦|平移镜头|摇移|推拉|镜头跟随|拉近|摇摄"
 )
-POLARITY = re.compile(r"不要|禁止|不许|禁用|勿|禁|别|不再")
+POLARITY = re.compile(r"不要|禁止|不许|禁用|不得|不可|不能|不用|无需|切勿|勿|禁|别(?!名)|不再")
 BANS = {
     "flash": FLASH,
     "camera": CAMERA,
     "rotation": re.compile("旋转|转动|自转"),
-    "scale": re.compile("放大|缩小|缩放"),
-    "motion": re.compile("移动|平移|位移"),
+    "scale": re.compile("缩放"),
+    "motion": re.compile("移动|平移|位移|滑入|飞入|移入|滑出|移出|飞出|滑进|飞进|移进|入场|退场"),
     "opacity": re.compile("透明度|淡入淡出|渐变"),
-    "return": re.compile("折返|返回"),
-    "fade_in": re.compile("淡入|渐入"),
-    "fade_out": re.compile("淡出|渐出"),
+    "return": re.compile("折返|返回|原路回|回到原位|回到起点|回原位|回到原点"),
+    "fade_in": re.compile("淡入|渐入|渐显|渐现|浮现|显现|出现|显示|亮起"),
+    "fade_out": re.compile("淡出|渐出|隐去|消失|隐藏|熄灭|渐隐"),
     "alarm": re.compile("警报|告警|警示灯"),
+    "count": re.compile("计数|数值变化|递增|增长到|增至|数到|跳到|计数到"),
 }
+ACTION_TO_BAN = {
+    "motion.move": ("motion", "motion.move"),
+    "motion.return": ("return", "motion.return"),
+    "appearance.in": ("fade_in", "appearance.in"),
+    "appearance.out": ("fade_out", "appearance.out"),
+    "motion.rotate": ("rotation", "motion.rotate"),
+    "motion.grow": ("motion.grow",),
+    "motion.shrink": ("motion.shrink",),
+    "data.count": ("count", "value", "data.count"),
+    "time.hold": ("time.hold",),
+    "data.chart": ("data.chart",),
+    "data.flow": ("data.flow",),
+}
+
+
+def ban_keys(clause):
+    """Extract all ban targets from a clause using unified BANS + action aliases."""
+    keys = {k for k, pat in BANS.items() if pat.search(clause.text)}
+    for action, _ in clause.actions():
+        # Keep bare "缩放" as a bidirectional scale ban without adding motion.shrink alone.
+        if action == "motion.shrink" and "scale" in keys and not re.search("缩小|变小", clause.text):
+            continue
+        keys.update(ACTION_TO_BAN.get(action, (action,)))
+    if "count" in keys:
+        keys.update(("value", "data.count"))
+    return keys
 
 
 def number(raw):
@@ -296,7 +323,7 @@ def bind_anchor(clauses, anchor):
     for c in clauses:
         negative = reg.NEGATION.search(c.text)
         if negative or GATES.fullmatch(c.text):
-            if negative and not c.actions() and not any(pattern.search(c.text) for pattern in BANS.values()):
+            if negative and not ban_keys(c):
                 need("UNSUPPORTED", "不能确定否定的是哪个动作，请明确对象和动作。", c.span)
             if c.seconds is not None or c.span[0] <= anchor.start < c.span[1]:
                 need("AMBIGUOUS_START", "时间与禁令或机位声明混在一起，请单独说明动作。", c.span)
