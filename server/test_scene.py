@@ -126,6 +126,87 @@ class SceneTest(unittest.TestCase):
             cue.pop("module_hint", None)
         return scene
 
+    def test_p1_alias_tracks_and_original_spans(self):
+        text = "标题「😀紧接着禁止缩到0.5倍」用1秒顺时针转90度，紧接着逆时针转半圈1秒，再缩到原来的 50%，同时逆时针转45度，最后放到2倍。"
+        result = self.service.compose(text)
+        self.assertEqual(result["status"], "ok", result["diagnostics"])
+        scene = result["scene"]
+        self.assertEqual(scene["nodes"][0]["text"], "😀紧接着禁止缩到0.5倍")
+        self.assertEqual(
+            [(c["property"], c["from"], c["to"], c["start"], c["end"]) for c in scene["clips"]],
+            [("rotation", 0, 90, 0, 30), ("rotation", 90, -90, 30, 60),
+             ("scale", 1, 0.5, 60, 78), ("rotation", -90, -135, 60, 90), ("scale", 0.5, 2, 90, 108)],
+        )
+        controls = [d for d in result["diagnostics"] if d["code"] == "CONTROL"]
+        self.assertEqual([d["keyword"] for d in controls], ["顺时针转", "转半圈", "缩到", "逆时针转", "放到"])
+        self.assertEqual(text[slice(*controls[1]["span"])], "逆时针转半圈1秒")
+        anchored = self.make("方块从第1秒开始用500毫秒逆时针转４５度。", fps=24)
+        clip = anchored["clips"][0]
+        self.assertEqual((clip["start"], clip["end"], clip["to"]), (24, 36, -45))
+
+    def test_p1_boundaries_and_holds(self):
+        text = "卡片用800毫秒淡入后停留1秒，紧接着用半秒向右移动后停半秒。"
+        clauses = parse(text, 30)
+        self.assertEqual([c.source for c in clauses], ["卡片用800毫秒淡入", "停留1秒", "用半秒向右移动", "停半秒"])
+        self.assertEqual([q["range"] for q in self.make(text)["cues"]], [[0, 24], [24, 54], [54, 69], [69, 84]])
+        negated = self.make("蓝球不要淡入后停留2秒，蓝球向右移动1秒。")
+        self.assertEqual(negated["canvas"]["frames"], 30)
+        self.assertEqual([c["property"] for c in negated["clips"]], ["x"])
+        self.assertEqual(self.make("蓝球禁止停留，红球淡入后停留2秒。")["canvas"]["frames"], 72)
+
+    def test_p1_chart_parallel_scope(self):
+        chart = self.make("柱状图10、20一起升起来，共用3秒。")
+        self.assertEqual([(c["start"], c["end"]) for c in chart["clips"] if c["property"] == "height"],
+                         [(0, 90), (0, 90)])
+        with_actor = self.make("柱状图10、20一起升起时蓝球淡入。")
+        self.assertEqual([(c["property"], c["start"], c["end"]) for c in with_actor["clips"] if c["node"] == "dot1"],
+                         [("opacity", 0, 12)])
+        self.assertEqual(len(with_actor["cues"]), 1)
+        no_flash = self.make("柱状图10、20一起升起不闪烁，蓝球淡入。")
+        self.assertEqual([n["id"] for n in no_flash["nodes"] if n["type"] == "rect"], ["bar1", "bar2"])
+        self.assertEqual([n["fill"] for n in no_flash["nodes"] if n["type"] == "circle"], ["#398BFF"])
+
+    def test_p1_alias_locks(self):
+        for text in (
+            "蓝球禁止停留，蓝球淡入后停留2秒。",
+            "蓝色方块不要顺时针转，然后蓝色方块顺时针转90度。",
+            "卡片禁止旋转，卡片逆时针转120度。",
+            "方块不得放到2倍，方块放大到2倍。",
+            "蓝色卡片不要放到2倍，蓝色卡片用1秒缩放到2倍。",
+            "方块缩到50%，禁止缩小。",
+            "禁止缩放，圆点放到120%。",
+        ):
+            with self.subTest(text=text):
+                result = self.service.compose(text)
+                self.assertEqual(result["status"], "blocked", result["diagnostics"])
+                self.assertEqual(result["diagnostics"][-1]["code"], "LOCK_CONFLICT")
+                self.assertIsNone(result["scene"])
+        other = self.make("红球禁止顺时针转，蓝球用1秒顺时针转动90度。")
+        self.assertEqual([c["to"] for c in other["clips"]], [90])
+        opposite = self.make("卡片不要缩到0.5倍，卡片缩放到2倍。")
+        self.assertEqual([c["to"] for c in opposite["clips"]], [2])
+        locked = self.service.compose("卡片缩到0.5倍。", locks={"forbid": ["motion.shrink"]})
+        self.assertEqual(locked["status"], "blocked")
+
+    def test_p1_partial_matches_fail_closed(self):
+        for text in (
+            "方块顺时针转90度逆时针转45度", "方块顺时针转90度和180度",
+            "红球每秒顺时针转90度", "红球每2秒顺时针转90度", "红球每隔３帧逆时针转10度",
+            "圆点顺时针转一圈半", "方块顺时针转1圈/秒持续3秒", "圆点逆时针转-90度",
+            "圆点顺时针转场", "卡片放到左侧", "方块播放到120%", "卡片放到2倍速",
+            "圆点放到120%位置", "圆点放到2倍半", "方块缩到-0.5倍", "方块放到0.5倍",
+            "柱状图10、20一起升起50像素", "柱状图10、20依次一起升起",
+        ):
+            with self.subTest(text=text):
+                result = self.service.compose(text)
+                self.assertEqual(result["status"], "needs_input", result["diagnostics"])
+                self.assertIsNone(result["scene"])
+        for camera in ("镜头顺时针转90度", "镜头放到2倍", "摄影机缩到50%", "镜头用1秒逆时针转90度"):
+            with self.subTest(camera=camera):
+                result = self.service.compose("蓝球淡入，" + camera)
+                self.assertEqual(result["diagnostics"][-1]["code"], "CAMERA_LOCK")
+                self.assertIsNone(result["scene"])
+
     def test_temporal_surface_forms(self):
         for variant, canonical in (
             ("标题「开场」淡入，花1.2秒。", "标题「开场」淡入1.2秒。"),
@@ -445,6 +526,21 @@ class SceneTest(unittest.TestCase):
         missing_sprite = self.service.compose("齿轮贴图不要旋转，齿轮贴图用1秒旋转90度。", asset_ids=[])
         self.assertEqual(missing_sprite["status"], "blocked")
         self.assertIn("LOCK_CONFLICT", {d["code"] for d in missing_sprite["diagnostics"]})
+
+    def test_p1_ban_scope_with_labels_and_multiple_subjects(self):
+        for text in (
+            "不要流程「甲」「乙」，流程「甲」「乙」依次出现3秒。",
+            "不要蓝球和方块缩为0.7倍，方块缩为0.7倍。",
+            "蓝色和红色方块不要旋转，红色方块旋转45度。",
+            "方块不缩为0.7倍，方块缩为0.7倍。",
+            "标题「甲」「乙」禁止淡入，标题「乙」淡入。",
+        ):
+            with self.subTest(text=text):
+                result = self.service.compose(text)
+                self.assertIn(result["status"], ("blocked", "needs_input"))
+                self.assertIsNone(result["scene"])
+        scene = self.make("不要流程「甲」「乙」依次出现，标题「甲」淡入1秒。")
+        self.assertEqual([node["text"] for node in scene["nodes"]], ["甲"])
 
     def test_p0_scale_angle_and_counter_semantics(self):
         # Percentage without explicit target ("到/至/为/成") must clarify.

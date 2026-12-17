@@ -104,7 +104,7 @@ ENTITIES = {
         "sprite",
         "精灵图 精灵 贴图 图片 图标 素材 角色 列车 火车 飞船 纸船 小猫 小车 机器人 飞机 汽车",
     ),
-    "counter": ("counter", "数字 计数器 数值 计数 百分比"),
+    "counter": ("counter", "数字 计数器 数值 计数 百分比 读数"),
     "alarm": ("text", "警报 警示灯 告警"),
 }
 ACTIONS = {
@@ -125,10 +125,13 @@ ACTIONS = {
         "fade",
     ),
     "appearance.out": ("淡出 渐出 隐去 消失 隐藏 熄灭 渐隐", "opacity", 0.4, "MOD_MEMORY_DISSOLVE", "fade"),
-    "motion.grow": ("放大 扩大 变大", "scale", 0.6, "MOD_REVEAL_SCALE", "resize"),
-    "motion.shrink": ("缩小 变小 缩放", "scale", 0.6, "MOD_REVEAL_SCALE", "resize"),
-    "motion.rotate": ("旋转 自转 转动 转一圈 转半圈", "rotation", 1, "MOD_GEAR_DEMONSTRATION", "rotate"),
-    "time.hold": ("停留 停顿 停下 等待 静止 暂停 保持 定格 停 等", "", 1, "", "hold"),
+    "motion.grow": ("放大 扩大 变大 放到", "scale", 0.6, "MOD_REVEAL_SCALE", "resize"),
+    "motion.shrink": ("缩小 变小 缩放 缩到 缩为 缩至", "scale", 0.6, "MOD_REVEAL_SCALE", "resize"),
+    "motion.rotate": (
+        "旋转 自转 转动 转一圈 转半圈 顺时针转 逆时针转 顺时针转过 逆时针转过",
+        "rotation", 1, "MOD_GEAR_DEMONSTRATION", "rotate",
+    ),
+    "time.hold": ("停留 停顿 停下 等待 静止 暂停 保持 定格 停 等 歇", "", 1, "", "hold"),
     "data.chart": ("柱状图 条形图 柱形图 柱图 柱子", "height y opacity", 2, "MOD_DATA_UNFOLD", "chart"),
     "data.flow": ("流程图 流程 步骤", "opacity", 2, "MOD_PROCESS_STEP", "flow"),
     "data.count": ("增长到 增至 递增到 数到 跳到 计数到", "value", 1, "MOD_CALIBRATION_SCAN", "count"),

@@ -69,6 +69,7 @@ class Compiler:
         self.nodes, self.state, self.roles, self.paths = {}, {}, {}, {}
         self.actors, self.sprite_hints = [], {}
         self.subject_bans, self.pending_subject = [], None
+        self.aggregate_bans = set()
         self.counts, self.end_by_track = Counter(), {}
         self.focus, self.clock, self.group_start = None, Fraction(0), Fraction(0)
         self.current = None
@@ -216,6 +217,11 @@ class Compiler:
             for spec, keys in self.subject_bans:
                 if self._subject_matches(spec, node):
                     active_bans.update(keys)
+        elif action == "time.hold":
+            # An unqualified pause holds all actors already on stage.
+            for spec, keys in self.subject_bans:
+                if action in keys and any(self._subject_matches(spec, n) for n in self.actors):
+                    active_bans.add(action)
         forbid = {
             "motion.move": "motion",
             "motion.return": "return",
@@ -240,7 +246,12 @@ class Compiler:
         color = px_color(text)
         obj = list(reg.OBJECT_RE.finditer(text))
         role = reg.OBJECT_WORDS[obj[0].group()] if obj else None
-        if len(obj) > 1 and re.search("和|与|及|、|相遇|两个|两只", text):
+        if len(obj) > 1 and (
+            re.search("和|与|及|、|相遇|两个|两只", text)
+            or len({reg.OBJECT_WORDS[m.group()] for m in obj}) > 1
+            or reg.ACTION_RE.search(text, obj[0].end(), obj[-1].start())
+            or intent.MOTION.search(text, obj[0].end(), obj[-1].start())
+        ):
             need("AMBIGUOUS", "检测到多个主体，请分别说明各自的动作。")
         ids = [r["id"] for r in reg.manifest() if r["id"] in text or r["name"] in text]
         if ids or reg.ASSET_RE.search(text) or re.search(r"prefab_[a-zA-Z0-9_-]+", text):
@@ -379,7 +390,7 @@ class Compiler:
                 need("SCALE_DISCONTINUOUS", "缩放起始比例与对象当前比例不一致。")
         elif len(factors) == 1:
             m = factors[0]
-            if m[2] == "%" and not re.search(r"(?:到|至|为|成)\s*(?:原来的?|原尺寸的?)?$", c.text[: m.start()]):
+            if m[2] == "%" and not re.search(r"(?:到|至|为|成)\s*(?:原来的?|原尺寸的?)?\s*$", c.text[: m.start()]):
                 need("SCALE_AMBIGUOUS", "百分数缩放请明确写“放大到/缩小到 N%”，避免相对增减歧义。")
             value = float(m[1]) / (100 if m[2] == "%" else 1)
         else:
@@ -390,11 +401,25 @@ class Compiler:
             need("SCALE_DIRECTION", f"放大目标比例（{value:g}）须大于当前比例（{cur:g}）。")
         if action == "motion.shrink" and word != "缩放" and value >= cur:
             need("SCALE_DIRECTION", f"缩小目标比例（{value:g}）须小于当前比例（{cur:g}）。")
+        if word == "缩放":
+            # The registry groups neutral scaling under shrink. A scoped lock
+            # must follow the actual direction, including a supplied start.
+            self.approve("motion.grow" if value > cur else "motion.shrink", word, node)
         self.clip("scale", node, "scale", a, b, value, "outQuad")
 
     def rotate(self, node, c, word, a, b, action):
-        angle = re.search(rf"([+\-−负])?\s*({intent.NUMBER})\s*(度|°|圈)", c.text)
+        # TIME has already removed intervals such as “2秒” from c.text.
+        if re.search(r"每\s*(?:隔\s*)?(?:[0-9０-９.．零一二两三四五六七八九十百半]+\s*)?(?:毫秒|秒|分|小时|帧|ms|s)",
+                     reg.mask_quotes(c.source), re.I):
+            need("ANGLE_CONFLICT", "请给出总旋转角度和时长，暂不支持按转速旋转。")
+        angle = intent.ANGLE.search(c.text)
+        if "顺时针" in c.text and "逆时针" in c.text:
+            need("ANGLE_CONFLICT", "同一旋转动作不能同时指定顺时针和逆时针。")
         if angle:
+            tail = c.text[angle.end():]
+            if (intent.ANGLE.search(tail) or re.match(rf"\s*(?:又|加|多|和|及)?\s*{intent.NUMBER}", tail)
+                    or re.match(r"\s*(?:/|每)", tail)):
+                need("ANGLE_CONFLICT", "一次旋转只支持一个角度或圈数，请将复合角度换算后输入。")
             sign_char, raw_num, unit = angle[1], angle[2], angle[3]
             degrees = float(intent.number(raw_num)) * (360 if unit == "圈" else 1)
             neg_num = sign_char in ("-", "−", "负")
@@ -439,6 +464,8 @@ class Compiler:
             need("MULTIPLE_OBJECTS", "请分别指明各个对象（可使用不同颜色）及动作。")
         if intent.SPECIAL.search(c.text):
             need("POSE_REQUIRED", "静态贴图不能执行角色表演。请提供对应动作帧或改用整体位移。")
+        if re.search(r"(?:摄影机|摄像机|机位|镜头).*(?:[顺逆]时针转|放到|缩[到为至])", intent.GATES.sub("", c.text)):
+            raise Issue("CAMERA_LOCK", "core2d/1 为固定机位，不能执行镜头运动。")
         if intent.FLASH.search(c.text) or intent.CAMERA.search(c.text):
             raise Issue("UNSUPPORTED_EFFECT", "本配置只支持固定机位，不支持闪烁或摄影机运动。")
         if re.search(
@@ -482,7 +509,7 @@ class Compiler:
                 )
         aggregate = actions and actions[0][0] in ("data.chart", "data.flow")
         only_hold = actions and all(a == "time.hold" for a, _ in actions)
-        if not aggregate and (not only_hold or c.anchor is not None):
+        if not aggregate and (not only_hold or c.anchor is not None or self._subject_spec(c) is not None):
             node = self.resolve(c, actions)
             if not c.concurrent or self.focus is None:
                 self.focus = node
@@ -506,7 +533,10 @@ class Compiler:
                 "show", node, "opacity", self.frame(self.group_start), self.frame(self.group_start) + 1, 1
             )
         for action, word in actions:
-            self.approve(action, word, node)
+            if (action, tuple(c.labels)) in self.aggregate_bans:
+                raise Issue("LOCK_CONFLICT", "该图表或流程已被禁止。")
+            if word != "缩放":
+                self.approve(action, word, node)
             _, _, duration, hints, expand = reg.ACTIONS[action]
             seconds = c.seconds or Fraction(str(duration))
             if c.seconds is None:
@@ -569,17 +599,44 @@ class Compiler:
                 rejected=rejects,
             )
 
+    def collect_ban(self, c):
+        negative = reg.NEGATION.search(c.text)
+        if not negative:
+            return
+        if not intent.POLARITY.search(c.text):
+            # Keep local “不旋转” and directional corrections (“不向左移动，
+            # 改为向右移动”). Other actor-specific 不 statements need scope.
+            if (negative.group() == "不" and reg.OBJECT_RE.search(c.text)
+                    and not intent.MOTION.search(c.text)):
+                need("AMBIGUOUS", "请明确主体的禁令范围，或分开描述两个动作。", c.span)
+            return
+        keys = intent.ban_keys(c)
+        if not keys:
+            return  # process() diagnoses an unknown negative predicate.
+        aggregates = keys & {"data.chart", "data.flow"}
+        if aggregates:
+            # Aggregates have no actor node. Their quoted steps/values
+            # are not title identities and 出现 must not ban unrelated fades.
+            if c.labels:
+                self.aggregate_bans.update((action, tuple(c.labels)) for action in aggregates)
+            else:
+                self.bans.update(aggregates)
+            return
+        roles = [reg.OBJECT_WORDS[m.group()] for m in reg.OBJECT_RE.finditer(c.text)]
+        spec = self._subject_spec(c)
+        if (len(roles) > 1 or len(c.labels) > 1
+                or len(re.findall(r"#[a-fA-F0-9]{6}|[" + "".join(reg.COLORS) + r"]色", c.text)) > 1
+                or (spec and spec["label"] and spec["role"] not in ("title", "caption"))):
+            need("AMBIGUOUS", "请分别指明每条禁令的对象和动作。", c.span)
+        if spec is None:
+            self.bans.update(keys)
+        else:
+            self.subject_bans.append((spec, keys))
+
     def build(self, text):
         clauses = intent.parse(text, self.fps)
         for c in clauses:
-            if intent.POLARITY.search(c.text):
-                keys = intent.ban_keys(c)
-                if keys:
-                    spec = self._subject_spec(c)
-                    if spec is not None:
-                        self.subject_bans.append((spec, keys))
-                    else:
-                        self.bans.update(keys)
+            self.collect_ban(c)
         for c in clauses:
             self.process(c)
         if any(c.anchor is not None for c in clauses) and len(self.nodes) != 1:
@@ -716,6 +773,19 @@ class Compiler:
         self.seen.add(node)
 
     def chart(self, node, c, word, a, b, action):
+        # Quantities must belong to the data list. Reject unrelated numeric
+        # arguments (angles, distances, etc.) before generating any bars.
+        body = c.text.partition(word)[2].strip(" 中的:、")
+        values = re.match(rf"{intent.QUANTITY}(?:(?:\s*、\s*|\s+){intent.QUANTITY})*", body)
+        tail = body[values.end():].strip(" 、") if values else body
+        tail = intent.SEQUENTIAL.sub("", tail).strip()
+        tail = re.sub(r"^(?:一起|一齐)?\s*(?:升起(?:来)?|上升)", "", tail)
+        if (not intent.timing_tail(tail) or re.search(r"\d", c.text.partition(word)[0])
+                or reg.OBJECT_RE.search(c.text) or reg.ASSET_RE.search(c.text)):
+            need("CHART_SCOPE", "请将柱状图的数值、升起方式与其他动作分开说明。")
+        rise = re.search(r"一起\s*升起(?:来)?", c.text)
+        if rise and (c.sequential or not intent.timing_tail(c.text[rise.end():])):
+            need("CHART_SCOPE", "请单独指定柱状图一起或依次升起及其时长，其他动作另写。")
         pairs, suffix = self.quantities(c.text)
         if not 1 <= len(pairs) <= 12 or any(float(s) < 0 for s, _ in pairs):
             need("CHART_VALUES", "请提供 1 到 12 个非负数值，例如“柱状图 20、60、90”。")
@@ -754,6 +824,13 @@ class Compiler:
 
     def flow(self, node, c, word, a, b, action):
         labels = c.labels
+        if labels:
+            tail = c.text.partition(word)[2]
+            tail = intent.SEQUENTIAL.sub("", tail)
+            tail = re.sub(r"的顺序|按|出现|显示|淡入|连接|→|->|[:、\s]", "", tail)
+            if (not intent.timing_tail(tail) or reg.OBJECT_RE.search(c.text)
+                    or reg.ASSET_RE.search(c.text)):
+                need("FLOW_SCOPE", "流程标签和其他动作请分开说明。")
         if not labels:
             clean = re.sub(
                 "流程图|流程|步骤|依次|出现|显示|淡入|连接|依序|依次|顺序|共|持续|：|:", "", c.text

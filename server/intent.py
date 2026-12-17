@@ -26,15 +26,26 @@ def need(code, message, span=None):
 
 NUMBER = r"(?:\d{1,8}(?:\.\d{1,6})?|[零一二两三四五六七八九十百半]{1,5})"
 TIME = re.compile(rf"({NUMBER})\s*(毫秒|ms|秒钟|秒|s|帧)(?![a-zA-Z_])", re.I)
+SCALE_TARGET = re.compile(r"\s*(?:原来的?|原尺寸的?)?\s*\d+(?:\.\d+)?\s*(?:倍|%|x)", re.I)
+ANGLE = re.compile(rf"([+\-−负])?\s*({NUMBER})\s*(度|°|圈)")
 PARALLEL = r"与此同时|同时|同步|并且|一边|并(?!未|不)|一起"
 # A clause-local "后" only when it follows an explicit duration. It is an
 # action boundary, not part of the duration itself.
-AFTER_DURATION = r"(?:(?<=秒)|(?<=秒钟)|(?<=帧))\s*后"
+AFTER_DURATION = r"(?:(?<=秒)|(?<=秒钟)|(?<=帧)|(?<=[sS]))\s*后"
+TIME_END = re.compile(TIME.pattern + r"\s*$", TIME.flags)
+# Also allow a leading duration, as in “用半秒淡入后停留一秒”.
+HOLD = reg.words(reg.ACTIONS["time.hold"][0].split())
+BEFORE_HOLD = rf"(?<!最)后(?=\s*(?:{HOLD.pattern})\s*(?i:{TIME.pattern}))"
+CHART = reg.words(reg.ACTIONS["data.chart"][0].split())
+FLOW = reg.words(reg.ACTIONS["data.flow"][0].split())
+CHART_WHEN = r"(?:(?<=升起)|(?<=升起来))时(?!长)"
 # "同一时间" is a parallel connector only when it starts a clause (after
 # punctuation). Inside "并且在同一时间..." it must remain ordinary text.
 SAME_TIME = r"(?<=[，,；;。！？!?\n])\s*同一时间"
 JOIN = re.compile(
-    rf"[，,。！？!?；;\n|｜]|随后|接着|然后|(?<![不它他她其])再(?!次)|而后|之后|{PARALLEL}|{AFTER_DURATION}|{SAME_TIME}"
+    rf"[，,。！？!?；;\n|｜]|随后|紧?接着|然后|(?<![不它他她其])再(?!次)|而后|之后|"
+    rf"{PARALLEL}|{AFTER_DURATION}|{BEFORE_HOLD}|{CHART_WHEN}|{SAME_TIME}|"
+    r"(?<=一起升起)(?=不闪烁)"
 )
 # After an explicit duration, these act as carriers for that duration, not as
 # a new clause or action. This is a closed vocabulary; no surface text is
@@ -43,7 +54,53 @@ TIME_CARRIER = re.compile(
     r"(?:一共|总共|共|合计|总计|累计|加起来|合起来|前后|这个|这一|这|那个|整个|整整|整段|全|全程|过程|"
     r"持续|了|的|时长|时间|用时|为|是|在|用|去|掉|花|花费|花了|费|费时|耗费|耗|长达|足足|历时|耗时|共计|总)+"
 )
+
+
+def timing_tail(tail):
+    """After TIME removal, accept only an empty suffix or a duration carrier."""
+    carrier = re.sub(r"\s+", "", tail).lstrip("、")
+    return not carrier or (len(carrier) <= 20 and bool(TIME_CARRIER.fullmatch(carrier)))
+
+
 SEQUENTIAL = re.compile(r"依次|依序|逐个|逐一|按(?:此|时间)?顺序")
+# Only commas within a typed list can escape the ordinary clause splitter.
+# The view has one 「 per quoted label and a nonnumeric marker for durations.
+QUANTITY = r"[+-]?\d+(?:\.\d+)?\s*(?:%|万元|亿元|千米|公里|公斤|元|人|件|次|个|米|吨|辆|台|度|万|亿)?"
+CHART_LIST = re.compile(
+    rf"(?:{CHART.pattern})(?:中|的)?\s*[:，,]?\s*{QUANTITY}"
+    rf"(?:\s*[、，,]\s*{QUANTITY})*"
+    rf"(?:\s*[，,]\s*(?:(?:{SEQUENTIAL.pattern})\s*)+升起)?"
+)
+FLOW_LIST = re.compile(
+    rf"(?:{FLOW.pattern})\s*[:按]?\s*「(?:\s*(?:[、，,]|→|->)\s*「)+"
+    rf"(?:\s*[，,]\s*(?:{SEQUENTIAL.pattern})\s*(?:出现|显示|淡入))?"
+)
+ORDERED_FLOW = re.compile(
+    rf"(?:{FLOW.pattern})\s*(?:{SEQUENTIAL.pattern})\s*(?:出现|显示|淡入)"
+    r"\s*[，,]\s*先是\s*「(?:\s*[，,]\s*再是\s*「)*\s*[，,]\s*最后是\s*「"
+)
+
+
+def protect_lists(text, norm):
+    """Mark internal separators only. Retain offsets into the untouched source."""
+    if not (CHART.search(norm) or FLOW.search(norm)):
+        return norm
+    view = list(norm)
+    for quote in reg.QUOTED.finditer(text):
+        view[quote.start()] = "「"
+    for time in TIME.finditer(norm):
+        view[time.start():time.end()] = "#" * len(time.group())
+    view = "".join(view)
+    chars = list(norm)
+    for pattern in (CHART_LIST, FLOW_LIST, ORDERED_FLOW):
+        for match in pattern.finditer(view):
+            for i in range(*match.span()):
+                if chars[i] in "，,":
+                    chars[i] = "、"
+            if pattern is ORDERED_FLOW:
+                for ordinal in re.finditer("先是|再是|最后是", match.group()):
+                    chars[match.start() + ordinal.start():match.start() + ordinal.end()] = " " * len(ordinal.group())
+    return "".join(chars)
 GATES = re.compile(r"固定机位|镜头固定|机位固定|固定镜头|静止镜头|锁定机位|锁定镜头")
 FLASH = re.compile(r"闪光|闪烁|频闪|闪屏|闪白|闪动|爆闪|闪现|频繁闪|闪")
 MOTION = re.compile(
@@ -90,6 +147,11 @@ ACTION_TO_BAN = {
 
 def ban_keys(clause):
     """Extract all ban targets from a clause using unified BANS + action aliases."""
+    negative = reg.NEGATION.search(clause.text)
+    if negative:
+        before = clause.text[:negative.start()]
+        if reg.ACTION_RE.search(before) or MOTION.search(before):
+            need("POLARITY_SCOPE", "肯定动作与禁令请分句说明。", clause.span)
     keys = {k for k, pat in BANS.items() if pat.search(clause.text)}
     for action, _ in clause.actions():
         # Keep bare "缩放" as a bidirectional scale ban without adding motion.shrink alone.
@@ -215,12 +277,38 @@ class Clause:
         return bool(SEQUENTIAL.search(self.text))
 
     def actions(self):
-        found = [(m.start(), reg.ALIASES[m.group()], m.group()) for m in reg.ACTION_RE.finditer(self.text)]
+        found = []
+        for m in reg.ACTION_RE.finditer(self.text):
+            word = m.group()
+            # Apply the same slot checks to actions and bans. Never infer a
+            # default enlargement from placement (“放到左边”) or a spin from 转场.
+            if word in ("缩到", "缩为", "缩至", "放到"):
+                target = SCALE_TARGET.match(self.text, m.end())
+                placement = word == "放到" and self.text[:m.start()].rstrip().endswith(
+                    ("播", "回", "摆", "存", "投", "置", "快", "慢", "倒", "重", "连")
+                )
+                if placement or not target or not timing_tail(self.text[target.end():]):
+                    need("SCALE_AMBIGUOUS", f"请在“{word}”后给出明确的目标倍数或百分比。", self.span)
+            elif word.startswith(("顺时针转", "逆时针转")):
+                tail = self.text[m.end():].lstrip()
+                if word.endswith("转") and tail.startswith(("动", "半圈", "一圈")):
+                    # Keep pre-existing longer predicates and their diagnostics.
+                    word = "转动" if tail.startswith("动") else "转" + tail[:2]
+                elif not ANGLE.match(tail) and (tail or not reg.NEGATION.search(self.text)):
+                    need("ANGLE_REQUIRED", "请在顺时针转或逆时针转后明确角度或圈数。", self.span)
+            found.append((m.start(), reg.ALIASES[word], word))
         found += [(m.start(), "motion.move", m.group()) for m in MOTION.finditer(self.text)]
-        if any(a in ("data.chart", "data.flow") for _, a, _ in found):
-            return [(a, w) for _, a, w in found if a in ("data.chart", "data.flow")][:1]
+        aggregates = [(a, w) for _, a, w in found if a in ("data.chart", "data.flow")]
+        if aggregates:
+            allowed = ("升起", "上升") if aggregates[0][0] == "data.chart" else ("出现", "显示", "淡入")
+            if (len(aggregates) != 1 or len(found) > 2
+                    or any(w not in allowed and (a, w) not in aggregates for _, a, w in found)):
+                need("DATA_SCOPE", "图表或流程不能与其他动作共用一个子句。", self.span)
+            return aggregates
         actions = {}
         for _, a, w in sorted(found):
+            if a == "motion.rotate" and a in actions and not reg.NEGATION.search(self.text):
+                need("ANGLE_CONFLICT", "同一子句包含多次旋转，请用“再”分开。", self.span)
             if a == "motion.move" and MOTION.fullmatch(w):
                 if a in actions and MOTION.fullmatch(actions[a]):
                     raise Issue("MOTION_CONFLICT", "同一子句包含多段方向，请用“再”或“同时”分开。")
@@ -238,18 +326,48 @@ def parse(text, fps):
     # Full-width ASCII maps one-to-one so original character offsets remain valid.
     norm = "".join(chr(ord(c) - 0xFEE0) if "！" <= c <= "～" and c not in "！？，；｜" else c for c in masked)
     norm, anchor = split_anchor(norm, fps)
-    # Numerical comma-separated chart values are data, not new actors.
-    norm = re.sub(r"(?<=[0-9%])[，,](?=\s*\d+(?:\.\d+)?(?![0-9.])(?!(?:\s*)(?:秒|s|帧|毫秒|ms)))", "、", norm)
+    norm = protect_lists(text, norm)
     # "镜头同时向右摇移" is a request to move the camera, not the current actor.
     for lens in re.finditer(
-        r"(?<!固定)(?:摄影机|摄像机|机位|镜头)(?:同时|同步)?(?:向[上下左右])?(?:移动|推|摇|拉|转|平移|缩放)",
+        r"(?<!固定)(?:摄影机|摄像机|机位|镜头)(?:同时|同步)?(?:向[上下左右])?"
+        r"(?:移动|推|摇|拉|转|平移|缩放|[顺逆]时针转|放到|缩[到为至])",
         norm,
     ):
         if not reg.NEGATION.search(norm[max(lens.start() - 3, 0) : lens.start()]):
             raise Issue("CAMERA_LOCK", "core2d/1 为固定机位，不能执行镜头运动。", span=list(lens.span()))
     result, start, parallel = [], 0, False
-    for m in [*JOIN.finditer(norm), None]:
+    second_side = None
+    boundaries = [*JOIN.finditer(norm), None]
+    for index, m in enumerate(boundaries):
         end = m.start() if m else len(text)
+        if m:
+            # The first 一边 belongs to the current subject. Only its paired
+            # connector can join the second action to this cue.
+            if m.group() == "一边" and index != second_side:
+                mate = index + 1
+                if boundaries[mate] and boundaries[mate].group() in ("，", ","):
+                    mate += 1
+                if (not boundaries[mate] or boundaries[mate].group() != "一边"
+                        or not norm[m.end():boundaries[index + 1].start()].strip()):
+                    need("PARALLEL_SCOPE", "请用“一边…一边…”明确两项并行动作。", list(m.span()))
+                second_side = mate
+                continue
+            # “一起升起” describes the bars of one chart. A following “时”
+            # can then introduce a distinct actor in the same parallel group.
+            if m.group() == "一起" and CHART.search(norm, start, end):
+                following = boundaries[index + 1]
+                tail = norm[m.end():following.start() if following else len(norm)]
+                # Keep a trailing restriction separate so it cannot negate the chart.
+                if tail.lstrip().startswith("升起") and not reg.NEGATION.search(tail):
+                    continue
+            if m.group() == "时" and not CHART.search(norm, start, end):
+                continue
+            if m.group().strip() == "后":
+                if HOLD.match(norm[m.end():].lstrip()):
+                    if reg.NEGATION.search(norm, start, end):
+                        continue
+                elif not TIME_END.search(norm, start, end):
+                    continue
         src = text[start:end]
         tokens = norm[start:end].strip()
         labels = [a.group()[1:-1] for a in reg.QUOTED.finditer(src)]
@@ -270,17 +388,22 @@ def parse(text, fps):
             if stripped in ("在", "用") and sec is not None:
                 stripped = ""
             carrier = re.sub(r"\s+", "", stripped)
+            same_duration = (
+                carrier == "也是" and len(result) >= 2 and result[-1].concurrent
+                and result[-2].seconds == sec and text[result[-1].span[1]:start].strip() in ("，", ",")
+            )
             if (
                 anchor is None
                 and sec is not None
                 and result
                 and not labels
-                and (not carrier or (len(carrier) <= 20 and TIME_CARRIER.fullmatch(carrier)))
+                and (not carrier or same_duration or (len(carrier) <= 20 and TIME_CARRIER.fullmatch(carrier)))
                 and not parallel
             ):
                 if result[-1].seconds is not None:
                     need("MULTIPLE_TIMES", "动作时长有冲突。", [start, end])
                 result[-1].seconds = sec
+                result[-1].duration_span = duration_span
                 result[-1].span[1] = end
                 result[-1].source = text[result[-1].span[0] : end]
             else:
@@ -289,7 +412,7 @@ def parse(text, fps):
             parallel = False
         if m:
             mark = m.group().strip()
-            parallel |= bool(re.fullmatch(PARALLEL, mark)) or mark == "同一时间"
+            parallel |= bool(re.fullmatch(PARALLEL, mark)) or mark in ("同一时间", "时")
             start = m.end()
         if len(result) > 128:
             raise Issue("CLAUSE_LIMIT", "最多 128 个子句。", span=[start, len(text)])
