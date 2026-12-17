@@ -18,6 +18,16 @@ else:
     from scene_validate import options, validate
 
 
+def aggregate_prefix(c, word):
+    """Only consume an introducer, timing carrier or a flow presentation cue."""
+    prefix = re.sub(r"\s+", "", c.text.partition(word)[0])
+    if c.seconds is not None:
+        prefix = re.sub(r"^(?:用时|用|花费?|耗时|历时|持续)", "", prefix)
+    if intent.FLOW.fullmatch(word):
+        prefix = re.sub(r"^(?:走完|(?:依次|依序|逐一)(?:显示|展示|出现))", "", prefix)
+    return prefix in ("", "让", "请", "请让")
+
+
 def fail(error, diagnostics=(), span=None):
     return dict(
         status=error.status,
@@ -417,6 +427,8 @@ class Compiler:
             need("ANGLE_CONFLICT", "同一旋转动作不能同时指定顺时针和逆时针。")
         if angle:
             tail = c.text[angle.end():]
+            if (word.startswith(("顺时针转", "逆时针转")) and not intent.timing_tail(tail)):
+                need("ANGLE_CONFLICT", "角度后有未解析的操作，请另写一个子句。")
             if (intent.ANGLE.search(tail) or re.match(rf"\s*(?:又|加|多|和|及)?\s*{intent.NUMBER}", tail)
                     or re.match(r"\s*(?:/|每)", tail)):
                 need("ANGLE_CONFLICT", "一次旋转只支持一个角度或圈数，请将复合角度换算后输入。")
@@ -477,8 +489,7 @@ class Compiler:
             need("DIRECTION", "请指明从哪一侧进出，例如“从左侧滑入”。")
         actions = c.actions()
         if (
-            re.search("计数|数字|数值|百分比", c.text)
-            and re.search("到|至|→", c.text)
+            intent.counter_range(c.text)
             and not any(a == "data.count" for a, _ in actions)
         ):
             actions.append(("data.count", "数值"))
@@ -535,6 +546,11 @@ class Compiler:
         for action, word in actions:
             if (action, tuple(c.labels)) in self.aggregate_bans:
                 raise Issue("LOCK_CONFLICT", "该图表或流程已被禁止。")
+            if action in ("data.flow", "data.chart") and any(
+                kind == action and (not c.labels or set(banned).intersection(c.labels))
+                for kind, banned in self.aggregate_bans
+            ):
+                need("AMBIGUOUS", "图表标签与禁令部分重合，请明确范围。")
             if word != "缩放":
                 self.approve(action, word, node)
             _, _, duration, hints, expand = reg.ACTIONS[action]
@@ -761,6 +777,12 @@ class Compiler:
 
     def count(self, node, c, word, a, b, action):
         pairs, suffix = self.quantities(c.text)
+        quantities = list(re.finditer(intent.QUANTITY, c.text))
+        if len(quantities) == 2:
+            # Known accompanying predicates still run through their own handlers.
+            tail = reg.ACTION_RE.sub("", c.text[quantities[-1].end():])
+            if not intent.timing_tail(tail):
+                need("NUMBERS", "读数终点后含有未解析的操作，请分句说明。")
         if self.nodes[node]["type"] != "counter" or len(pairs) != 2:
             need("NUMBERS", "请给出计数器和明确的起止数值。")
         if float(pairs[0][0]) != self.state[node]["value"] or suffix and suffix != self.nodes[node]["suffix"]:
@@ -778,9 +800,11 @@ class Compiler:
         body = c.text.partition(word)[2].strip(" 中的:、")
         values = re.match(rf"{intent.QUANTITY}(?:(?:\s*、\s*|\s+){intent.QUANTITY})*", body)
         tail = body[values.end():].strip(" 、") if values else body
+        if c.seconds is not None:
+            tail = re.sub(r"^(?:用时|用|花费?|耗时|历时|持续)\s+", "", tail)
         tail = intent.SEQUENTIAL.sub("", tail).strip()
         tail = re.sub(r"^(?:一起|一齐)?\s*(?:升起(?:来)?|上升)", "", tail)
-        if (not intent.timing_tail(tail) or re.search(r"\d", c.text.partition(word)[0])
+        if (not intent.timing_tail(tail) or not aggregate_prefix(c, word)
                 or reg.OBJECT_RE.search(c.text) or reg.ASSET_RE.search(c.text)):
             need("CHART_SCOPE", "请将柱状图的数值、升起方式与其他动作分开说明。")
         rise = re.search(r"一起\s*升起(?:来)?", c.text)
@@ -826,9 +850,10 @@ class Compiler:
         labels = c.labels
         if labels:
             tail = c.text.partition(word)[2]
+            tail = re.sub(r"^\s*展示", "", tail)
             tail = intent.SEQUENTIAL.sub("", tail)
             tail = re.sub(r"的顺序|按|出现|显示|淡入|连接|→|->|[:、\s]", "", tail)
-            if (not intent.timing_tail(tail) or reg.OBJECT_RE.search(c.text)
+            if (not aggregate_prefix(c, word) or not intent.timing_tail(tail) or reg.OBJECT_RE.search(c.text)
                     or reg.ASSET_RE.search(c.text)):
                 need("FLOW_SCOPE", "流程标签和其他动作请分开说明。")
         if not labels:

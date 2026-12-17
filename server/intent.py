@@ -69,7 +69,7 @@ QUANTITY = r"[+-]?\d+(?:\.\d+)?\s*(?:%|万元|亿元|千米|公里|公斤|元|�
 CHART_LIST = re.compile(
     rf"(?:{CHART.pattern})(?:中|的)?\s*[:，,]?\s*{QUANTITY}"
     rf"(?:\s*[、，,]\s*{QUANTITY})*"
-    rf"(?:\s*[，,]\s*(?:(?:{SEQUENTIAL.pattern})\s*)+升起)?"
+    rf"(?:\s*[，,]\s*(?:(?:{SEQUENTIAL.pattern})\s*)+(?:升起|上升))?"
 )
 FLOW_LIST = re.compile(
     rf"(?:{FLOW.pattern})\s*[:按]?\s*「(?:\s*(?:[、，,]|→|->)\s*「)+"
@@ -145,6 +145,11 @@ ACTION_TO_BAN = {
 }
 
 
+def counter_range(text):
+    return (any(reg.OBJECT_WORDS[m.group()] == "counter" for m in reg.OBJECT_RE.finditer(text))
+            and bool(re.search("到|至|→", text)))
+
+
 def ban_keys(clause):
     """Extract all ban targets from a clause using unified BANS + action aliases."""
     negative = reg.NEGATION.search(clause.text)
@@ -158,6 +163,8 @@ def ban_keys(clause):
         if action == "motion.shrink" and "scale" in keys and not re.search("缩小|变小", clause.text):
             continue
         keys.update(ACTION_TO_BAN.get(action, (action,)))
+    if counter_range(clause.text):
+        keys.add("count")
     if "count" in keys:
         keys.update(("value", "data.count"))
     return keys
@@ -289,6 +296,8 @@ class Clause:
                 )
                 if placement or not target or not timing_tail(self.text[target.end():]):
                     need("SCALE_AMBIGUOUS", f"请在“{word}”后给出明确的目标倍数或百分比。", self.span)
+            elif word == "歇" and not timing_tail(self.text[m.end():]):
+                need("UNSUPPORTED", "请单独说明停顿时长。", self.span)
             elif word.startswith(("顺时针转", "逆时针转")):
                 tail = self.text[m.end():].lstrip()
                 if word.endswith("转") and tail.startswith(("动", "半圈", "一圈")):
@@ -350,6 +359,11 @@ def parse(text, fps):
                 if (not boundaries[mate] or boundaries[mate].group() != "一边"
                         or not norm[m.end():boundaries[index + 1].start()].strip()):
                     need("PARALLEL_SCOPE", "请用“一边…一边…”明确两项并行动作。", list(m.span()))
+                right_boundary = boundaries[mate + 1]
+                left = norm[m.end():boundaries[index + 1].start()]
+                right = norm[boundaries[mate].end():right_boundary.start() if right_boundary else len(norm)]
+                if not all(reg.ACTION_RE.search(side) or MOTION.search(side) for side in (left, right)):
+                    need("PARALLEL_SCOPE", "一边…一边…的两侧都需要动作。", list(m.span()))
                 second_side = mate
                 continue
             # “一起升起” describes the bars of one chart. A following “时”
@@ -457,7 +471,7 @@ def bind_anchor(clauses, anchor):
                 need("MULTIPLE_TIMES", "单个动作不能有多个持续时长。", c.span)
             timed = c
         actions = c.actions()
-        if not actions and re.search("计数|数字|数值|百分比", c.text) and re.search("到|至|→", c.text):
+        if not actions and counter_range(c.text):
             actions = [("data.count", "数值")]
         # Clause.actions normally merges aliases. Do not merge a repeated
         # predicate or an extra actor into an anchored cue.

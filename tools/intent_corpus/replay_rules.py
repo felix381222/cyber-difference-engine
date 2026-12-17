@@ -23,8 +23,8 @@ GROUP_SIZES = {"oof": 176, "validation_seed": 45, "validation_rewrite": 45,
 # case improves. Pilot IDs repeat, so include the source line for that group.
 KNOWN_MISSES = {
     "oof": set("C287 C228 C219 C238 C279 C246 C235 C243 C234 C295 C211".split()),
-    "validation_rewrite": set("C053 C064 C101 C175 C177 C188 C201 C253 C265 C286".split()),
-    "pilot": {"10:sync_0", "14:orphan_0", "35:flow_0", "37:chart_0"},
+    "validation_rewrite": set("C064 C101 C177 C188 C201 C265 C286".split()),
+    "pilot": {"14:orphan_0"},
 }
 
 

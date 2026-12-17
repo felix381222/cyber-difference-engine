@@ -8,6 +8,7 @@ import math
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 
 ARTIFACTS = Path(__file__).resolve().parents[2] / "artifacts"
@@ -132,6 +133,29 @@ def diagnose():
     return result
 
 
+# Trusted immutable revisions: export only runtime files (never the corpus).
+BASELINES = {"R0": "745fe7f5967a2223a003abf6c1035ae6b810e78d",
+             "Gemini-P0": "b56a555dbe1cda1afffd5985dced4edb6d48bfe7"}
+
+
+def frozen_runtime(revision, destination):
+    repo = ARTIFACTS.parent
+    paths = ("server", "difference_engine/pack_src", "web/public/prefabs")
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(repo), *args])
+    entries = git("ls-tree", "-r", "-z", revision, "--", *paths).split(b"\0")
+    for entry in filter(None, entries):
+        meta, raw = entry.split(b"\t", 1)
+        mode, kind, sha = meta.split()
+        path = Path(raw.decode("utf-8"))
+        if kind != b"blob" or mode not in (b"100644", b"100755") or path.is_absolute() or ".." in path.parts:
+            raise ValueError(f"Not a regular runtime file: {path}")
+        target = destination / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(git("cat-file", "blob", sha.decode("ascii")))
+    return destination
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", action="append", default=[], type=Path,
@@ -144,6 +168,12 @@ def main():
     rule_status = 0
     if not args.candidates_only:
         command = [sys.executable, "-B", "-I", "-S", str(Path(__file__).with_name("replay_rules.py"))]
+        if not args.baseline:
+            with tempfile.TemporaryDirectory(prefix="cde-frozen-rules-") as tmp:
+                for label, revision in BASELINES.items():
+                    root = frozen_runtime(revision, Path(tmp) / revision)
+                    print(label, revision, flush=True)
+                    subprocess.run([*command, "--baseline", str(root)], check=True)
         for root in args.baseline:
             subprocess.run([*command, "--baseline", str(root.resolve())], check=True)
         rule_status = subprocess.run(command).returncode
