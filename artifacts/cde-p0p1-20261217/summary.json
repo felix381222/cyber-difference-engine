@@ -1,0 +1,308 @@
+{
+  "compiler_commit": "589a4dc4507e49870177ca61081e026e53882b55",
+  "requests": 26,
+  "tokens": {
+    "prompt_tokens": 16141,
+    "completion_tokens": 11214,
+    "total_tokens": 27355
+  },
+  "splits": {
+    "train": {
+      "n": 210,
+      "actions": {
+        "appearance.in": 74,
+        "motion.move": 133,
+        "motion.shrink": 82,
+        "motion.rotate": 124,
+        "time.hold": 102,
+        "motion.return": 28,
+        "motion.grow": 66,
+        "data.count": 22,
+        "appearance.out": 36,
+        "data.flow": 22,
+        "data.chart": 22
+      },
+      "kinds": {
+        "composition": 68,
+        "missing_argument": 11,
+        "return": 20,
+        "data": 66,
+        "conflict": 8,
+        "prohibition": 13,
+        "ambiguity": 12,
+        "anchor": 4,
+        "missing_asset": 8
+      },
+      "statuses": {
+        "ok": 171,
+        "needs_input": 23,
+        "blocked": 8,
+        "preview_only": 8
+      },
+      "rotation_sign": {
+        "cw": 64,
+        "ccw": 60
+      }
+    },
+    "validation": {
+      "n": 45,
+      "actions": {
+        "motion.move": 31,
+        "appearance.out": 9,
+        "appearance.in": 14,
+        "motion.shrink": 19,
+        "motion.grow": 15,
+        "motion.rotate": 20,
+        "time.hold": 22,
+        "motion.return": 5,
+        "data.chart": 5,
+        "data.flow": 5,
+        "data.count": 5
+      },
+      "kinds": {
+        "anchor": 1,
+        "prohibition": 3,
+        "ambiguity": 3,
+        "conflict": 2,
+        "missing_asset": 2,
+        "missing_argument": 2,
+        "return": 4,
+        "data": 15,
+        "composition": 13
+      },
+      "statuses": {
+        "ok": 36,
+        "needs_input": 5,
+        "blocked": 2,
+        "preview_only": 2
+      },
+      "rotation_sign": {
+        "ccw": 10,
+        "cw": 10
+      }
+    },
+    "test": {
+      "n": 45,
+      "actions": {
+        "motion.shrink": 17,
+        "motion.rotate": 24,
+        "appearance.out": 12,
+        "appearance.in": 19,
+        "motion.move": 28,
+        "motion.grow": 12,
+        "time.hold": 25,
+        "motion.return": 4,
+        "data.chart": 5,
+        "data.flow": 5,
+        "data.count": 5
+      },
+      "kinds": {
+        "anchor": 1,
+        "prohibition": 3,
+        "ambiguity": 3,
+        "conflict": 2,
+        "missing_asset": 2,
+        "missing_argument": 2,
+        "return": 4,
+        "data": 15,
+        "composition": 13
+      },
+      "statuses": {
+        "ok": 36,
+        "needs_input": 5,
+        "blocked": 2,
+        "preview_only": 2
+      },
+      "rotation_sign": {
+        "cw": 10,
+        "ccw": 14
+      }
+    }
+  },
+  "review": {
+    "train": {
+      "n": 210,
+      "decisions": {
+        "rule_gap": 89,
+        "trace_match": 73,
+        "quarantine": 16,
+        "near_duplicate": 15,
+        "expected_rejection": 14,
+        "duplicate": 3
+      },
+      "rule_gap_expected_status": {
+        "ok": 74,
+        "needs_input": 10,
+        "blocked": 2,
+        "preview_only": 3
+      },
+      "outcomes": {
+        "needs_input": 115,
+        "ok": 84,
+        "blocked": 6,
+        "preview_only": 5
+      }
+    },
+    "pilot_train_only": {
+      "n": 40,
+      "decisions": {
+        "trace_match": 30,
+        "rule_gap": 4,
+        "expected_rejection": 5,
+        "duplicate": 1
+      },
+      "rule_gap_expected_status": {
+        "ok": 3,
+        "needs_input": 1
+      },
+      "outcomes": {
+        "ok": 29,
+        "needs_input": 7,
+        "preview_only": 2,
+        "blocked": 2
+      }
+    }
+  },
+  "near_pairs": [
+    [
+      "C128_spoken",
+      "C128",
+      0.8571,
+      true
+    ],
+    [
+      "C002_spoken",
+      "C002",
+      0.6111,
+      true
+    ],
+    [
+      "C030_spoken",
+      "C030",
+      0.8718,
+      true
+    ],
+    [
+      "C168_spoken",
+      "C168",
+      0.8936,
+      true
+    ],
+    [
+      "C261_spoken",
+      "C261",
+      0.875,
+      true
+    ],
+    [
+      "C127_spoken",
+      "C127",
+      0.9091,
+      true
+    ],
+    [
+      "C005_spoken",
+      "C005",
+      0.5455,
+      true
+    ],
+    [
+      "C121_spoken",
+      "C121",
+      0.8636,
+      true
+    ],
+    [
+      "C082_spoken",
+      "C082",
+      0.6667,
+      true
+    ],
+    [
+      "C073_spoken",
+      "C073",
+      0.8889,
+      true
+    ],
+    [
+      "C260_spoken",
+      "C260",
+      0.8684,
+      true
+    ],
+    [
+      "C125_spoken",
+      "C125",
+      0.902,
+      true
+    ],
+    [
+      "C059_spoken",
+      "C059",
+      1.0,
+      true
+    ],
+    [
+      "C013_spoken",
+      "C013",
+      1.0,
+      true
+    ],
+    [
+      "C007_spoken",
+      "C007",
+      0.5789,
+      true
+    ],
+    [
+      "C122_spoken",
+      "C122",
+      0.8913,
+      true
+    ],
+    [
+      "C232_spoken",
+      "C232",
+      0.9688,
+      true
+    ],
+    [
+      "C148_spoken",
+      "C148",
+      0.9167,
+      true
+    ],
+    [
+      "C021_spoken",
+      "C021",
+      1.0,
+      true
+    ]
+  ],
+  "max_cross_split_jaccard": 0.5,
+  "independent_human_rows": 0,
+  "human_verified": 0,
+  "train_ready": 0,
+  "retained_train_rewrites": 176,
+  "retained_actions": {
+    "appearance.in": 62,
+    "motion.move": 119,
+    "motion.shrink": 72,
+    "motion.rotate": 105,
+    "time.hold": 92,
+    "motion.return": 26,
+    "motion.grow": 52,
+    "data.count": 17,
+    "appearance.out": 35,
+    "data.flow": 16,
+    "data.chart": 16
+  },
+  "train_rewrite_texts": 176,
+  "train_rule_gaps_by_diagnostic": {
+    "UNSUPPORTED": 83,
+    "MULTIPLE_TIMES": 2,
+    "MISSING_ASSET,UNSUPPORTED": 1,
+    "SUBJECT_REQUIRED": 2,
+    "ANCHOR_ACTION": 1
+  }
+}

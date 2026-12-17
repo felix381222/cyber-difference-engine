@@ -1,0 +1,7 @@
+NUL True
+pipe False
+2 Stopped: key_prompt_requires_a_local_tty
+
+bge_director_int8.onnx 25132178 8d9e137df914d4df3e9e32c2197f56dd7667651f2e1934ec00792a12d4796ce4
+embeddings.f16 43008 c2f0f321265e1e483c2f1e96492b7b5ebd00b3d8b5b502272993796ff34ad684
+intent files: {'training/intent': False, 'server/intent_ir.py': False, 'server/intent_candidates.py': False}

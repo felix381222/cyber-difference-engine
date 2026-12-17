@@ -1,0 +1,24 @@
+Collecting onnxruntime
+  Downloading onnxruntime-1.32.0-cp313-cp313-win_amd64.whl.metadata (6.1 kB)
+Collecting tokenizers
+  Downloading tokenizers-1.0.0-cp311-abi3-win_amd64.whl.metadata (5.9 kB)
+Collecting flatbuffers
+  Downloading flatbuffers-26.12.11-py3-none-any.whl.metadata (937 bytes)
+Downloading onnxruntime-1.32.0-cp313-cp313-win_amd64.whl (16.7 MB)
+   ---------------------------------------- 16.7/16.7 MB 2.4 MB/s  0:00:08
+Downloading tokenizers-1.0.0-cp311-abi3-win_amd64.whl (1.8 MB)
+   ---------------------------------------- 1.8/1.8 MB 7.5 MB/s  0:00:00
+Downloading flatbuffers-26.12.11-py3-none-any.whl (30 kB)
+Installing collected packages: flatbuffers, tokenizers, onnxruntime
+
+Successfully installed flatbuffers-26.12.11 onnxruntime-1.32.0 tokenizers-1.0.0
+Collecting tokenizers==0.22.2
+  Downloading tokenizers-0.22.2-cp39-abi3-win_amd64.whl.metadata (7.4 kB)
+Downloading tokenizers-0.22.2-cp39-abi3-win_amd64.whl (2.7 MB)
+   ---------------------------------------- 2.7/2.7 MB 1.1 MB/s  0:00:03
+Installing collected packages: tokenizers
+  Attempting uninstall: tokenizers
+    Found existing installation: tokenizers 1.0.0
+    Uninstalling tokenizers-1.0.0:
+      Successfully uninstalled tokenizers-1.0.0
+Successfully installed tokenizers-0.22.2

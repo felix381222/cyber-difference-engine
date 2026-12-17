@@ -1,0 +1,30 @@
+..E...........
+======================================================================
+ERROR: test_cli_network_preflight_no_key_no_tty_or_oversize (test_deepseek_corpus.CorpusTests.test_cli_network_preflight_no_key_no_tty_or_oversize)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\and\projects\cyber-difference-engine\tools\intent_corpus\test_deepseek_corpus.py", line 135, in test_cli_network_preflight_no_key_no_tty_or_oversize
+    tty = self.cli(*self.live("--prompt-key"))
+  File "D:\and\projects\cyber-difference-engine\tools\intent_corpus\test_deepseek_corpus.py", line 41, in cli
+    return subprocess.run(
+           ~~~~~~~~~~~~~~^
+        [sys.executable, str(HERE / "deepseek_corpus.py"), *args],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        env={}, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=10,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\Python313\Lib\subprocess.py", line 556, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python313\Lib\subprocess.py", line 1222, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python313\Lib\subprocess.py", line 1665, in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+subprocess.TimeoutExpired: Command '['D:\\Python313\\python.exe', 'D:\\and\\projects\\cyber-difference-engine\\tools\\intent_corpus\\deepseek_corpus.py', 'live', '--out', 'C:\\Users\\24417\\AppData\\Local\\Temp\\tmpp69_td2k\\output', '--family', 'quote', '--max-requests', '2', '--max-output-tokens', '384', '--prompt-key']' timed out after 10 seconds
+
+----------------------------------------------------------------------
+Ran 14 tests in 10.835s
+
+FAILED (errors=1)

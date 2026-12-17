@@ -1,0 +1,12 @@
+[api] 127.0.0.1 - "GET /api/controls HTTP/1.1" 200 -
+[api] 127.0.0.1 - "POST /api/compose HTTP/1.1" 200 -
+[api] 127.0.0.1 - "POST /api/validate HTTP/1.1" 200 -
+[api] 127.0.0.1 - "POST /api/compose HTTP/1.1" 200 -
+[api] 127.0.0.1 - "POST /api/validate HTTP/1.1" 200 -
+[api] 127.0.0.1 - "POST /api/validate HTTP/1.1" 200 -
+[api] 127.0.0.1 - "POST /api/compose HTTP/1.1" 200 -
+...........................
+----------------------------------------------------------------------
+Ran 27 tests in 0.695s
+
+OK

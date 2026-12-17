@@ -1,0 +1,154 @@
+{
+  "status": "ok",
+  "scene": {
+    "schema": "cde.scene/1",
+    "profile": "core2d/1",
+    "seed": 17,
+    "camera": {
+      "mode": "fixed"
+    },
+    "canvas": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "frames": 30,
+      "background": "#151819"
+    },
+    "assets": [],
+    "nodes": [
+      {
+        "id": "card1",
+        "type": "rect",
+        "x": 1520,
+        "y": 390,
+        "z": 1,
+        "fill": "#D2A65A",
+        "opacity": 1,
+        "width": 400,
+        "height": 200
+      },
+      {
+        "id": "caption1",
+        "type": "text",
+        "x": 640,
+        "y": 600,
+        "z": 2,
+        "fill": "#F8E8B5",
+        "opacity": 0,
+        "font": "sans-serif",
+        "size": 40,
+        "text": "已归档"
+      }
+    ],
+    "clips": [
+      {
+        "id": "go",
+        "node": "card1",
+        "property": "x",
+        "start": 0,
+        "end": 30,
+        "to": 640,
+        "ease": "outQuad",
+        "from": 1520
+      },
+      {
+        "id": "fade",
+        "node": "caption1",
+        "property": "opacity",
+        "start": 0,
+        "end": 15,
+        "to": 1,
+        "ease": "outQuad",
+        "from": 0
+      }
+    ],
+    "cues": [
+      {
+        "id": "b1",
+        "range": [
+          0,
+          30
+        ],
+        "clip_ids": [
+          "go",
+          "fade"
+        ],
+        "module_hint": "MOD_TRANSIT_TRACK"
+      }
+    ]
+  },
+  "storyboard": "# 导演剧本\n\n固定机位 · 30 fps · 30 帧 · 1 秒\n\n- card1：rect · #D2A65A · (1520.00, 390.00)\n- caption1：已归档 · #F8E8B5 · (640.00, 600.00)\n\n## b1 · 0.000–1.000 秒 · 0–29 帧\ncard1 从右边滑进 [0,30)；caption1 显现 [0,15)。\n镜头提示：MOD_TRANSIT_TRACK\n- card1.x：1520 → 640，0–29 帧。\n- caption1.opacity：0 → 1，0–14 帧。",
+  "diagnostics": [
+    {
+      "code": "CONTROL",
+      "level": "info",
+      "message": "「从右边滑进」→ motion.move；0–29 帧。",
+      "span": [
+        0,
+        12
+      ],
+      "cue_id": "b1",
+      "node": "card1",
+      "control": "motion.move",
+      "keyword": "从右边滑进",
+      "frames": [
+        0,
+        30
+      ],
+      "timing": "explicit"
+    },
+    {
+      "code": "CONTROL",
+      "level": "info",
+      "message": "「显现」→ appearance.in；0–14 帧。",
+      "span": [
+        15,
+        29
+      ],
+      "cue_id": "b1",
+      "node": "caption1",
+      "control": "appearance.in",
+      "keyword": "显现",
+      "frames": [
+        0,
+        15
+      ],
+      "timing": "explicit"
+    },
+    {
+      "code": "CUE",
+      "level": "info",
+      "message": "仅提示，不驱动额外图层：MOD_TRANSIT_TRACK",
+      "span": [
+        0,
+        12
+      ],
+      "cue_id": "b1",
+      "source_spans": [
+        [
+          0,
+          12
+        ],
+        [
+          15,
+          29
+        ]
+      ],
+      "candidates": [
+        "MOD_TRANSIT_TRACK",
+        "MOD_LIGHT_SHUTTLE",
+        "MOD_DISCOVERY_IRIS"
+      ],
+      "rejected": {}
+    },
+    {
+      "code": "DEFAULTS",
+      "level": "info",
+      "message": "未明确指定的颜色取自主题；位置、字号、镜头和动作缺省时长由控件配置给出。",
+      "span": [
+        0,
+        12
+      ]
+    }
+  ]
+}

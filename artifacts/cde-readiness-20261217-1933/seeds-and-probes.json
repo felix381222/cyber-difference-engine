@@ -1,0 +1,95 @@
+{
+  "commit": "589a4dc4507e49870177ca61081e026e53882b55",
+  "seeds": 20,
+  "families": 13,
+  "splits": {
+    "pilot_train_only": 20
+  },
+  "actions": {
+    "motion.move": 15,
+    "time.hold": 3,
+    "motion.return": 3,
+    "motion.grow": 2,
+    "appearance.in": 5,
+    "motion.rotate": 1,
+    "data.count": 1,
+    "data.flow": 1,
+    "data.chart": 1,
+    "appearance.out": 1
+  },
+  "statuses": {
+    "ok": 16,
+    "preview_only": 1,
+    "blocked": 1,
+    "needs_input": 2
+  },
+  "fingerprints": 17,
+  "mismatches": [],
+  "probes": [
+    [
+      "绿色方块花1.5秒挪到左边，歇0.5秒，再花1秒沿原路回来。",
+      "needs_input",
+      [
+        "UNSUPPORTED"
+      ]
+    ],
+    [
+      "紫色圆点用2秒往上走，同步长到1.5倍，持续2秒。",
+      "needs_input",
+      [
+        "CONTROL",
+        "UNSUPPORTED"
+      ]
+    ],
+    [
+      "用1秒把标题「不要旋转」从透明变得清晰。",
+      "needs_input",
+      [
+        "UNSUPPORTED"
+      ]
+    ],
+    [
+      "让读数从5%涨至65%，花1.5秒。",
+      "needs_input",
+      [
+        "UNSUPPORTED"
+      ]
+    ],
+    [
+      "卡片用1秒从右边滑进画面，同时字幕「已归档」用0.5秒显现。",
+      "ok",
+      [
+        "CONTROL",
+        "CONTROL",
+        "CUE",
+        "DEFAULTS"
+      ]
+    ],
+    [
+      "用1秒把红色方块收至原尺寸的0.6倍。",
+      "needs_input",
+      [
+        "UNSUPPORTED"
+      ]
+    ],
+    [
+      "圆点向右移动1秒，同时向左移动1秒。",
+      "blocked",
+      [
+        "CONTROL",
+        "TRACK_CONFLICT"
+      ]
+    ],
+    [
+      "让圆点用1秒往右挪，同时也花1秒往左挪。",
+      "blocked",
+      [
+        "CONTROL",
+        "TRACK_CONFLICT"
+      ]
+    ]
+  ],
+  "missing": [
+    "motion.shrink"
+  ]
+}
